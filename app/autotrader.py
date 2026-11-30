@@ -511,9 +511,10 @@ def publish_bars(c: dict, st: dict) -> None:
         except Exception as e:
             log.warning("recent bars %s: %s", sym, e)
     if files:
+        t0 = time.time()
         ok = ghsync.put_files(files, "pc: recent Exness bars [skip ci]")
         st["bars_published"] = {"time": pd.Timestamp.now(tz="UTC").isoformat(), "symbols": len(files), "ok": ok}
-        _log("bars", symbols=len(files), ok=ok)
+        _log("bars", symbols=len(files), ok=ok, secs=round(time.time() - t0), error=None if ok else ghsync.LAST.get("error"))
 
 
 def trail_positions(c: dict, st: dict) -> int:
@@ -835,6 +836,7 @@ def cycle(c: dict, st: dict, new_bar: bool) -> None:
 _upd = {"at": 0.0, "blocked": 0.0}
 _poll = {"at": 0.0}
 _beat = {"at": 0.0}
+_started = {"at": time.time()}
 _retry = {"at": 0.0}
 _single = None
 CODE_PATHS = ["app", "tools", "requirements.txt", "data/settings.json"]   # 23 Nov 2026: risk changes reach the PC
@@ -967,9 +969,21 @@ def main() -> None:
                     if ghsync.beat():
                         gap = time.time() - float(st.get("last_beat") or time.time())
                         st["last_beat"] = time.time()
-                        if gap > 15 * 60:                            # we were unreachable: tell the phone we are back
+                        if ghsync.LAST.get("beat_secs", 0) > 8:
+                            _log("beat_slow", secs=ghsync.LAST.get("beat_secs"))
+                        # 30 Nov 2026: beats that failed while this program kept running (GitHub answering slowly) were
+                        # reported as "the PC was offline". Only a gap that began before this program started is an outage.
+                        if gap > 15 * 60 and st["last_beat"] - gap < _started["at"]:
                             _push(c, "✅ คอมกลับมาออนไลน์แล้ว", f"ขาดการติดต่อไป {gap / 60:.0f} นาที (ไฟดับ / เน็ตหลุด / โปรแกรมปิด) — "
                                                                   f"ตอนนี้สแกนและดูแลออเดอร์ตามปกติ")
+                        elif gap > 15 * 60:
+                            _log("beat_gap", minutes=round(gap / 60), note="program ran the whole time; GitHub calls failed")
+                            if gap > 45 * 60:
+                                _push(c, "⚠️ ส่งสัญญาณชีพขึ้น GitHub ไม่ได้", f"{gap / 60:.0f} นาที — คอมและโปรแกรมทำงานตลอด "
+                                                                         f"(สแกน/ดูแลออเดอร์ปกติ) แต่ GitHub ตอบช้าหรือไม่ตอบ")
+                    else:
+                        _beat["at"] = time.time() - 240              # try again in ~1 min, not 5
+                        _log("beat_fail", secs=ghsync.LAST.get("beat_secs"), error=ghsync.LAST.get("beat_error"))
                 cycle(c, st, new_bar)
                 if new_bar and st.pop("scan_ok", False):         # a failed scan (MT5 not connected...) is retried
                     last_hour = st["last_hour"] = hour

@@ -232,12 +232,18 @@ def put_files(files: dict[str, bytes], message: str) -> bool:
             ref = requests.get(base + "ref/heads/main", headers=_hdr(), timeout=30).json()
             head = ref["object"]["sha"]
             tree0 = requests.get(base + f"commits/{head}", headers=_hdr(), timeout=30).json()["tree"]["sha"]
-            entries = []
-            for path, content in files.items():
-                if path not in blobs:
-                    blobs[path] = requests.post(base + "blobs", headers=_hdr(), timeout=60,
-                                                json={"content": base64.b64encode(content).decode(), "encoding": "base64"}).json()["sha"]
-                entries.append({"path": path, "mode": "100644", "type": "blob", "sha": blobs[path]})
+            # 30 Nov 2026: 41 blobs one after another took 6-8 min when GitHub answered slowly; the hh:06 cloud commit then
+            # always won the race -> upload in parallel (8 at a time), keep the ones already uploaded for the retry
+            from concurrent.futures import ThreadPoolExecutor
+
+            def up(path):
+                return path, requests.post(base + "blobs", headers=_hdr(), timeout=60, json={
+                    "content": base64.b64encode(files[path]).decode(), "encoding": "base64"}).json()["sha"]
+            todo = [p_ for p_ in files if p_ not in blobs]
+            with ThreadPoolExecutor(8) as ex:
+                for path, sha in ex.map(up, todo):
+                    blobs[path] = sha
+            entries = [{"path": p_, "mode": "100644", "type": "blob", "sha": blobs[p_]} for p_ in files]
             tree = requests.post(base + "trees", headers=_hdr(), timeout=60, json={"base_tree": tree0, "tree": entries}).json()["sha"]
             com = requests.post(base + "commits", headers=_hdr(), timeout=60,
                                 json={"message": message, "tree": tree, "parents": [head]}).json()["sha"]
@@ -268,14 +274,20 @@ def beat() -> bool:
     if not token():
         return False
     base = f"https://api.github.com/repos/{REPO}/git/"
+    t0 = time.time()
     try:
         now = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
-        tree = requests.post(base + "trees", headers=_hdr(), timeout=10,
+        # 30 Nov 2026: 10 s timeouts failed 2 of 3 beats while GitHub answered the PC slowly -> 25 s, and say why it failed
+        tree = requests.post(base + "trees", headers=_hdr(), timeout=25,
                              json={"tree": [{"path": "beat", "mode": "100644", "type": "blob", "content": now}]}).json()["sha"]
-        com = requests.post(base + "commits", headers=_hdr(), timeout=10, json={"message": "pc heartbeat", "tree": tree, "parents": []}).json()["sha"]
-        r = requests.patch(base + f"refs/heads/{BEAT_BRANCH}", headers=_hdr(), timeout=10, json={"sha": com, "force": True})
+        com = requests.post(base + "commits", headers=_hdr(), timeout=25, json={"message": "pc heartbeat", "tree": tree, "parents": []}).json()["sha"]
+        r = requests.patch(base + f"refs/heads/{BEAT_BRANCH}", headers=_hdr(), timeout=25, json={"sha": com, "force": True})
         if r.status_code in (404, 422):
-            r = requests.post(base + "refs", headers=_hdr(), timeout=10, json={"ref": f"refs/heads/{BEAT_BRANCH}", "sha": com})
+            r = requests.post(base + "refs", headers=_hdr(), timeout=25, json={"ref": f"refs/heads/{BEAT_BRANCH}", "sha": com})
+        LAST["beat_secs"] = round(time.time() - t0, 1)
+        LAST["beat_error"] = None if r.status_code in (200, 201) else f"HTTP {r.status_code} {r.text[:120]}"
         return r.status_code in (200, 201)
-    except Exception:
+    except Exception as e:
+        LAST["beat_secs"] = round(time.time() - t0, 1)
+        LAST["beat_error"] = repr(e)[:200]
         return False
