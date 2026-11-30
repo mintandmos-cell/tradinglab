@@ -1298,15 +1298,18 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.02,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 1.799,
+  "exit_time": "2026-11-30T11:00:54+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 16.62,
-  "stop_now": 172.33
+  "stop_now": 172.33,
+  "exit_reason": "Retired",
+  "exit_price": 149.34,
+  "note": "ปิดโดยโปรแกรม: NVDA ถูกถอดออกจากรายชื่อ (ดูแลตามกติกาไม่ได้) · +14.69 USD"
  },
  {
   "id": "USOIL-H4-mr_z_calm-1795435200",
