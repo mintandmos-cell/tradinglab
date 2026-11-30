@@ -334,7 +334,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 1074.0,
-  "stop_now": 25897.2
+  "stop_now": 25984.2
  },
  {
   "id": "JP225-H4-mo_acc_year-1795665600",
@@ -440,15 +440,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5 (แท่งที่ใหม่กว่านั้น: yahoo)",
   "cost_r": 0.018,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 1.5,
+  "exit_time": "2026-11-30T00:00:00+00:00",
   "user_status": "new",
   "late": true,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": null,
-  "stop_now": 24860.26
+  "stop_now": 24860.26,
+  "exit_reason": "TP",
+  "exit_price": 25611.2
  },
  {
   "id": "DE30-H4-mr_reclaim_chop-1795622400",
@@ -618,7 +620,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.47,
-  "stop_now": 191.951
+  "stop_now": 191.665
  },
  {
   "id": "GBPJPY-H4-pa_ins_wild-1795608000",
