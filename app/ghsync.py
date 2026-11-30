@@ -13,6 +13,17 @@ import subprocess
 import time
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+# 30 Nov 2026: from the PC most NEW connections to api.github.com timed out after ~21 s (Windows' TCP connect limit) while
+# MT5, ntfy and the rest of the internet worked. One shared session keeps connections open (fewer handshakes to fail) and
+# retries a failed CONNECT up to 3 times (safe for POST too: nothing was sent). Read errors are not retried (no duplicates).
+_S = requests.Session()
+_S.mount("https://", HTTPAdapter(pool_connections=4, pool_maxsize=10,
+                                  max_retries=Retry(total=3, connect=3, read=0, status=0, backoff_factor=1, allowed_methods=None)))
+_B = requests.Session()                 # the 5-minute heartbeat: own kept-alive connection, one quick retry, never blocks long
+_B.mount("https://", HTTPAdapter(pool_maxsize=2, max_retries=Retry(total=1, connect=1, read=0, status=0, allowed_methods=None)))
 
 from .config import LATEST_RESEARCH, SIGNALS_FILE, load_settings, read_json, write_json
 
@@ -53,7 +64,7 @@ def check() -> dict:
     if not t:
         return {"ok": False, "source": LAST["source"], "status": None, "detail": "no token"}
     try:
-        r = requests.get(f"https://api.github.com/repos/{REPO}", headers=_hdr(), timeout=30)
+        r = _S.get(f"https://api.github.com/repos/{REPO}", headers=_hdr(), timeout=30)
         push = bool(r.ok and r.json().get("permissions", {}).get("push"))
         return {"ok": push, "source": LAST["source"], "status": r.status_code,
                 "detail": "" if push else (r.text[:160] if not r.ok else "token has no write access")}
@@ -78,15 +89,15 @@ def _hdr() -> dict:
 def _get(path: str) -> tuple[str, str | None]:
     """(text, sha) of a file on main."""
     if token():
-        r = requests.get(API + path, headers=_hdr(), params={"ref": "main"}, timeout=30)
+        r = _S.get(API + path, headers=_hdr(), params={"ref": "main"}, timeout=30)
         r.raise_for_status()
         j = r.json()
         if j.get("content"):
             return base64.b64decode(j["content"]).decode("utf-8"), j["sha"]
-        r = requests.get(j["download_url"], timeout=60)                    # files > 1 MB come without inline content
+        r = _S.get(j["download_url"], timeout=60)                    # files > 1 MB come without inline content
         r.raise_for_status()
         return r.text, j["sha"]
-    r = requests.get(RAW + path, timeout=60)
+    r = _S.get(RAW + path, timeout=60)
     r.raise_for_status()
     return r.text, None
 
@@ -99,7 +110,7 @@ def _sha(path: str) -> str | None:
     if not token():
         return None
     try:
-        r = requests.get(API + path, headers={**_hdr(), "Accept": "application/vnd.github.object+json"},
+        r = _S.get(API + path, headers={**_hdr(), "Accept": "application/vnd.github.object+json"},
                          params={"ref": "main"}, timeout=20)
         r.raise_for_status()
         return r.json().get("sha")
@@ -156,7 +167,7 @@ def publish(new: list[dict]) -> bool:
             merged = union(add, remote)
             body = json.dumps(merged, ensure_ascii=False, indent=1, default=str)
             names = ", ".join(f"{s['symbol']} {s['tf']} {s['strategy']}" for s in add)
-            r = requests.put(API + "data/signals.json", headers=_hdr(), timeout=60, json={
+            r = _S.put(API + "data/signals.json", headers=_hdr(), timeout=60, json={
                 "message": f"pc: signal {names}", "sha": sha, "branch": "main",
                 "content": base64.b64encode(body.encode("utf-8")).decode()})
             if r.status_code in (200, 201):
@@ -180,13 +191,13 @@ def put_status(status: dict) -> bool:
     path = "data/pc_status.json"
     for _ in range(3):
         try:
-            r = requests.get(API + path, headers=_hdr(), params={"ref": "main"}, timeout=30)
+            r = _S.get(API + path, headers=_hdr(), params={"ref": "main"}, timeout=30)
             sha = r.json().get("sha") if r.status_code == 200 else None
             body = {"message": "pc: heartbeat [skip ci]", "branch": "main",
                     "content": base64.b64encode(json.dumps(status, indent=1).encode()).decode()}
             if sha:
                 body["sha"] = sha
-            r = requests.put(API + path, headers=_hdr(), json=body, timeout=60)
+            r = _S.put(API + path, headers=_hdr(), json=body, timeout=60)
             if r.status_code in (200, 201):
                 return True
             _fail(f"heartbeat: HTTP {r.status_code} {r.text[:200]}")
@@ -202,12 +213,12 @@ def put_file(path: str, content: bytes, message: str) -> bool:
         return False
     for _ in range(3):
         try:
-            r = requests.get(API + path, headers=_hdr(), params={"ref": "main"}, timeout=30)
+            r = _S.get(API + path, headers=_hdr(), params={"ref": "main"}, timeout=30)
             sha = r.json().get("sha") if r.status_code == 200 else None
             body = {"message": message, "branch": "main", "content": base64.b64encode(content).decode()}
             if sha:
                 body["sha"] = sha
-            r = requests.put(API + path, headers=_hdr(), json=body, timeout=180)
+            r = _S.put(API + path, headers=_hdr(), json=body, timeout=180)
             if r.status_code in (200, 201):
                 return True
             _fail(f"put {path}: HTTP {r.status_code} {r.text[:200]}")
@@ -229,25 +240,25 @@ def put_files(files: dict[str, bytes], message: str) -> bool:
         if attempt:
             time.sleep((5, 15, 30, 60, 90)[attempt - 1])
         try:
-            ref = requests.get(base + "ref/heads/main", headers=_hdr(), timeout=30).json()
+            ref = _S.get(base + "ref/heads/main", headers=_hdr(), timeout=30).json()
             head = ref["object"]["sha"]
-            tree0 = requests.get(base + f"commits/{head}", headers=_hdr(), timeout=30).json()["tree"]["sha"]
+            tree0 = _S.get(base + f"commits/{head}", headers=_hdr(), timeout=30).json()["tree"]["sha"]
             # 30 Nov 2026: 41 blobs one after another took 6-8 min when GitHub answered slowly; the hh:06 cloud commit then
             # always won the race -> upload in parallel (8 at a time), keep the ones already uploaded for the retry
             from concurrent.futures import ThreadPoolExecutor
 
             def up(path):
-                return path, requests.post(base + "blobs", headers=_hdr(), timeout=60, json={
+                return path, _S.post(base + "blobs", headers=_hdr(), timeout=60, json={
                     "content": base64.b64encode(files[path]).decode(), "encoding": "base64"}).json()["sha"]
             todo = [p_ for p_ in files if p_ not in blobs]
             with ThreadPoolExecutor(8) as ex:
                 for path, sha in ex.map(up, todo):
                     blobs[path] = sha
             entries = [{"path": p_, "mode": "100644", "type": "blob", "sha": blobs[p_]} for p_ in files]
-            tree = requests.post(base + "trees", headers=_hdr(), timeout=60, json={"base_tree": tree0, "tree": entries}).json()["sha"]
-            com = requests.post(base + "commits", headers=_hdr(), timeout=60,
+            tree = _S.post(base + "trees", headers=_hdr(), timeout=60, json={"base_tree": tree0, "tree": entries}).json()["sha"]
+            com = _S.post(base + "commits", headers=_hdr(), timeout=60,
                                 json={"message": message, "tree": tree, "parents": [head]}).json()["sha"]
-            r = requests.patch(base + "refs/heads/main", headers=_hdr(), timeout=30, json={"sha": com, "force": False})
+            r = _S.patch(base + "refs/heads/main", headers=_hdr(), timeout=30, json={"sha": com, "force": False})
             if r.status_code == 200:
                 return True
             _fail(f"put_files: HTTP {r.status_code} {r.text[:200]}")       # 422 = main moved: try again on the new head
@@ -278,12 +289,12 @@ def beat() -> bool:
     try:
         now = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
         # 30 Nov 2026: 10 s timeouts failed 2 of 3 beats while GitHub answered the PC slowly -> 25 s, and say why it failed
-        tree = requests.post(base + "trees", headers=_hdr(), timeout=25,
+        tree = _B.post(base + "trees", headers=_hdr(), timeout=25,
                              json={"tree": [{"path": "beat", "mode": "100644", "type": "blob", "content": now}]}).json()["sha"]
-        com = requests.post(base + "commits", headers=_hdr(), timeout=25, json={"message": "pc heartbeat", "tree": tree, "parents": []}).json()["sha"]
-        r = requests.patch(base + f"refs/heads/{BEAT_BRANCH}", headers=_hdr(), timeout=25, json={"sha": com, "force": True})
+        com = _B.post(base + "commits", headers=_hdr(), timeout=25, json={"message": "pc heartbeat", "tree": tree, "parents": []}).json()["sha"]
+        r = _B.patch(base + f"refs/heads/{BEAT_BRANCH}", headers=_hdr(), timeout=25, json={"sha": com, "force": True})
         if r.status_code in (404, 422):
-            r = requests.post(base + "refs", headers=_hdr(), timeout=25, json={"ref": f"refs/heads/{BEAT_BRANCH}", "sha": com})
+            r = _B.post(base + "refs", headers=_hdr(), timeout=25, json={"ref": f"refs/heads/{BEAT_BRANCH}", "sha": com})
         LAST["beat_secs"] = round(time.time() - t0, 1)
         LAST["beat_error"] = None if r.status_code in (200, 201) else f"HTTP {r.status_code} {r.text[:120]}"
         return r.status_code in (200, 201)
