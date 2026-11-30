@@ -552,6 +552,21 @@ def sync_exits(c: dict, st: dict) -> None:
         sig = sigs.get(_signal_of(st, p) or "")
         if sig and sig.get("outcome") != "open" and sig.get("exit_reason") == "Rev":
             _close(c, p, "ระบบออกด้วยสัญญาณกลับทิศ")
+        elif sig and sig.get("outcome") == "open" and sig.get("symbol") not in SYMBOLS:
+            # user, 30 Nov 2026 (NVDA left the universe on 24 Nov with a TRIAL short open): a position whose symbol is no
+            # longer scanned cannot be run on its rules (no trailing stop, no opposite signal) -> close it at market
+            if _close(c, p, "สินทรัพย์ถูกถอดออกจากรายชื่อ — ดูแลตามกติกาไม่ได้"):
+                px = float(getattr(p, "price_current", 0) or 0)
+                dist = float(sig.get("sl_dist") or 0)
+                r_ = round((px - float(p.price_open)) / dist * (1 if p.type == 0 else -1), 3) if dist and px else None
+                sig.update(outcome="win" if (r_ or 0) > 0 else "loss", outcome_r=r_, exit_reason="Retired",
+                           exit_time=datetime.now(timezone.utc).isoformat(), exit_price=px or None)
+                all_s = list(sigs.values())
+                scanner.save_signals(all_s)
+                try:
+                    ghsync.publish([sig])
+                except Exception as e:
+                    log.warning("publish retired close: %s", e)
 
 
 # ------------------------------------------------------------------------------------------------ jobs from Claude
