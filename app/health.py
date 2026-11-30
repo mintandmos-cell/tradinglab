@@ -80,9 +80,12 @@ def checks(now: datetime | None = None) -> tuple[list[dict], list[str]]:
     # open signals whose candle grid no longer matches (tracking would stop)
     done.append("untracked")
     frames: dict = {}
-    stuck = []
+    stuck, retired = [], []
     for s in sigs:
         if s.get("outcome") != "open":
+            continue
+        if s["symbol"] not in SYMBOLS:                 # 30 Nov 2026: NVDA left the universe with an open signal ->
+            retired.append(s)                         # KeyError every scan; say what it really is instead
             continue
         key = (s["symbol"], s["tf"])
         try:
@@ -97,6 +100,11 @@ def checks(now: datetime | None = None) -> tuple[list[dict], list[str]]:
             stuck.append(f"{s['id']} ({e.__class__.__name__})")
     if stuck:
         probs.append(_p("untracked", f"สัญญาณที่ติดตามผลไม่ได้ {len(stuck)} ตัว: {', '.join(stuck[:4])}"))
+    if retired:
+        held = {p.get("signal_id") for p in (pc.get("positions") or [])}
+        probs.append(_p("retired_open", "สัญญาณเปิดค้างของสินทรัพย์ที่ถอดออกจากรายชื่อแล้ว (ระบบไม่เลื่อน trailing / ไม่ดูสัญญาณกลับทิศให้ "
+                                        "เหลือแค่ SL เดิม): " + ", ".join(f"{s['symbol']} {s['strategy']} {s['tf']}"
+                                        + (" — โปรแกรมยังถือใน MT5" if s["id"] in held else "") for s in retired[:4])))
 
     # robot positions vs signals
     by_id = {s["id"]: s for s in sigs}
