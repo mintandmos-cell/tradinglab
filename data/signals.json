@@ -620,7 +620,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 1074.0,
-  "stop_now": 26326.45
+  "stop_now": 26398.45
  },
  {
   "id": "JP225-H4-mo_acc_year-1795665600",
@@ -906,7 +906,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.47,
-  "stop_now": 190.758
+  "stop_now": 190.158
  },
  {
   "id": "GBPJPY-H4-pa_ins_wild-1795608000",
