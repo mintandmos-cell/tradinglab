@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-01T07:00:22.422663+00:00",
+ "time": "2026-12-01T07:57:23.469044+00:00",
  "account": "DEMO",
- "balance": 10562.31,
- "equity": 10631.66,
+ "balance": 10554.36,
+ "equity": 10621.78,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 158.493,
    "sl": 157.519,
    "tp": 160.921,
-   "price": 159.956,
-   "profit": 9.15,
+   "price": 159.786,
+   "profit": 8.09,
    "time": "2026-11-06T20:01:07+00:00"
   },
   {
@@ -35,8 +35,8 @@
    "price_open": 158.493,
    "sl": 157.519,
    "tp": 160.921,
-   "price": 159.956,
-   "profit": 9.15,
+   "price": 159.786,
+   "profit": 8.09,
    "time": "2026-11-06T20:01:08+00:00"
   },
   {
@@ -49,8 +49,8 @@
    "price_open": 108.243,
    "sl": 108.755,
    "tp": null,
-   "price": 106.126,
-   "profit": 39.7,
+   "price": 106.184,
+   "profit": 38.66,
    "time": "2026-11-13T20:01:44+00:00"
   },
   {
@@ -63,8 +63,8 @@
    "price_open": 174.34,
    "sl": 175.089,
    "tp": 172.663,
-   "price": 174.243,
-   "profit": 1.21,
+   "price": 174.323,
+   "profit": 0.21,
    "time": "2026-11-25T04:01:45+00:00"
   },
   {
@@ -77,8 +77,8 @@
    "price_open": 191.378,
    "sl": 190.758,
    "tp": null,
-   "price": 190.239,
-   "profit": 7.12,
+   "price": 190.467,
+   "profit": 5.7,
    "time": "2026-11-25T16:02:00+00:00"
   },
   {
@@ -91,8 +91,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94627,
-   "profit": 2.78,
+   "price": 0.94722,
+   "profit": 1.45,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -105,8 +105,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22774.5,
-   "profit": 8.89,
+   "price": 22777.5,
+   "profit": 8.97,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -119,26 +119,25 @@
    "price_open": 25489.7,
    "sl": 25712.7,
    "tp": 25187.7,
-   "price": 25508.9,
-   "profit": -1.46,
+   "price": 25538.9,
+   "profit": -3.75,
    "time": "2026-11-30T12:09:08+00:00"
-  },
-  {
-   "ticket": 2965951648,
-   "symbol": "AUDJPY",
-   "system": "TL116-H4",
-   "signal_id": "AUDJPY-H4-squeeze_momentum-1796068800",
-   "side": "SELL",
-   "lots": 0.02,
-   "price_open": 105.551,
-   "sl": 106.186,
-   "tp": null,
-   "price": 106.126,
-   "profit": -7.19,
-   "time": "2026-12-01T00:00:59+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2965951648,
+   "signal_id": "AUDJPY-H4-squeeze_momentum-1796068800",
+   "time": "2026-12-01T07:57:07.312174+00:00",
+   "symbol": "AUDJPY",
+   "system": "TL116-H4",
+   "side": "SELL",
+   "lots": 0.02,
+   "price_open": 105.551,
+   "price": 106.186,
+   "reason": "SL",
+   "profit": -7.95
+  },
   {
    "ticket": 2963933106,
    "signal_id": "EURJPY-H1-mo_m121_gold-1796047200",
@@ -320,19 +319,6 @@
    "price": 208.398,
    "reason": "SL",
    "profit": -1.4
-  },
-  {
-   "ticket": 2825924595,
-   "signal_id": "EURGBP-D1-mr_fib_calm-1794096000",
-   "time": "2026-11-22T23:01:48.165021+00:00",
-   "symbol": "EURGBP",
-   "system": "TL388-D1",
-   "side": "BUY",
-   "lots": 0.01,
-   "price_open": 0.83477,
-   "price": 0.83796,
-   "reason": "\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e1b\u0e34\u0e14",
-   "profit": 4.18
   }
  ],
  "fills": [
@@ -936,7 +922,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-01T06:05:22.610351+00:00",
+  "time": "2026-12-01T07:00:46.422545+00:00",
   "symbols": 41,
   "ok": true
  },
