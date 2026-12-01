@@ -45,15 +45,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.029,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.843,
+  "exit_time": "2026-12-01T04:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 0.721,
-  "stop_now": 106.186
+  "stop_now": 106.186,
+  "exit_reason": "Trail",
+  "exit_price": 106.186
  },
  {
   "id": "US500-D1-mr_rsi2_m3-1795996800",
@@ -215,15 +217,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.051,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-01T06:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 174.23
+  "stop_now": 174.23,
+  "exit_reason": "SL",
+  "exit_price": 174.23
  },
  {
   "id": "DE30-H4-mr_reclaim_chop-1796025600",
