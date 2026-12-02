@@ -5,40 +5,12 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-02T08:06:33.869717+00:00",
+ "time": "2026-12-02T08:08:42.416999+00:00",
  "account": "DEMO",
- "balance": 10592.71,
- "equity": 10619.14,
+ "balance": 10622.89,
+ "equity": 10619.87,
  "start_balance": 10000.0,
  "positions": [
-  {
-   "ticket": 2815255153,
-   "symbol": "USDJPY",
-   "system": "TL101-H4",
-   "signal_id": "USDJPY-H4-macd_filtered-1793980800",
-   "side": "BUY",
-   "lots": 0.01,
-   "price_open": 158.493,
-   "sl": 157.519,
-   "tp": 160.921,
-   "price": 160.885,
-   "profit": 14.87,
-   "time": "2026-11-06T20:01:07+00:00"
-  },
-  {
-   "ticket": 2815255163,
-   "symbol": "USDJPY",
-   "system": "TL90-H4",
-   "signal_id": "USDJPY-H4-ppo_flip-1793980800",
-   "side": "BUY",
-   "lots": 0.01,
-   "price_open": 158.493,
-   "sl": 157.519,
-   "tp": 160.921,
-   "price": 160.885,
-   "profit": 14.87,
-   "time": "2026-11-06T20:01:08+00:00"
-  },
   {
    "ticket": 2930035458,
    "symbol": "EURJPY",
@@ -49,8 +21,8 @@
    "price_open": 174.34,
    "sl": 175.089,
    "tp": 172.663,
-   "price": 174.755,
-   "profit": -5.16,
+   "price": 174.737,
+   "profit": -4.93,
    "time": "2026-11-25T04:01:45+00:00"
   },
   {
@@ -63,8 +35,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94586,
-   "profit": 3.35,
+   "price": 0.94589,
+   "profit": 3.31,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -77,8 +49,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22666.5,
-   "profit": 6.14,
+   "price": 22668.5,
+   "profit": 6.19,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -91,8 +63,8 @@
    "price_open": 25489.7,
    "sl": 25712.7,
    "tp": 25187.7,
-   "price": 25608.6,
-   "profit": -9.04,
+   "price": 25610.6,
+   "profit": -9.19,
    "time": "2026-11-30T12:09:08+00:00"
   },
   {
@@ -105,12 +77,38 @@
    "price_open": 106.603,
    "sl": 106.064,
    "tp": null,
-   "price": 106.682,
-   "profit": 1.47,
+   "price": 106.689,
+   "profit": 1.6,
    "time": "2026-12-01T20:02:02+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2815255163,
+   "signal_id": "USDJPY-H4-ppo_flip-1793980800",
+   "time": "2026-12-02T08:08:41.319371+00:00",
+   "symbol": "USDJPY",
+   "system": "TL90-H4",
+   "side": "BUY",
+   "lots": 0.01,
+   "price_open": 158.493,
+   "price": 160.921,
+   "reason": "TP",
+   "profit": 15.09
+  },
+  {
+   "ticket": 2815255153,
+   "signal_id": "USDJPY-H4-macd_filtered-1793980800",
+   "time": "2026-12-02T08:08:40.194393+00:00",
+   "symbol": "USDJPY",
+   "system": "TL101-H4",
+   "side": "BUY",
+   "lots": 0.01,
+   "price_open": 158.493,
+   "price": 160.921,
+   "reason": "TP",
+   "profit": 15.09
+  },
   {
    "ticket": 2937035815,
    "signal_id": "CHFJPY-H4-mr_crsi_year-1795593600",
@@ -279,32 +277,6 @@
    "price": 1.09482,
    "reason": "SL",
    "profit": -4.71
-  },
-  {
-   "ticket": 2912807999,
-   "signal_id": "US500-H4-pa_ins_year-1795420800",
-   "time": "2026-11-23T15:21:08.930578+00:00",
-   "symbol": "US500",
-   "system": "TL895-H4",
-   "side": "BUY",
-   "lots": 0.14,
-   "price_open": 7116.54,
-   "price": 7269.96,
-   "reason": "TP",
-   "profit": 21.48
-  },
-  {
-   "ticket": 2838587551,
-   "signal_id": "GBPUSD-D1-mo_st50_don-1794355200",
-   "time": "2026-11-23T12:47:21.685967+00:00",
-   "symbol": "GBPUSD",
-   "system": "TL623-D1",
-   "side": "SELL",
-   "lots": 0.01,
-   "price_open": 1.32748,
-   "price": 1.3069600000000001,
-   "reason": "TP",
-   "profit": 20.52
   }
  ],
  "fills": [
@@ -909,8 +881,8 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-02T08:01:21.760544+00:00",
-  "symbols": 40,
+  "time": "2026-12-02T08:07:04.807730+00:00",
+  "symbols": 41,
   "ok": true
  },
  "skipped": [
