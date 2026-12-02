@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-02T07:01:20.322608+00:00",
+ "time": "2026-12-02T07:10:38.920245+00:00",
  "account": "DEMO",
- "balance": 10585.12,
- "equity": 10623.4,
+ "balance": 10592.71,
+ "equity": 10620.61,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 158.493,
    "sl": 157.519,
    "tp": 160.921,
-   "price": 160.86,
-   "profit": 14.71,
+   "price": 160.769,
+   "profit": 14.16,
    "time": "2026-11-06T20:01:07+00:00"
   },
   {
@@ -35,8 +35,8 @@
    "price_open": 158.493,
    "sl": 157.519,
    "tp": 160.921,
-   "price": 160.86,
-   "profit": 14.71,
+   "price": 160.769,
+   "profit": 14.16,
    "time": "2026-11-06T20:01:08+00:00"
   },
   {
@@ -49,23 +49,9 @@
    "price_open": 174.34,
    "sl": 175.089,
    "tp": 172.663,
-   "price": 174.72,
-   "profit": -4.72,
+   "price": 174.733,
+   "profit": -4.89,
    "time": "2026-11-25T04:01:45+00:00"
-  },
-  {
-   "ticket": 2937035815,
-   "symbol": "CHFJPY",
-   "system": "TL470-H4",
-   "signal_id": "CHFJPY-H4-mr_crsi_year-1795593600",
-   "side": "SELL",
-   "lots": 0.01,
-   "price_open": 191.378,
-   "sl": 190.158,
-   "tp": null,
-   "price": 190.078,
-   "profit": 8.08,
-   "time": "2026-11-25T16:02:00+00:00"
   },
   {
    "ticket": 2948431323,
@@ -77,8 +63,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94548,
-   "profit": 3.89,
+   "price": 0.94515,
+   "profit": 4.35,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -91,8 +77,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22623.5,
-   "profit": 5.04,
+   "price": 22607.5,
+   "profit": 4.63,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -105,8 +91,8 @@
    "price_open": 25489.7,
    "sl": 25712.7,
    "tp": 25187.7,
-   "price": 25559.6,
-   "profit": -5.31,
+   "price": 25553.6,
+   "profit": -4.86,
    "time": "2026-11-30T12:09:08+00:00"
   },
   {
@@ -119,12 +105,25 @@
    "price_open": 106.603,
    "sl": 106.064,
    "tp": null,
-   "price": 106.704,
-   "profit": 1.88,
+   "price": 106.622,
+   "profit": 0.35,
    "time": "2026-12-01T20:02:02+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2937035815,
+   "signal_id": "CHFJPY-H4-mr_crsi_year-1795593600",
+   "time": "2026-12-02T07:10:37.560905+00:00",
+   "symbol": "CHFJPY",
+   "system": "TL470-H4",
+   "side": "SELL",
+   "lots": 0.01,
+   "price_open": 191.378,
+   "price": 190.158,
+   "reason": "SL",
+   "profit": 7.59
+  },
   {
    "ticket": 2852471228,
    "signal_id": "AUDJPY-H4-vb_dq_calm-1794585600",
@@ -306,19 +305,6 @@
    "price": 1.3069600000000001,
    "reason": "TP",
    "profit": 20.52
-  },
-  {
-   "ticket": 2897140596,
-   "signal_id": "EURJPY-H4-pa_ins_year-1795161600",
-   "time": "2026-11-23T06:19:27.877915+00:00",
-   "symbol": "EURJPY",
-   "system": "TL895-H4",
-   "side": "SELL",
-   "lots": 0.02,
-   "price_open": 174.082,
-   "price": 174.81,
-   "reason": "SL",
-   "profit": -9.16
   }
  ],
  "fills": [
@@ -923,7 +909,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-02T06:01:02.932779+00:00",
+  "time": "2026-12-02T07:01:50.072670+00:00",
   "symbols": 41,
   "ok": true
  },
