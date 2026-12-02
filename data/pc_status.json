@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-02T11:07:03.072870+00:00",
+ "time": "2026-12-02T11:10:46.741977+00:00",
  "account": "DEMO",
- "balance": 10613.59,
- "equity": 10615.7,
+ "balance": 10596.64,
+ "equity": 10614.64,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94505,
-   "profit": 4.49,
+   "price": 0.94491,
+   "profit": 4.69,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -35,23 +35,9 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22666.0,
-   "profit": 6.12,
+   "price": 22674.5,
+   "profit": 6.34,
    "time": "2026-11-27T04:01:48+00:00"
-  },
-  {
-   "ticket": 2962234643,
-   "symbol": "DE30",
-   "system": "TL493-H4",
-   "signal_id": "DE30-H4-mr_reclaim_chop-1796025600",
-   "side": "SELL",
-   "lots": 0.07,
-   "price_open": 25489.7,
-   "sl": 25712.7,
-   "tp": 25187.7,
-   "price": 25690.6,
-   "profit": -15.27,
-   "time": "2026-11-30T12:09:08+00:00"
   },
   {
    "ticket": 2973089748,
@@ -63,12 +49,25 @@
    "price_open": 106.603,
    "sl": 106.064,
    "tp": null,
-   "price": 106.967,
-   "profit": 6.77,
+   "price": 106.978,
+   "profit": 6.97,
    "time": "2026-12-01T20:02:02+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2962234643,
+   "signal_id": "DE30-H4-mr_reclaim_chop-1796025600",
+   "time": "2026-12-02T11:10:45.398256+00:00",
+   "symbol": "DE30",
+   "system": "TL493-H4",
+   "side": "SELL",
+   "lots": 0.07,
+   "price_open": 25489.7,
+   "price": 25712.7,
+   "reason": "SL",
+   "profit": -16.95
+  },
   {
    "ticket": 2930035458,
    "signal_id": "EURJPY-H4-pa_ins_year-1795564800",
@@ -250,19 +249,6 @@
    "price": 190.944,
    "reason": "SL",
    "profit": -7.19
-  },
-  {
-   "ticket": 2927545806,
-   "signal_id": "AUDCAD-H4-mr_stoch_raw-1795536000",
-   "time": "2026-11-25T04:40:12.930345+00:00",
-   "symbol": "AUDCAD",
-   "system": "TL174-H4",
-   "side": "BUY",
-   "lots": 0.02,
-   "price_open": 0.9476,
-   "price": 0.94092,
-   "reason": "SL",
-   "profit": -9.36
   }
  ],
  "fills": [
@@ -867,7 +853,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-02T11:01:23.572879+00:00",
+  "time": "2026-12-02T11:07:55.760384+00:00",
   "symbols": 41,
   "ok": true
  },
