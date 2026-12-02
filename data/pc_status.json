@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-02T13:00:40.854137+00:00",
+ "time": "2026-12-02T13:03:24.838913+00:00",
  "account": "DEMO",
  "balance": 10596.64,
- "equity": 10613.87,
+ "equity": 10613.59,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94497,
-   "profit": 4.6,
+   "price": 0.9447,
+   "profit": 4.98,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22653.5,
-   "profit": 5.81,
+   "price": 22648.0,
+   "profit": 5.66,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -51,9 +51,23 @@
    "price_open": 106.603,
    "sl": 106.064,
    "tp": null,
-   "price": 106.97,
-   "profit": 6.82,
+   "price": 106.943,
+   "profit": 6.32,
    "time": "2026-12-01T20:02:02+00:00"
+  },
+  {
+   "ticket": 2977312830,
+   "symbol": "CHFJPY",
+   "system": "TL470-H4",
+   "signal_id": "CHFJPY-H4-mr_crsi_year-1796198400",
+   "side": "SELL",
+   "lots": 0.01,
+   "price_open": 190.027,
+   "sl": 191.493,
+   "tp": null,
+   "price": 190.029,
+   "profit": -0.01,
+   "time": "2026-12-02T13:03:04+00:00"
   }
  ],
  "closed": [
@@ -254,6 +268,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-02T13:03:03.713732+00:00",
+   "signal": "CHFJPY-H4-mr_crsi_year-1796198400",
+   "symbol": "CHFJPY",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 190.027,
+   "fill": 190.027,
+   "signal_entry": 190.211,
+   "slip_pts": -0.0,
+   "spread_pts": 15.0,
+   "drift_r": 0.144,
+   "delay_s": 3784
+  },
   {
    "time": "2026-12-01T20:02:02.759621+00:00",
    "signal": "AUDJPY-H4-vb_dq_calm-1796140800",
@@ -813,20 +842,6 @@
    "slip_pts": 0.0,
    "drift_r": -0.009,
    "delay_s": 89
-  },
-  {
-   "time": "2026-11-10T04:01:31.191129+00:00",
-   "signal": "USOIL-H4-mr_stoch_gold-1794268800",
-   "symbol": "USOIL",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "BUY",
-   "asked": 85.03,
-   "fill": 85.03,
-   "signal_entry": 84.907,
-   "slip_pts": 0.0,
-   "drift_r": 0.045,
-   "delay_s": 91
   }
  ],
  "swap_watch": {
@@ -855,7 +870,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-02T12:01:43.291893+00:00",
+  "time": "2026-12-02T13:03:03.666858+00:00",
   "symbols": 41,
   "ok": true
  },
