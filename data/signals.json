@@ -395,7 +395,7 @@
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 1.467,
-  "stop_now": 158.462
+  "stop_now": 159.429
  },
  {
   "id": "JP225-H4-ema_cross-1795780800",
@@ -676,7 +676,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 1074.0,
-  "stop_now": 26494.2
+  "stop_now": 26518.35
  },
  {
   "id": "JP225-H4-mo_acc_year-1795665600",
@@ -2440,15 +2440,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.041,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 2.733,
+  "exit_time": "2026-12-01T20:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 108.523
+  "stop_now": 108.523,
+  "exit_reason": "Rev",
+  "exit_price": 106.608
  },
  {
   "id": "NAS100-H4-pa_maru_range-1794787200",
@@ -2552,15 +2554,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5 (แท่งที่ใหม่กว่านั้น: yahoo)",
   "cost_r": 0.004,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 0.201,
+  "exit_time": "2026-12-01T00:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "energy",
   "trail_dist": 7.245,
-  "stop_now": 86.065
+  "stop_now": 86.065,
+  "exit_reason": "Trail",
+  "exit_price": 86.065
  },
  {
   "id": "BTCUSD-D1-vb_atrb_r50-1794614400",
@@ -2664,15 +2668,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.041,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 3.016,
+  "exit_time": "2026-12-01T20:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 108.644
+  "stop_now": 108.644,
+  "exit_reason": "Rev",
+  "exit_price": 106.608
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1794585600",
@@ -2719,15 +2725,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.04,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 3.082,
+  "exit_time": "2026-12-01T20:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 108.755
+  "stop_now": 108.755,
+  "exit_reason": "Rev",
+  "exit_price": 106.608
  },
  {
   "id": "AUDCAD-H4-mr_drop_wild-1794542400",
