@@ -109,7 +109,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 824.2,
-  "stop_now": 26846.77
+  "stop_now": 26949.4
  },
  {
   "id": "JP225-H4-mo_acc_year-1796241600",
@@ -157,15 +157,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.009,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.784,
+  "exit_time": "2026-12-03T16:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1211.58,
-  "stop_now": 61787.48
+  "stop_now": 61787.48,
+  "exit_reason": "Trail",
+  "exit_price": 61787.48
  },
  {
   "id": "NAS100-H4-pa_maru_range-1796241600",
@@ -391,7 +393,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 190.227
+  "stop_now": 190.098
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
