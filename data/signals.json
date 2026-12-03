@@ -109,7 +109,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.057,
-  "stop_now": 210.597
+  "stop_now": 210.222
  },
  {
   "id": "DE30-H4-vb_dq_t200-1796212800",
@@ -165,7 +165,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 247.14,
-  "stop_now": 25613.96
+  "stop_now": 25621.96
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1796198400",
@@ -221,7 +221,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 190.764
+  "stop_now": 190.737
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
@@ -621,7 +621,7 @@
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 1.467,
-  "stop_now": 159.429
+  "stop_now": 160.009
  },
  {
   "id": "JP225-H4-ema_cross-1795780800",
