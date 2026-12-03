@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-03T16:00:41.853902+00:00",
+ "time": "2026-12-03T16:03:27.260112+00:00",
  "account": "DEMO",
- "balance": 10587.42,
- "equity": 10584.39,
+ "balance": 10571.24,
+ "equity": 10581.13,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94429,
-   "profit": 5.55,
+   "price": 0.94472,
+   "profit": 4.95,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -35,8 +35,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22347.0,
-   "profit": -2.02,
+   "price": 22378.5,
+   "profit": -1.21,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -49,8 +49,8 @@
    "price_open": 190.027,
    "sl": 190.227,
    "tp": null,
-   "price": 188.944,
-   "profit": 6.74,
+   "price": 189.02,
+   "profit": 6.26,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -63,8 +63,8 @@
    "price_open": 25841.6,
    "sl": 25711.7,
    "tp": null,
-   "price": 25808.8,
-   "profit": -2.49,
+   "price": 25840.8,
+   "profit": -0.06,
    "time": "2026-12-02T16:01:11+00:00"
   },
   {
@@ -77,23 +77,9 @@
    "price_open": 209.308,
    "sl": 208.902,
    "tp": null,
-   "price": 208.556,
-   "profit": 4.68,
+   "price": 208.663,
+   "profit": 4.01,
    "time": "2026-12-02T20:01:36+00:00"
-  },
-  {
-   "ticket": 2980399823,
-   "symbol": "JP225",
-   "system": "TL596-H4",
-   "signal_id": "JP225-H4-mo_acc_year-1796241600",
-   "side": "SELL",
-   "lots": 3.0,
-   "price_open": 60920.9,
-   "sl": 61787.5,
-   "tp": null,
-   "price": 61663.1,
-   "profit": -13.86,
-   "time": "2026-12-03T01:00:53+00:00"
   },
   {
    "ticket": 2985030386,
@@ -105,12 +91,25 @@
    "price_open": 25787.8,
    "sl": 25961.1,
    "tp": 25522.9,
-   "price": 25809.3,
-   "profit": -1.63,
+   "price": 25841.3,
+   "profit": -4.06,
    "time": "2026-12-03T12:01:19+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2980399823,
+   "signal_id": "JP225-H4-mo_acc_year-1796241600",
+   "time": "2026-12-03T16:03:11.091556+00:00",
+   "symbol": "JP225",
+   "system": "TL596-H4",
+   "side": "SELL",
+   "lots": 3.0,
+   "price_open": 60920.9,
+   "price": 61787.5,
+   "reason": "SL",
+   "profit": -16.18
+  },
   {
    "ticket": 2973089748,
    "signal_id": "AUDJPY-H4-vb_dq_calm-1796140800",
@@ -292,19 +291,6 @@
    "price": 83.868,
    "reason": "\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e1b\u0e34\u0e14",
    "profit": 255.8
-  },
-  {
-   "ticket": 2927545755,
-   "signal_id": "USDCAD-H4-bb_breakout-1795536000",
-   "time": "2026-11-25T17:01:47.434978+00:00",
-   "symbol": "USDCAD",
-   "system": "TL29-H4",
-   "side": "SELL",
-   "lots": 0.03,
-   "price_open": 1.427,
-   "price": 1.42081,
-   "reason": "TP",
-   "profit": 13.07
   }
  ],
  "fills": [
@@ -914,7 +900,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-03T15:01:24.885672+00:00",
+  "time": "2026-12-03T16:01:35.635381+00:00",
   "symbols": 41,
   "ok": true
  },
