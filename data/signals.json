@@ -157,15 +157,17 @@
   "reverse_of": "LONG",
   "price_source": "Exness MT5",
   "cost_r": 0.006,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.415,
+  "exit_time": "2026-12-03T04:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 785.33,
-  "stop_now": 27916.79
+  "stop_now": 27916.79,
+  "exit_reason": "Rev",
+  "exit_price": 27533.86
  },
  {
   "id": "GBPJPY-H4-pa_ins_wild-1796227200",
@@ -221,7 +223,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.057,
-  "stop_now": 209.623
+  "stop_now": 209.437
  },
  {
   "id": "DE30-H4-vb_dq_t200-1796212800",
@@ -333,7 +335,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 190.309
+  "stop_now": 190.227
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
