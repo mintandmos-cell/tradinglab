@@ -7,7 +7,7 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-03T12:00:25.088867+00:00",
+ "time": "2026-12-03T12:01:37.594374+00:00",
  "account": "DEMO",
  "balance": 10587.42,
  "equity": 10603.62,
@@ -23,8 +23,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94412,
-   "profit": 5.79,
+   "price": 0.94442,
+   "profit": 5.37,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22415.1,
-   "profit": -0.28,
+   "price": 22420.5,
+   "profit": -0.14,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -51,8 +51,8 @@
    "price_open": 190.027,
    "sl": 190.227,
    "tp": null,
-   "price": 189.09,
-   "profit": 5.84,
+   "price": 189.069,
+   "profit": 5.97,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -65,8 +65,8 @@
    "price_open": 25841.6,
    "sl": 25711.7,
    "tp": null,
-   "price": 25785.0,
-   "profit": -4.29,
+   "price": 25786.8,
+   "profit": -4.16,
    "time": "2026-12-02T16:01:11+00:00"
   },
   {
@@ -79,8 +79,8 @@
    "price_open": 209.308,
    "sl": 208.902,
    "tp": null,
-   "price": 208.18,
-   "profit": 7.03,
+   "price": 208.167,
+   "profit": 7.11,
    "time": "2026-12-02T20:01:36+00:00"
   },
   {
@@ -93,9 +93,23 @@
    "price_open": 60920.9,
    "sl": 61812.4,
    "tp": null,
-   "price": 60808.1,
-   "profit": 2.11,
+   "price": 60813.1,
+   "profit": 2.01,
    "time": "2026-12-03T01:00:53+00:00"
+  },
+  {
+   "ticket": 2985030386,
+   "symbol": "DE30",
+   "system": "TL493-H4",
+   "signal_id": "DE30-H4-mr_reclaim_chop-1796284800",
+   "side": "SELL",
+   "lots": 0.07,
+   "price_open": 25787.8,
+   "sl": 25961.1,
+   "tp": 25522.9,
+   "price": 25787.3,
+   "profit": 0.04,
+   "time": "2026-12-03T12:01:19+00:00"
   }
  ],
  "closed": [
@@ -296,6 +310,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-03T12:01:18.619923+00:00",
+   "signal": "DE30-H4-mr_reclaim_chop-1796284800",
+   "symbol": "DE30",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 25787.8,
+   "fill": 25787.8,
+   "signal_entry": 25785.8,
+   "slip_pts": -0.0,
+   "spread_pts": 5.0,
+   "drift_r": -0.011,
+   "delay_s": 79
+  },
   {
    "time": "2026-12-03T01:00:53.010399+00:00",
    "signal": "JP225-H4-mo_acc_year-1796241600",
@@ -859,20 +888,6 @@
    "slip_pts": 0.0,
    "drift_r": 0.098,
    "delay_s": 149
-  },
-  {
-   "time": "2026-11-12T00:01:45.313538+00:00",
-   "signal": "GBPUSD-D1-mo_st50_don-1794355200",
-   "symbol": "GBPUSD",
-   "tf": "D1",
-   "status": "TRIAL",
-   "side": "SELL",
-   "asked": 1.32748,
-   "fill": 1.32748,
-   "signal_entry": 1.32772,
-   "slip_pts": -0.0,
-   "drift_r": 0.023,
-   "delay_s": 105
   }
  ],
  "swap_watch": {
@@ -901,7 +916,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-03T11:00:53.369712+00:00",
+  "time": "2026-12-03T12:01:18.573055+00:00",
   "symbols": 41,
   "ok": true
  },
