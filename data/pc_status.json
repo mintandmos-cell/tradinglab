@@ -9,10 +9,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-04T08:01:26.353895+00:00",
+ "time": "2026-12-04T08:05:08.529902+00:00",
  "account": "DEMO",
- "balance": 10571.24,
- "equity": 10594.03,
+ "balance": 10561.48,
+ "equity": 10592.43,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -25,8 +25,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.93857,
-   "profit": 13.56,
+   "price": 0.93877,
+   "profit": 13.28,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -39,8 +39,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22203.5,
-   "profit": -5.68,
+   "price": 22177.5,
+   "profit": -6.34,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -53,23 +53,9 @@
    "price_open": 190.027,
    "sl": 190.098,
    "tp": null,
-   "price": 188.764,
-   "profit": 7.85,
+   "price": 188.714,
+   "profit": 8.16,
    "time": "2026-12-02T13:03:04+00:00"
-  },
-  {
-   "ticket": 2978960107,
-   "symbol": "DE30",
-   "system": "TL637-H4",
-   "signal_id": "DE30-H4-vb_dq_t200-1796212800",
-   "side": "BUY",
-   "lots": 0.07,
-   "price_open": 25841.6,
-   "sl": 25712.6,
-   "tp": null,
-   "price": 25759.6,
-   "profit": -6.2,
-   "time": "2026-12-02T16:01:11+00:00"
   },
   {
    "ticket": 2979755489,
@@ -81,8 +67,8 @@
    "price_open": 209.308,
    "sl": 208.902,
    "tp": null,
-   "price": 208.231,
-   "profit": 6.69,
+   "price": 208.274,
+   "profit": 6.42,
    "time": "2026-12-02T20:01:36+00:00"
   },
   {
@@ -95,8 +81,8 @@
    "price_open": 25787.8,
    "sl": 25961.1,
    "tp": 25522.9,
-   "price": 25760.1,
-   "profit": 2.1,
+   "price": 25708.6,
+   "profit": 5.98,
    "time": "2026-12-03T12:01:19+00:00"
   },
   {
@@ -109,12 +95,25 @@
    "price_open": 174.056,
    "sl": 174.418,
    "tp": 172.454,
-   "price": 173.876,
-   "profit": 4.47,
+   "price": 173.917,
+   "profit": 3.45,
    "time": "2026-12-03T23:01:21+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2978960107,
+   "signal_id": "DE30-H4-vb_dq_t200-1796212800",
+   "time": "2026-12-04T08:05:07.420554+00:00",
+   "symbol": "DE30",
+   "system": "TL637-H4",
+   "side": "BUY",
+   "lots": 0.07,
+   "price_open": 25841.6,
+   "price": 25712.6,
+   "reason": "SL",
+   "profit": -9.76
+  },
   {
    "ticket": 2980399823,
    "signal_id": "JP225-H4-mo_acc_year-1796241600",
@@ -296,19 +295,6 @@
    "price": 209.354,
    "reason": "SL",
    "profit": -9.54
-  },
-  {
-   "ticket": 2784039462,
-   "signal_id": "USOIL-H1-vol_breakout-1793624400",
-   "time": "2026-11-26T12:01:47.809727+00:00",
-   "symbol": "USOIL",
-   "system": "TL56-H1",
-   "side": "SELL",
-   "lots": 0.02,
-   "price_open": 96.658,
-   "price": 83.868,
-   "reason": "\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e1b\u0e34\u0e14",
-   "profit": 255.8
   }
  ],
  "fills": [
@@ -919,11 +905,29 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-04T07:01:06.448250+00:00",
+  "time": "2026-12-04T08:01:55.916832+00:00",
   "symbols": 41,
   "ok": true
  },
  "skipped": [
+  {
+   "signal_id": "XAUUSD-H4-pa_sold_m3-1796356800",
+   "symbol": "XAUUSD",
+   "time": "2026-12-04T08:01:55.948082+00:00",
+   "reason": "lot 0.0010 < min 0.01 (0.01 lot would risk 1.04% > ceiling 0.0%)"
+  },
+  {
+   "signal_id": "JP225-H4-mo_acc_year-1796342400",
+   "symbol": "JP225",
+   "time": "2026-12-04T08:01:55.948082+00:00",
+   "reason": "lot 0.8535 < min 3.0 (3.0 lot would risk 0.35% > ceiling 0.0%)"
+  },
+  {
+   "signal_id": "XAUUSD-H4-pa_mss_m3-1796356800",
+   "symbol": "XAUUSD",
+   "time": "2026-12-04T08:01:55.932452+00:00",
+   "reason": "lot 0.0024 < min 0.01 (0.01 lot would risk 1.04% > ceiling 1.0%)"
+  },
   {
    "signal_id": "JP225-H4-mo_acc_year-1796328000",
    "symbol": "JP225",
