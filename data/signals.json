@@ -383,15 +383,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.03,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-04T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": null,
-  "stop_now": 25961.07
+  "stop_now": 25961.07,
+  "exit_reason": "SL",
+  "exit_price": 25961.07
  },
  {
   "id": "NAS100-H4-pa_maru_range-1796256000",
@@ -669,15 +671,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.017,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.393,
+  "exit_time": "2026-12-04T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 247.14,
-  "stop_now": 25711.66
+  "stop_now": 25711.66,
+  "exit_reason": "Trail",
+  "exit_price": 25711.66
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1796198400",
@@ -733,7 +737,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 190.098
+  "stop_now": 190.035
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
@@ -1354,15 +1358,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.034,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 1.5,
+  "exit_time": "2026-12-04T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "aud_cross",
   "trail_dist": null,
-  "stop_now": 0.95506
+  "stop_now": 0.95506,
+  "exit_reason": "TP",
+  "exit_price": 0.93796
  },
  {
   "id": "NAS100-H4-pa_maru_range-1795737600",
