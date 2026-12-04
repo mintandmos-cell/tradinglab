@@ -213,15 +213,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.009,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.981,
+  "exit_time": "2026-12-04T04:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1230.75,
-  "stop_now": 60947.05
+  "stop_now": 60947.05,
+  "exit_reason": "Rev",
+  "exit_price": 60267.9
  },
  {
   "id": "BTCUSD-D1-vb_atrb_r50-1796256000",
@@ -437,15 +439,17 @@
   "reverse_of": "SHORT",
   "price_source": "Exness MT5",
   "cost_r": 0.006,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.851,
+  "exit_time": "2026-12-04T04:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 824.2,
-  "stop_now": 26949.4
+  "stop_now": 26949.4,
+  "exit_reason": "Trail",
+  "exit_price": 26949.4
  },
  {
   "id": "JP225-H4-mo_acc_year-1796241600",
