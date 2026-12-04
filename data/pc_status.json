@@ -8,10 +8,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-04T16:00:16.041626+00:00",
+ "time": "2026-12-04T16:02:28.698087+00:00",
  "account": "DEMO",
  "balance": 10562.69,
- "equity": 10572.74,
+ "equity": 10570.95,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -24,8 +24,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22335.1,
-   "profit": -2.32,
+   "price": 22352.5,
+   "profit": -1.88,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -38,8 +38,8 @@
    "price_open": 190.027,
    "sl": 190.035,
    "tp": null,
-   "price": 188.728,
-   "profit": 8.09,
+   "price": 188.78,
+   "profit": 7.77,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -52,8 +52,8 @@
    "price_open": 209.308,
    "sl": 208.902,
    "tp": null,
-   "price": 208.697,
-   "profit": 3.81,
+   "price": 208.756,
+   "profit": 3.44,
    "time": "2026-12-02T20:01:36+00:00"
   },
   {
@@ -66,9 +66,37 @@
    "price_open": 174.056,
    "sl": 174.418,
    "tp": 172.454,
-   "price": 174.037,
-   "profit": 0.47,
+   "price": 174.082,
+   "profit": -0.65,
    "time": "2026-12-03T23:01:21+00:00"
+  },
+  {
+   "ticket": 2996165418,
+   "symbol": "USDCAD",
+   "system": "TL704-H4",
+   "signal_id": "USDCAD-H4-vb_hv_r50-1796385600",
+   "side": "SELL",
+   "lots": 0.03,
+   "price_open": 1.42087,
+   "sl": 1.4253,
+   "tp": null,
+   "price": 1.42087,
+   "profit": 0.0,
+   "time": "2026-12-04T16:01:35+00:00"
+  },
+  {
+   "ticket": 2996166465,
+   "symbol": "DE30",
+   "system": "TL637-H4",
+   "signal_id": "DE30-H4-vb_dq_t200-1796371200",
+   "side": "BUY",
+   "lots": 0.07,
+   "price_open": 25951.1,
+   "sl": 25669.4,
+   "tp": null,
+   "price": 25945.6,
+   "profit": -0.42,
+   "time": "2026-12-04T16:01:52+00:00"
   }
  ],
  "closed": [
@@ -269,6 +297,36 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-04T16:01:50.838312+00:00",
+   "signal": "DE30-H4-vb_dq_t200-1796371200",
+   "symbol": "DE30",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 25951.1,
+   "fill": 25951.1,
+   "signal_entry": 25973.3,
+   "slip_pts": 0.0,
+   "spread_pts": 5.0,
+   "drift_r": -0.073,
+   "delay_s": 14511
+  },
+  {
+   "time": "2026-12-04T16:01:34.573135+00:00",
+   "signal": "USDCAD-H4-vb_hv_r50-1796385600",
+   "symbol": "USDCAD",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 1.42087,
+   "fill": 1.42087,
+   "signal_entry": 1.42099,
+   "slip_pts": -0.0,
+   "spread_pts": 11.0,
+   "drift_r": 0.028,
+   "delay_s": 95
+  },
   {
    "time": "2026-12-03T23:01:20.651179+00:00",
    "signal": "EURJPY-H1-mo_m121_gold-1796335200",
@@ -820,34 +878,6 @@
    "slip_pts": 0.0,
    "drift_r": 0.079,
    "delay_s": 179
-  },
-  {
-   "time": "2026-11-13T08:05:50.605810+00:00",
-   "signal": "AUDJPY-H4-squeeze_momentum-1794542400",
-   "symbol": "AUDJPY",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "SELL",
-   "asked": 108.643,
-   "fill": 108.643,
-   "signal_entry": 108.586,
-   "slip_pts": -0.0,
-   "drift_r": -0.08,
-   "delay_s": 351
-  },
-  {
-   "time": "2026-11-12T17:36:27.386395+00:00",
-   "signal": "NVDA-H1-mo_ppo_year-1794501000",
-   "symbol": "NVDA",
-   "tf": "H1",
-   "status": "TRIAL",
-   "side": "SELL",
-   "asked": 164.86,
-   "fill": 164.86,
-   "signal_entry": 164.58,
-   "slip_pts": -0.0,
-   "drift_r": -0.041,
-   "delay_s": 387
   }
  ],
  "swap_watch": {
@@ -876,7 +906,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-04T15:01:14.322985+00:00",
+  "time": "2026-12-04T16:01:34.541889+00:00",
   "symbols": 41,
   "ok": true
  },
