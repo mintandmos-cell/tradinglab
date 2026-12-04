@@ -8,10 +8,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-04T16:02:28.698087+00:00",
+ "time": "2026-12-04T16:18:23.621275+00:00",
  "account": "DEMO",
- "balance": 10562.69,
- "equity": 10570.95,
+ "balance": 10565.22,
+ "equity": 10568.55,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -24,8 +24,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22352.5,
-   "profit": -1.88,
+   "price": 22359.0,
+   "profit": -1.71,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -38,23 +38,9 @@
    "price_open": 190.027,
    "sl": 190.035,
    "tp": null,
-   "price": 188.78,
-   "profit": 7.77,
+   "price": 188.711,
+   "profit": 8.19,
    "time": "2026-12-02T13:03:04+00:00"
-  },
-  {
-   "ticket": 2979755489,
-   "symbol": "GBPJPY",
-   "system": "TL845-H4",
-   "signal_id": "GBPJPY-H4-pa_ins_wild-1796227200",
-   "side": "SELL",
-   "lots": 0.01,
-   "price_open": 209.308,
-   "sl": 208.902,
-   "tp": null,
-   "price": 208.756,
-   "profit": 3.44,
-   "time": "2026-12-02T20:01:36+00:00"
   },
   {
    "ticket": 2988968864,
@@ -66,8 +52,8 @@
    "price_open": 174.056,
    "sl": 174.418,
    "tp": 172.454,
-   "price": 174.082,
-   "profit": -0.65,
+   "price": 174.131,
+   "profit": -1.87,
    "time": "2026-12-03T23:01:21+00:00"
   },
   {
@@ -80,8 +66,8 @@
    "price_open": 1.42087,
    "sl": 1.4253,
    "tp": null,
-   "price": 1.42087,
-   "profit": 0.0,
+   "price": 1.42124,
+   "profit": -0.78,
    "time": "2026-12-04T16:01:35+00:00"
   },
   {
@@ -94,12 +80,25 @@
    "price_open": 25951.1,
    "sl": 25669.4,
    "tp": null,
-   "price": 25945.6,
-   "profit": -0.42,
+   "price": 25944.6,
+   "profit": -0.5,
    "time": "2026-12-04T16:01:52+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2979755489,
+   "signal_id": "GBPJPY-H4-pa_ins_wild-1796227200",
+   "time": "2026-12-04T16:18:22.449423+00:00",
+   "symbol": "GBPJPY",
+   "system": "TL845-H4",
+   "side": "SELL",
+   "lots": 0.01,
+   "price_open": 209.308,
+   "price": 208.902,
+   "reason": "SL",
+   "profit": 2.53
+  },
   {
    "ticket": 2985030386,
    "signal_id": "DE30-H4-mr_reclaim_chop-1796284800",
@@ -281,19 +280,6 @@
    "price": 1674.51,
    "reason": "SL",
    "profit": -10.27
-  },
-  {
-   "ticket": 2941986467,
-   "signal_id": "DE30-H4-mr_reclaim_chop-1795651200",
-   "time": "2026-11-30T12:18:27.828966+00:00",
-   "symbol": "DE30",
-   "system": "TL493-H4",
-   "side": "BUY",
-   "lots": 0.07,
-   "price_open": 25246.3,
-   "price": 25489.7,
-   "reason": "\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e1b\u0e34\u0e14",
-   "profit": 18.59
   }
  ],
  "fills": [
