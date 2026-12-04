@@ -1,17 +1,14 @@
 {
- "last_scan_hour": "2026-12-04 00:00:00+00:00",
- "new_signals": [
-  "BTCUSD-D1-vb_atrb_r50-1796256000",
-  "JP225-H4-mo_acc_year-1796328000"
- ],
+ "last_scan_hour": "2026-12-04 01:00:00+00:00",
+ "new_signals": [],
  "scan": {
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-04T00:00:28.572569+00:00",
+ "time": "2026-12-04T01:00:13.041611+00:00",
  "account": "DEMO",
  "balance": 10571.24,
- "equity": 10584.24,
+ "equity": 10586.92,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -24,8 +21,8 @@
    "price_open": 0.94825,
    "sl": 0.95506,
    "tp": 0.93796,
-   "price": 0.94495,
-   "profit": 4.62,
+   "price": 0.94469,
+   "profit": 4.99,
    "time": "2026-11-27T04:01:47+00:00"
   },
   {
@@ -38,8 +35,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22385.0,
-   "profit": -1.05,
+   "price": 22394.0,
+   "profit": -0.82,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -52,8 +49,8 @@
    "price_open": 190.027,
    "sl": 190.098,
    "tp": null,
-   "price": 188.685,
-   "profit": 8.34,
+   "price": 188.635,
+   "profit": 8.65,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -66,8 +63,8 @@
    "price_open": 25841.6,
    "sl": 25711.7,
    "tp": null,
-   "price": 25856.8,
-   "profit": 1.15,
+   "price": 25884.3,
+   "profit": 3.23,
    "time": "2026-12-02T16:01:11+00:00"
   },
   {
@@ -80,8 +77,8 @@
    "price_open": 209.308,
    "sl": 208.902,
    "tp": null,
-   "price": 208.639,
-   "profit": 4.16,
+   "price": 208.579,
+   "profit": 4.53,
    "time": "2026-12-02T20:01:36+00:00"
   },
   {
@@ -94,8 +91,8 @@
    "price_open": 25787.8,
    "sl": 25961.1,
    "tp": 25522.9,
-   "price": 25860.7,
-   "profit": -5.51,
+   "price": 25891.3,
+   "profit": -7.83,
    "time": "2026-12-03T12:01:19+00:00"
   },
   {
@@ -108,8 +105,8 @@
    "price_open": 174.056,
    "sl": 174.418,
    "tp": 172.454,
-   "price": 174.004,
-   "profit": 1.29,
+   "price": 173.938,
+   "profit": 2.93,
    "time": "2026-12-03T23:01:21+00:00"
   }
  ],
@@ -893,8 +890,8 @@
   }
  ],
  "swap_watch": {
-  "day": "2026-12-03",
-  "checked": 87,
+  "day": "2026-12-04",
+  "checked": 90,
   "charged": 3,
   "symbols": [
    "AAPL"
@@ -918,11 +915,23 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-03T23:01:20.604307+00:00",
+  "time": "2026-12-04T00:00:52.963875+00:00",
   "symbols": 41,
   "ok": true
  },
  "skipped": [
+  {
+   "signal_id": "JP225-H4-mo_acc_year-1796328000",
+   "symbol": "JP225",
+   "time": "2026-12-04T00:00:52.979505+00:00",
+   "reason": "lot 0.9857 < min 3.0 (3.0 lot would risk 0.30% > ceiling 0.0%)"
+  },
+  {
+   "signal_id": "BTCUSD-D1-vb_atrb_r50-1796256000",
+   "symbol": "BTCUSD",
+   "time": "2026-12-04T00:00:52.963875+00:00",
+   "reason": "lot 0.0023 < min 0.01 (0.01 lot would risk 0.44% > ceiling 0.0%)"
+  },
   {
    "signal_id": "NAS100-H4-pa_maru_range-1796256000",
    "symbol": "NAS100",
