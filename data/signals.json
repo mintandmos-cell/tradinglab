@@ -223,7 +223,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1419.02,
-  "stop_now": 60747.92
+  "stop_now": 60397.92
  },
  {
   "id": "XAUUSD-H4-pa_sold_m3-1796356800",
@@ -917,7 +917,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 189.719
+  "stop_now": 189.59
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
