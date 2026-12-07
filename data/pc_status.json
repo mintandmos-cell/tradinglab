@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-07T08:01:14.372769+00:00",
+ "time": "2026-12-07T08:02:26.794813+00:00",
  "account": "DEMO",
  "balance": 10551.68,
- "equity": 10558.29,
+ "equity": 10557.81,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22327.5,
-   "profit": -2.51,
+   "price": 22325.5,
+   "profit": -2.57,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 190.027,
    "sl": 189.719,
    "tp": null,
-   "price": 188.35,
-   "profit": 10.44,
+   "price": 188.34,
+   "profit": 10.5,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -51,8 +51,8 @@
    "price_open": 174.056,
    "sl": 174.418,
    "tp": 172.454,
-   "price": 173.982,
-   "profit": 1.84,
+   "price": 174.002,
+   "profit": 1.34,
    "time": "2026-12-03T23:01:21+00:00"
   },
   {
@@ -65,9 +65,23 @@
    "price_open": 1.42087,
    "sl": 1.42527,
    "tp": null,
-   "price": 1.42237,
-   "profit": -3.16,
+   "price": 1.42205,
+   "profit": -2.49,
    "time": "2026-12-04T16:01:35+00:00"
+  },
+  {
+   "ticket": 3009615359,
+   "symbol": "DE30",
+   "system": "TL493-H4",
+   "signal_id": "DE30-H4-mr_reclaim_chop-1796616000",
+   "side": "BUY",
+   "lots": 0.07,
+   "price_open": 25826.4,
+   "sl": 25661.0,
+   "tp": 26123.2,
+   "price": 25817.9,
+   "profit": -0.65,
+   "time": "2026-12-07T08:01:39+00:00"
   }
  ],
  "closed": [
@@ -268,6 +282,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-07T08:01:38.889157+00:00",
+   "signal": "DE30-H4-mr_reclaim_chop-1796616000",
+   "symbol": "DE30",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 25826.4,
+   "fill": 25826.4,
+   "signal_entry": 25845.9,
+   "slip_pts": 0.0,
+   "spread_pts": 5.0,
+   "drift_r": -0.105,
+   "delay_s": 99
+  },
   {
    "time": "2026-12-04T16:01:50.838312+00:00",
    "signal": "DE30-H4-vb_dq_t200-1796371200",
@@ -835,20 +864,6 @@
    "slip_pts": -0.0,
    "drift_r": -0.01,
    "delay_s": 106
-  },
-  {
-   "time": "2026-11-13T12:02:59.254155+00:00",
-   "signal": "USDCHF-H4-se_asia_calm-1794556800",
-   "symbol": "USDCHF",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "BUY",
-   "asked": 0.83791,
-   "fill": 0.83791,
-   "signal_entry": 0.83765,
-   "slip_pts": 0.0,
-   "drift_r": 0.079,
-   "delay_s": 179
   }
  ],
  "swap_watch": {
@@ -877,7 +892,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-07T07:00:41.450544+00:00",
+  "time": "2026-12-07T08:01:38.811033+00:00",
   "symbols": 41,
   "ok": true
  },
