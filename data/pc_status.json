@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-07T20:00:28.967052+00:00",
+ "time": "2026-12-07T20:01:40.128898+00:00",
  "account": "DEMO",
  "balance": 10533.39,
- "equity": 10550.45,
+ "equity": 10551.33,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22410.0,
-   "profit": -0.41,
+   "price": 22418.0,
+   "profit": -0.2,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 190.027,
    "sl": 189.538,
    "tp": null,
-   "price": 188.051,
-   "profit": 12.33,
+   "price": 188.063,
+   "profit": 12.25,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -51,9 +51,23 @@
    "price_open": 25826.4,
    "sl": 25661.0,
    "tp": 26123.2,
-   "price": 25893.9,
-   "profit": 5.14,
+   "price": 25901.9,
+   "profit": 5.75,
    "time": "2026-12-07T08:01:39+00:00"
+  },
+  {
+   "ticket": 3015484801,
+   "symbol": "JP225",
+   "system": "TL2-H4",
+   "signal_id": "JP225-H4-ema_cross-1796659200",
+   "side": "SELL",
+   "lots": 3.0,
+   "price_open": 59003.9,
+   "sl": 60616.7,
+   "tp": 56459.7,
+   "price": 58996.1,
+   "profit": 0.14,
+   "time": "2026-12-07T20:01:23+00:00"
   }
  ],
  "closed": [
@@ -254,6 +268,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-07T20:01:22.748430+00:00",
+   "signal": "JP225-H4-ema_cross-1796659200",
+   "symbol": "JP225",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 59003.9,
+   "fill": 59003.9,
+   "signal_entry": 58953.9,
+   "slip_pts": -0.0,
+   "spread_pts": 22.0,
+   "drift_r": -0.03,
+   "delay_s": 83
+  },
   {
    "time": "2026-12-07T08:01:38.889157+00:00",
    "signal": "DE30-H4-mr_reclaim_chop-1796616000",
@@ -822,20 +851,6 @@
    "slip_pts": 0.0,
    "drift_r": -0.472,
    "delay_s": 32511
-  },
-  {
-   "time": "2026-11-13T16:01:46.336394+00:00",
-   "signal": "EURJPY-H4-pa_ins_year-1794571200",
-   "symbol": "EURJPY",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "SELL",
-   "asked": 176.32,
-   "fill": 176.32,
-   "signal_entry": 176.314,
-   "slip_pts": -0.0,
-   "drift_r": -0.01,
-   "delay_s": 106
   }
  ],
  "swap_watch": {
@@ -864,7 +879,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-07T19:01:05.873526+00:00",
+  "time": "2026-12-07T20:01:22.701559+00:00",
   "symbols": 41,
   "ok": true
  },
