@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-07T16:00:21.451192+00:00",
+ "time": "2026-12-07T16:45:10.699746+00:00",
  "account": "DEMO",
- "balance": 10542.65,
- "equity": 10549.41,
+ "balance": 10533.39,
+ "equity": 10544.86,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22439.6,
-   "profit": 0.35,
+   "price": 22413.5,
+   "profit": -0.32,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -35,23 +35,9 @@
    "price_open": 190.027,
    "sl": 189.59,
    "tp": null,
-   "price": 188.222,
-   "profit": 11.26,
+   "price": 188.104,
+   "profit": 11.99,
    "time": "2026-12-02T13:03:04+00:00"
-  },
-  {
-   "ticket": 2996165418,
-   "symbol": "USDCAD",
-   "system": "TL704-H4",
-   "signal_id": "USDCAD-H4-vb_hv_r50-1796385600",
-   "side": "SELL",
-   "lots": 0.03,
-   "price_open": 1.42087,
-   "sl": 1.42527,
-   "tp": null,
-   "price": 1.42414,
-   "profit": -6.89,
-   "time": "2026-12-04T16:01:35+00:00"
   },
   {
    "ticket": 3009615359,
@@ -63,12 +49,25 @@
    "price_open": 25826.4,
    "sl": 25661.0,
    "tp": 26123.2,
-   "price": 25853.2,
-   "profit": 2.04,
+   "price": 25823.9,
+   "profit": -0.2,
    "time": "2026-12-07T08:01:39+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2996165418,
+   "signal_id": "USDCAD-H4-vb_hv_r50-1796385600",
+   "time": "2026-12-07T16:45:09.512275+00:00",
+   "symbol": "USDCAD",
+   "system": "TL704-H4",
+   "side": "SELL",
+   "lots": 0.03,
+   "price_open": 1.42087,
+   "price": 1.42527,
+   "reason": "SL",
+   "profit": -9.26
+  },
   {
    "ticket": 2988968864,
    "signal_id": "EURJPY-H1-mo_m121_gold-1796335200",
@@ -250,19 +249,6 @@
    "price": 106.619,
    "reason": "\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e1b\u0e34\u0e14",
    "profit": 30.29
-  },
-  {
-   "ticket": 2965951648,
-   "signal_id": "AUDJPY-H4-squeeze_momentum-1796068800",
-   "time": "2026-12-01T07:57:07.312174+00:00",
-   "symbol": "AUDJPY",
-   "system": "TL116-H4",
-   "side": "SELL",
-   "lots": 0.02,
-   "price_open": 105.551,
-   "price": 106.186,
-   "reason": "SL",
-   "profit": -7.95
   }
  ],
  "fills": [
@@ -876,7 +862,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-07T15:01:39.404340+00:00",
+  "time": "2026-12-07T16:01:14.638828+00:00",
   "symbols": 41,
   "ok": true
  },
