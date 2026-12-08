@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-08T04:00:40.466977+00:00",
+ "time": "2026-12-08T04:01:36.591767+00:00",
  "account": "DEMO",
  "balance": 10533.39,
- "equity": 10546.51,
+ "equity": 10546.27,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -37,8 +37,8 @@
    "price_open": 190.027,
    "sl": 189.418,
    "tp": null,
-   "price": 188.086,
-   "profit": 12.1,
+   "price": 188.079,
+   "profit": 12.14,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -65,8 +65,8 @@
    "price_open": 59003.9,
    "sl": 60616.7,
    "tp": 56459.7,
-   "price": 59703.1,
-   "profit": -13.07,
+   "price": 59718.1,
+   "profit": -13.35,
    "time": "2026-12-07T20:01:23+00:00"
   },
   {
@@ -79,9 +79,23 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21471,
-   "profit": 1.88,
+   "price": 1.21476,
+   "profit": 1.85,
    "time": "2026-12-08T00:01:00+00:00"
+  },
+  {
+   "ticket": 3017953792,
+   "symbol": "AUDCAD",
+   "system": "TL174-H4",
+   "signal_id": "AUDCAD-H4-mr_stoch_raw-1796688000",
+   "side": "BUY",
+   "lots": 0.02,
+   "price_open": 0.93643,
+   "sl": 0.93001,
+   "tp": 0.94405,
+   "price": 0.93645,
+   "profit": 0.03,
+   "time": "2026-12-08T04:01:16+00:00"
   }
  ],
  "closed": [
@@ -282,6 +296,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-08T04:01:15.919852+00:00",
+   "signal": "AUDCAD-H4-mr_stoch_raw-1796688000",
+   "symbol": "AUDCAD",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 0.93643,
+   "fill": 0.93643,
+   "signal_entry": 0.93563,
+   "slip_pts": 0.0,
+   "spread_pts": 12.0,
+   "drift_r": 0.142,
+   "delay_s": 76
+  },
   {
    "time": "2026-12-08T00:00:59.685457+00:00",
    "signal": "AUDNZD-D1-mr_touch_range-1796601600",
@@ -852,20 +881,6 @@
    "slip_pts": -0.0,
    "drift_r": 0.017,
    "delay_s": 107
-  },
-  {
-   "time": "2026-11-13T20:01:43.931268+00:00",
-   "signal": "AUDJPY-H4-vb_dq_calm-1794585600",
-   "symbol": "AUDJPY",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "SELL",
-   "asked": 108.243,
-   "fill": 108.243,
-   "signal_entry": 108.229,
-   "slip_pts": -0.0,
-   "drift_r": -0.027,
-   "delay_s": 104
   }
  ],
  "swap_watch": {
@@ -894,7 +909,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-08T03:00:56.232840+00:00",
+  "time": "2026-12-08T04:01:15.841736+00:00",
   "symbols": 41,
   "ok": true
  },
