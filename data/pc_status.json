@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-08T16:00:38.295052+00:00",
+ "time": "2026-12-08T16:02:16.007429+00:00",
  "account": "DEMO",
  "balance": 10533.39,
- "equity": 10534.81,
+ "equity": 10534.65,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22359.6,
-   "profit": -1.7,
+   "price": 22370.0,
+   "profit": -1.43,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 190.027,
    "sl": 189.212,
    "tp": null,
-   "price": 188.017,
-   "profit": 12.52,
+   "price": 188.004,
+   "profit": 12.6,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -65,8 +65,8 @@
    "price_open": 59003.9,
    "sl": 60616.7,
    "tp": 56459.7,
-   "price": 59224.2,
-   "profit": -4.12,
+   "price": 59244.2,
+   "profit": -4.49,
    "time": "2026-12-07T20:01:23+00:00"
   },
   {
@@ -79,8 +79,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21418,
-   "profit": 2.17,
+   "price": 1.21438,
+   "profit": 2.06,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -93,9 +93,23 @@
    "price_open": 0.93643,
    "sl": 0.93001,
    "tp": 0.94405,
-   "price": 0.93593,
-   "profit": -0.7,
+   "price": 0.93603,
+   "profit": -0.56,
    "time": "2026-12-08T04:01:16+00:00"
+  },
+  {
+   "ticket": 3023306025,
+   "symbol": "JP225",
+   "system": "TL596-H4",
+   "signal_id": "JP225-H4-mo_acc_year-1796731200",
+   "side": "SELL",
+   "lots": 3.0,
+   "price_open": 59234.8,
+   "sl": 60865.3,
+   "tp": null,
+   "price": 59244.2,
+   "profit": -0.17,
+   "time": "2026-12-08T16:01:59+00:00"
   }
  ],
  "closed": [
@@ -296,6 +310,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-08T16:01:58.389086+00:00",
+   "signal": "JP225-H4-mo_acc_year-1796731200",
+   "symbol": "JP225",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 59234.8,
+   "fill": 59234.8,
+   "signal_entry": 59229.8,
+   "slip_pts": -0.0,
+   "spread_pts": 44.0,
+   "drift_r": -0.003,
+   "delay_s": 118
+  },
   {
    "time": "2026-12-08T04:01:15.919852+00:00",
    "signal": "AUDCAD-H4-mr_stoch_raw-1796688000",
@@ -867,20 +896,6 @@
    "slip_pts": 0.0,
    "drift_r": 0.018,
    "delay_s": 112
-  },
-  {
-   "time": "2026-11-16T08:01:46.931660+00:00",
-   "signal": "XAUUSD-H4-pa_mss_m3-1794801600",
-   "symbol": "XAUUSD",
-   "tf": "H4",
-   "status": "ACTIVE",
-   "side": "SELL",
-   "asked": 3855.136,
-   "fill": 3855.136,
-   "signal_entry": 3856.5,
-   "slip_pts": -0.0,
-   "drift_r": 0.017,
-   "delay_s": 107
   }
  ],
  "swap_watch": {
@@ -909,7 +924,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-08T15:01:15.607760+00:00",
+  "time": "2026-12-08T16:01:58.326598+00:00",
   "symbols": 41,
   "ok": true
  },
