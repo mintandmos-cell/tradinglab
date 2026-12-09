@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-09T16:03:08.592940+00:00",
+ "time": "2026-12-09T16:40:03.259432+00:00",
  "account": "DEMO",
- "balance": 10533.41,
- "equity": 10537.14,
+ "balance": 10544.07,
+ "equity": 10526.29,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22510.0,
-   "profit": 2.15,
+   "price": 22421.6,
+   "profit": -0.11,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 190.027,
    "sl": 189.212,
    "tp": null,
-   "price": 188.795,
-   "profit": 7.64,
+   "price": 188.67,
+   "profit": 8.42,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -51,8 +51,8 @@
    "price_open": 25826.4,
    "sl": 25661.0,
    "tp": 26123.2,
-   "price": 26089.5,
-   "profit": 20.04,
+   "price": 26016.2,
+   "profit": 14.45,
    "time": "2026-12-07T08:01:39+00:00"
   },
   {
@@ -65,8 +65,8 @@
    "price_open": 59003.9,
    "sl": 60616.7,
    "tp": 56459.7,
-   "price": 60227.2,
-   "profit": -22.77,
+   "price": 60172.2,
+   "profit": -21.75,
    "time": "2026-12-07T20:01:23+00:00"
   },
   {
@@ -79,23 +79,9 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21544,
-   "profit": 1.49,
+   "price": 1.21561,
+   "profit": 1.4,
    "time": "2026-12-08T00:01:00+00:00"
-  },
-  {
-   "ticket": 3017953792,
-   "symbol": "AUDCAD",
-   "system": "TL174-H4",
-   "signal_id": "AUDCAD-H4-mr_stoch_raw-1796688000",
-   "side": "BUY",
-   "lots": 0.02,
-   "price_open": 0.93643,
-   "sl": 0.93001,
-   "tp": 0.94405,
-   "price": 0.94347,
-   "profit": 9.86,
-   "time": "2026-12-08T04:01:16+00:00"
   },
   {
    "ticket": 3023306025,
@@ -107,8 +93,8 @@
    "price_open": 59234.8,
    "sl": 60421.3,
    "tp": null,
-   "price": 60227.2,
-   "profit": -18.47,
+   "price": 60172.2,
+   "profit": -17.45,
    "time": "2026-12-08T16:01:59+00:00"
   },
   {
@@ -121,8 +107,8 @@
    "price_open": 106.166,
    "sl": 105.936,
    "tp": null,
-   "price": 106.488,
-   "profit": 3.99,
+   "price": 106.41,
+   "profit": 3.03,
    "time": "2026-12-09T12:03:14+00:00"
   },
   {
@@ -135,12 +121,25 @@
    "price_open": 26092.0,
    "sl": 25757.9,
    "tp": null,
-   "price": 26089.5,
-   "profit": -0.2,
+   "price": 26016.2,
+   "profit": -5.77,
    "time": "2026-12-09T16:02:50+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3017953792,
+   "signal_id": "AUDCAD-H4-mr_stoch_raw-1796688000",
+   "time": "2026-12-09T16:39:47.098151+00:00",
+   "symbol": "AUDCAD",
+   "system": "TL174-H4",
+   "side": "BUY",
+   "lots": 0.02,
+   "price_open": 0.93643,
+   "price": 0.94405,
+   "reason": "TP",
+   "profit": 10.66
+  },
   {
    "ticket": 2996165418,
    "signal_id": "USDCAD-H4-vb_hv_r50-1796385600",
@@ -322,19 +321,6 @@
    "price": 190.158,
    "reason": "SL",
    "profit": 7.59
-  },
-  {
-   "ticket": 2852471228,
-   "signal_id": "AUDJPY-H4-vb_dq_calm-1794585600",
-   "time": "2026-12-01T20:02:33.872340+00:00",
-   "symbol": "AUDJPY",
-   "system": "TL646-H4",
-   "side": "SELL",
-   "lots": 0.03,
-   "price_open": 108.243,
-   "price": 106.619,
-   "reason": "\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e1b\u0e34\u0e14",
-   "profit": 30.29
   }
  ],
  "fills": [
