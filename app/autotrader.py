@@ -685,12 +685,16 @@ def start_fourport(task_path: str | None = None) -> dict:
     from pathlib import Path
     root = Path(task_path or r"D:\FourPort\app")
     bat = root / "start_live.bat"
+    pulled = ""
+    if (root / ".git").exists():                     # FourPort's own checkout may be older than its launcher
+        r = subprocess.run(["git", "pull", "-q"], cwd=str(root), capture_output=True, text=True, timeout=300)
+        pulled = (r.stdout + r.stderr).strip()[-300:] or "ok"
     if not bat.exists():
-        return {"error": f"{bat} not found"}
+        return {"error": f"{bat} not found", "git_pull": pulled}
     try:
         p = subprocess.Popen(["cmd", "/c", "start", "FourPort start", "/min", "cmd", "/c", str(bat)], cwd=str(root),
                              creationflags=0x00000008 | 0x00000200)          # DETACHED_PROCESS | NEW_PROCESS_GROUP
-        return {"started": str(bat), "pid": p.pid, "at": datetime.now(timezone.utc).isoformat()}
+        return {"started": str(bat), "pid": p.pid, "git_pull": pulled, "at": datetime.now(timezone.utc).isoformat()}
     except Exception as e:
         return {"error": repr(e)[:200]}
 
