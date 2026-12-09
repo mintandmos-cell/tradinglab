@@ -1,9 +1,6 @@
 {
- "id": "2026-11-24-googl",
+ "id": "2026-12-09-start-fourport",
+ "start_fourport": true,
  "list_symbols": false,
- "cost_stats": true,
- "export_history": {
-  "GOOGL": "GOOGL"
- },
- "bars": 200000
+ "export_history": {}
 }

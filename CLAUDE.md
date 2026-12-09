@@ -220,6 +220,9 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   spread_ratio vs the tested spread of that UTC hour -> `spread_mult` (>= 10 fills/symbol, >= 50 total, > 1 only) scales
   spec spread in `symbol_spec`. Keep the news calendar filled (BLS/Fed schedules) — the intraday robot warns 45 days ahead.
 
+- FOURPORT START (user, 9 Dec 2026, away from the PC): pc_tasks `start_fourport` makes the robot launch D:\FourPort\app\start_live.bat
+  (`autotrader.start_fourport`) - FourPort is a separate program (own repo, 4 demo accounts, terminals, magic 8.xM); nothing else shared.
+
 ## Layout
 - `app/data.py` — MT5 (broker-exact, when the terminal is running) else Yahoo (FX/futures proxies) / Binance.
   With the repo secret `TWELVE_DATA_KEY` (user's request 27 Oct 2026) the newest FX/gold H1 bars come from Twelve Data spot

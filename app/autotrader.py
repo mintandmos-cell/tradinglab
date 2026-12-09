@@ -677,6 +677,24 @@ def swap_watch(c: dict, st: dict) -> None:
         log.warning("swap watch: %s", e)
 
 
+def start_fourport(task_path: str | None = None) -> dict:
+    """User, 9 Dec 2026 (away from the PC for days): start the separate FourPort demo robots (D:\\FourPort\\app\\start_live.bat)
+    in their own minimized windows. Only launches that one file; FourPort trades its own 4 demo accounts with its own
+    terminals and magic numbers, nothing of TradingLab is shared. Each FourPort robot refuses to run twice."""
+    import subprocess
+    from pathlib import Path
+    root = Path(task_path or r"D:\FourPort\app")
+    bat = root / "start_live.bat"
+    if not bat.exists():
+        return {"error": f"{bat} not found"}
+    try:
+        p = subprocess.Popen(["cmd", "/c", "start", "FourPort start", "/min", "cmd", "/c", str(bat)], cwd=str(root),
+                             creationflags=0x00000008 | 0x00000200)          # DETACHED_PROCESS | NEW_PROCESS_GROUP
+        return {"started": str(bat), "pid": p.pid, "at": datetime.now(timezone.utc).isoformat()}
+    except Exception as e:
+        return {"error": repr(e)[:200]}
+
+
 def run_tasks(c: dict, st: dict) -> None:
     """data/pc_tasks.json on GitHub = work Claude asks this PC to do (the cloud cannot reach the broker):
        {"id": "...", "list_symbols": true, "export_history": {"EURUSD": "EURUSD", "NAS100": "USTEC", ...}, "bars": 200000}
@@ -694,6 +712,7 @@ def run_tasks(c: dict, st: dict) -> None:
             return
         steps = (["__list__"] if task.get("list_symbols") else []) + (["__costs__"] if task.get("cost_stats") else []) \
             + (["__swaps__"] if task.get("swap_check") else []) \
+            + (["__fourport__"] if task.get("start_fourport") else []) \
             + list((task.get("export_history") or {}).items())
         job = st["task"] = {"id": task["id"], "steps": steps, "bars": int(task.get("bars", 200000)),
                             "report": {"id": task["id"], "started": now.isoformat(), "symbols": {}}}
@@ -703,7 +722,9 @@ def run_tasks(c: dict, st: dict) -> None:
     rep.update(server=getattr(mt5.account_info(), "server", ""), utc_offset_h=data.mt5_utc_offset())
     if job["steps"]:
         step = job["steps"].pop(0)
-        if step == "__swaps__":
+        if step == "__fourport__":
+            rep["fourport"] = start_fourport(task_path=job.get("fourport_path"))
+        elif step == "__swaps__":
             body = swap_check(mt5)
             ghsync.put_file("data/exness/swap_check.json", json.dumps(body, indent=1).encode(), "pc: real swaps charged [skip ci]")
             rep["swaps"] = len(body["positions"])
