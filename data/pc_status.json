@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-09T20:02:18.482323+00:00",
+ "time": "2026-12-09T20:21:58.697141+00:00",
  "account": "DEMO",
- "balance": 10541.22,
- "equity": 10510.9,
+ "balance": 10522.22,
+ "equity": 10523.66,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22392.0,
-   "profit": -0.87,
+   "price": 22295.3,
+   "profit": -3.34,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 190.027,
    "sl": 189.212,
    "tp": null,
-   "price": 188.831,
-   "profit": 7.42,
+   "price": 188.37,
+   "profit": 10.28,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -51,8 +51,8 @@
    "price_open": 25826.4,
    "sl": 25661.0,
    "tp": 26123.2,
-   "price": 25935.2,
-   "profit": 8.3,
+   "price": 25838.2,
+   "profit": 0.9,
    "time": "2026-12-07T08:01:39+00:00"
   },
   {
@@ -65,8 +65,8 @@
    "price_open": 59003.9,
    "sl": 60616.7,
    "tp": 56459.7,
-   "price": 60042.2,
-   "profit": -19.33,
+   "price": 59502.2,
+   "profit": -9.28,
    "time": "2026-12-07T20:01:23+00:00"
   },
   {
@@ -79,8 +79,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21381,
-   "profit": 2.38,
+   "price": 1.21332,
+   "profit": 2.63,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -93,23 +93,9 @@
    "price_open": 59234.8,
    "sl": 60421.3,
    "tp": null,
-   "price": 60042.2,
-   "profit": -15.03,
+   "price": 59502.2,
+   "profit": -4.98,
    "time": "2026-12-08T16:01:59+00:00"
-  },
-  {
-   "ticket": 3032826468,
-   "symbol": "DE30",
-   "system": "TL637-H4",
-   "signal_id": "DE30-H4-vb_dq_t200-1796817600",
-   "side": "BUY",
-   "lots": 0.07,
-   "price_open": 26092.0,
-   "sl": 25842.0,
-   "tp": null,
-   "price": 25935.2,
-   "profit": -11.95,
-   "time": "2026-12-09T16:02:50+00:00"
   },
   {
    "ticket": 3035265927,
@@ -121,12 +107,25 @@
    "price_open": 1.43042,
    "sl": 1.42565,
    "tp": 1.43699,
-   "price": 1.42983,
-   "profit": -1.24,
+   "price": 1.43292,
+   "profit": 5.23,
    "time": "2026-12-09T20:01:46+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3032826468,
+   "signal_id": "DE30-H4-vb_dq_t200-1796817600",
+   "time": "2026-12-09T20:21:57.509685+00:00",
+   "symbol": "DE30",
+   "system": "TL637-H4",
+   "side": "BUY",
+   "lots": 0.07,
+   "price_open": 26092.0,
+   "price": 25842.0,
+   "reason": "SL",
+   "profit": -19.0
+  },
   {
    "ticket": 3030463295,
    "signal_id": "AUDJPY-H4-squeeze_momentum-1796803200",
@@ -302,19 +301,6 @@
    "time": "2026-12-02T08:08:41.319371+00:00",
    "symbol": "USDJPY",
    "system": "TL90-H4",
-   "side": "BUY",
-   "lots": 0.01,
-   "price_open": 158.493,
-   "price": 160.921,
-   "reason": "TP",
-   "profit": 15.09
-  },
-  {
-   "ticket": 2815255153,
-   "signal_id": "USDJPY-H4-macd_filtered-1793980800",
-   "time": "2026-12-02T08:08:40.194393+00:00",
-   "symbol": "USDJPY",
-   "system": "TL101-H4",
    "side": "BUY",
    "lots": 0.01,
    "price_open": 158.493,
