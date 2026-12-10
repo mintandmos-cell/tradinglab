@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-10T18:25:18.341815+00:00",
+ "time": "2026-12-10T18:27:30.997719+00:00",
  "account": "DEMO",
  "balance": 10448.41,
- "equity": 10460.36,
+ "equity": 10459.82,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22104.0,
-   "profit": -8.22,
+   "price": 22100.5,
+   "profit": -8.31,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 190.027,
    "sl": 188.595,
    "tp": null,
-   "price": 186.931,
-   "profit": 19.18,
+   "price": 186.943,
+   "profit": 19.1,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -51,8 +51,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21493,
-   "profit": 1.75,
+   "price": 1.21497,
+   "profit": 1.73,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -65,8 +65,8 @@
    "price_open": 1.44005,
    "sl": 1.43456,
    "tp": null,
-   "price": 1.43973,
-   "profit": -0.44,
+   "price": 1.43951,
+   "profit": -0.75,
    "time": "2026-12-10T16:00:56+00:00"
   },
   {
@@ -79,12 +79,25 @@
    "price_open": 0.86399,
    "sl": 0.85805,
    "tp": null,
-   "price": 0.86371,
-   "profit": -0.32,
+   "price": 0.86368,
+   "profit": -0.36,
    "time": "2026-12-10T16:01:27+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3038450972,
+   "signal_id": "JP225-H4-ema_cross-1796846400",
+   "time": "2026-12-10T18:26:59.794534+00:00",
+   "symbol": "JP225",
+   "system": "TL2-H4",
+   "side": "BUY",
+   "lots": 3.0,
+   "price_open": 59888.1,
+   "price": 58654.9,
+   "reason": "SL",
+   "profit": -22.9
+  },
   {
    "ticket": 3009615359,
    "signal_id": "DE30-H4-mr_reclaim_chop-1796616000",
@@ -266,19 +279,6 @@
    "price": 25712.6,
    "reason": "SL",
    "profit": -9.76
-  },
-  {
-   "ticket": 2980399823,
-   "signal_id": "JP225-H4-mo_acc_year-1796241600",
-   "time": "2026-12-03T16:03:11.091556+00:00",
-   "symbol": "JP225",
-   "system": "TL596-H4",
-   "side": "SELL",
-   "lots": 3.0,
-   "price_open": 60920.9,
-   "price": 61787.5,
-   "reason": "SL",
-   "profit": -16.18
   }
  ],
  "fills": [
@@ -902,8 +902,8 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-10T16:00:56.304690+00:00",
-  "symbols": 41,
+  "time": "2026-12-10T18:26:59.794534+00:00",
+  "symbols": 38,
   "ok": true
  },
  "skipped": [
