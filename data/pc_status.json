@@ -9,26 +9,12 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-10T20:01:39.544696+00:00",
+ "time": "2026-12-10T20:59:02.169360+00:00",
  "account": "DEMO",
- "balance": 10448.41,
- "equity": 10462.78,
+ "balance": 10438.31,
+ "equity": 10464.05,
  "start_balance": 10000.0,
  "positions": [
-  {
-   "ticket": 2948431366,
-   "symbol": "HK50",
-   "system": "TL86-H4",
-   "signal_id": "HK50-H4-ssl_channel-1795737600",
-   "side": "BUY",
-   "lots": 0.2,
-   "price_open": 22426.0,
-   "sl": 22030.3,
-   "tp": 23367.9,
-   "price": 22067.1,
-   "profit": -9.16,
-   "time": "2026-11-27T04:01:48+00:00"
-  },
   {
    "ticket": 2977312830,
    "symbol": "CHFJPY",
@@ -39,8 +25,8 @@
    "price_open": 190.027,
    "sl": 188.274,
    "tp": null,
-   "price": 186.836,
-   "profit": 19.74,
+   "price": 186.727,
+   "profit": 20.41,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -53,8 +39,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21489,
-   "profit": 1.77,
+   "price": 1.21467,
+   "profit": 1.88,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -67,8 +53,8 @@
    "price_open": 1.44005,
    "sl": 1.43456,
    "tp": null,
-   "price": 1.44056,
-   "profit": 0.71,
+   "price": 1.44074,
+   "profit": 0.96,
    "time": "2026-12-10T16:00:56+00:00"
   },
   {
@@ -81,8 +67,8 @@
    "price_open": 0.86399,
    "sl": 0.85805,
    "tp": null,
-   "price": 0.86531,
-   "profit": 1.53,
+   "price": 0.86612,
+   "profit": 2.46,
    "time": "2026-12-10T16:01:27+00:00"
   },
   {
@@ -95,12 +81,25 @@
    "price_open": 1.44072,
    "sl": 1.43456,
    "tp": 1.44834,
-   "price": 1.44056,
-   "profit": -0.22,
+   "price": 1.44074,
+   "profit": 0.03,
    "time": "2026-12-10T20:01:20+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 2948431366,
+   "signal_id": "HK50-H4-ssl_channel-1795737600",
+   "time": "2026-12-10T20:59:00.622542+00:00",
+   "symbol": "HK50",
+   "system": "TL86-H4",
+   "side": "BUY",
+   "lots": 0.2,
+   "price_open": 22426.0,
+   "price": 22030.3,
+   "reason": "SL",
+   "profit": -10.1
+  },
   {
    "ticket": 3038450972,
    "signal_id": "JP225-H4-ema_cross-1796846400",
@@ -282,19 +281,6 @@
    "price": 0.93796,
    "reason": "TP",
    "profit": 14.42
-  },
-  {
-   "ticket": 2978960107,
-   "signal_id": "DE30-H4-vb_dq_t200-1796212800",
-   "time": "2026-12-04T08:05:07.420554+00:00",
-   "symbol": "DE30",
-   "system": "TL637-H4",
-   "side": "BUY",
-   "lots": 0.07,
-   "price_open": 25841.6,
-   "price": 25712.6,
-   "reason": "SL",
-   "profit": -9.76
   }
  ],
  "fills": [
