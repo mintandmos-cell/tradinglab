@@ -390,15 +390,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.008,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-09T20:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": null,
-  "stop_now": 60616.68
+  "stop_now": 60616.68,
+  "exit_reason": "SL",
+  "exit_price": 60616.68
  },
  {
   "id": "DE30-H4-mr_reclaim_chop-1796616000",
