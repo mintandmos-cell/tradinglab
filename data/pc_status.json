@@ -8,10 +8,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-10T16:00:25.256889+00:00",
+ "time": "2026-12-10T16:02:19.382716+00:00",
  "account": "DEMO",
  "balance": 10483.81,
- "equity": 10472.67,
+ "equity": 10471.01,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -24,8 +24,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22179.5,
-   "profit": -6.29,
+   "price": 22189.0,
+   "profit": -6.05,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -38,8 +38,8 @@
    "price_open": 190.027,
    "sl": 188.595,
    "tp": null,
-   "price": 187.148,
-   "profit": 17.8,
+   "price": 187.156,
+   "profit": 17.76,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -52,8 +52,8 @@
    "price_open": 25826.4,
    "sl": 25661.0,
    "tp": 26123.2,
-   "price": 25695.5,
-   "profit": -9.88,
+   "price": 25682.5,
+   "profit": -10.86,
    "time": "2026-12-07T08:01:39+00:00"
   },
   {
@@ -66,8 +66,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21598,
-   "profit": 1.19,
+   "price": 1.21608,
+   "profit": 1.13,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -80,9 +80,37 @@
    "price_open": 59888.1,
    "sl": 58654.9,
    "tp": 62879.1,
-   "price": 59135.9,
-   "profit": -13.96,
+   "price": 59125.9,
+   "profit": -14.15,
    "time": "2026-12-10T04:01:30+00:00"
+  },
+  {
+   "ticket": 3045280369,
+   "symbol": "USDCAD",
+   "system": "TL704-H4",
+   "signal_id": "USDCAD-H4-vb_hv_r50-1796904000",
+   "side": "BUY",
+   "lots": 0.02,
+   "price_open": 1.44005,
+   "sl": 1.43456,
+   "tp": null,
+   "price": 1.43968,
+   "profit": -0.51,
+   "time": "2026-12-10T16:00:56+00:00"
+  },
+  {
+   "ticket": 3045285854,
+   "symbol": "USDCHF",
+   "system": "TL635-H1",
+   "signal_id": "USDCHF-H1-vb_hv_t200-1796914800",
+   "side": "BUY",
+   "lots": 0.01,
+   "price_open": 0.86399,
+   "sl": 0.85805,
+   "tp": null,
+   "price": 0.86389,
+   "profit": -0.12,
+   "time": "2026-12-10T16:01:27+00:00"
   }
  ],
  "closed": [
@@ -283,6 +311,36 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-10T16:01:27.601096+00:00",
+   "signal": "USDCHF-H1-vb_hv_t200-1796914800",
+   "symbol": "USDCHF",
+   "tf": "H1",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 0.86399,
+   "fill": 0.86399,
+   "signal_entry": 0.86242,
+   "slip_pts": 0.0,
+   "spread_pts": 9.0,
+   "drift_r": 0.359,
+   "delay_s": 88
+  },
+  {
+   "time": "2026-12-10T16:00:56.351561+00:00",
+   "signal": "USDCAD-H4-vb_hv_r50-1796904000",
+   "symbol": "USDCAD",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 1.44005,
+   "fill": 1.44005,
+   "signal_entry": 1.44007,
+   "slip_pts": 0.0,
+   "spread_pts": 11.0,
+   "drift_r": -0.004,
+   "delay_s": 56
+  },
   {
    "time": "2026-12-10T04:01:30.009244+00:00",
    "signal": "JP225-H4-ema_cross-1796846400",
@@ -845,34 +903,6 @@
    "slip_pts": -0.0,
    "drift_r": -0.256,
    "delay_s": 139
-  },
-  {
-   "time": "2026-11-19T16:01:53.170619+00:00",
-   "signal": "AUDCAD-H4-mr_stoch_raw-1795089600",
-   "symbol": "AUDCAD",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "BUY",
-   "asked": 0.95582,
-   "fill": 0.95582,
-   "signal_entry": 0.95654,
-   "slip_pts": 0.0,
-   "drift_r": -0.114,
-   "delay_s": 113
-  },
-  {
-   "time": "2026-11-19T16:01:49.973779+00:00",
-   "signal": "ETHUSD-H4-pa_out_calm-1795089600",
-   "symbol": "ETHUSD",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "SELL",
-   "asked": 1776.62,
-   "fill": 1776.53,
-   "signal_entry": 1784.79,
-   "slip_pts": 9.0,
-   "drift_r": 0.145,
-   "delay_s": 110
   }
  ],
  "swap_watch": {
@@ -901,7 +931,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-10T15:01:28.663634+00:00",
+  "time": "2026-12-10T16:00:56.304690+00:00",
   "symbols": 41,
   "ok": true
  },
