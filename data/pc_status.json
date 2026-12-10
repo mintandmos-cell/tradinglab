@@ -1,16 +1,14 @@
 {
  "last_scan_hour": "2026-12-10 18:00:00+00:00",
- "new_signals": [
-  "USDCHF-H1-vb_hv_t200-1796918400"
- ],
+ "new_signals": [],
  "scan": {
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-10T18:27:30.997719+00:00",
+ "time": "2026-12-10T18:30:26.528897+00:00",
  "account": "DEMO",
  "balance": 10448.41,
- "equity": 10459.82,
+ "equity": 10459.79,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +21,8 @@
    "price_open": 22426.0,
    "sl": 22030.3,
    "tp": 23367.9,
-   "price": 22100.5,
-   "profit": -8.31,
+   "price": 22094.5,
+   "profit": -8.46,
    "time": "2026-11-27T04:01:48+00:00"
   },
   {
@@ -37,8 +35,8 @@
    "price_open": 190.027,
    "sl": 188.595,
    "tp": null,
-   "price": 186.943,
-   "profit": 19.1,
+   "price": 186.952,
+   "profit": 19.04,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -51,8 +49,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21497,
-   "profit": 1.73,
+   "price": 1.21507,
+   "profit": 1.67,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -65,8 +63,8 @@
    "price_open": 1.44005,
    "sl": 1.43456,
    "tp": null,
-   "price": 1.43951,
-   "profit": -0.75,
+   "price": 1.43962,
+   "profit": -0.6,
    "time": "2026-12-10T16:00:56+00:00"
   },
   {
@@ -79,8 +77,8 @@
    "price_open": 0.86399,
    "sl": 0.85805,
    "tp": null,
-   "price": 0.86368,
-   "profit": -0.36,
+   "price": 0.86376,
+   "profit": -0.27,
    "time": "2026-12-10T16:01:27+00:00"
   }
  ],
@@ -907,6 +905,12 @@
   "ok": true
  },
  "skipped": [
+  {
+   "signal_id": "USDCHF-H1-vb_hv_t200-1796918400",
+   "symbol": "USDCHF",
+   "time": "2026-12-10T18:27:33.950740+00:00",
+   "reason": "already holding this direction"
+  },
   {
    "signal_id": "XAUUSD-H4-pa_sold_m3-1796356800",
    "symbol": "XAUUSD",
