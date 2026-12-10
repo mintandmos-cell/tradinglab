@@ -382,15 +382,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.008,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-10T16:00:00+00:00",
   "user_status": "new",
   "late": true,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": null,
-  "stop_now": 58654.95
+  "stop_now": 58654.95,
+  "exit_reason": "SL",
+  "exit_price": 58654.95
  },
  {
   "id": "USDCAD-H4-bb_breakout-1796832000",
@@ -843,15 +845,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.029,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-10T16:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": null,
-  "stop_now": 25661.04
+  "stop_now": 25661.04,
+  "exit_reason": "SL",
+  "exit_price": 25661.04
  },
  {
   "id": "DE30-H4-vb_dq_t200-1796371200",
@@ -1719,7 +1723,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 188.595
+  "stop_now": 188.274
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
