@@ -1,16 +1,14 @@
 {
- "last_scan_hour": "2026-12-11 20:00:00+00:00",
- "new_signals": [
-  "DE30-H4-mr_reclaim_chop-1797004800"
- ],
+ "last_scan_hour": "2026-12-11 21:00:00+00:00",
+ "new_signals": [],
  "scan": {
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-11T20:01:26.379836+00:00",
+ "time": "2026-12-11T21:00:24.131039+00:00",
  "account": "DEMO",
  "balance": 10417.0,
- "equity": 10420.19,
+ "equity": 10420.24,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +21,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21204,
-   "profit": 3.31,
+   "price": 1.21194,
+   "profit": 3.36,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
