@@ -53,7 +53,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1525.72,
-  "stop_now": 60348.05
+  "stop_now": 59555.02
  },
  {
   "id": "USDCAD-H4-bb_breakout-1796904000",
@@ -1723,7 +1723,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 188.224
+  "stop_now": 188.049
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
@@ -2125,7 +2125,7 @@
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 1.467,
-  "stop_now": 160.215
+  "stop_now": 160.272
  },
  {
   "id": "JP225-H4-ema_cross-1795780800",
@@ -2290,15 +2290,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.059,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-10T20:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": null,
-  "stop_now": 22030.3
+  "stop_now": 22030.3,
+  "exit_reason": "SL",
+  "exit_price": 22030.3
  },
  {
   "id": "AUDCAD-H4-mr_stoch_raw-1795737600",
