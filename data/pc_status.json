@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-11T20:00:38.286100+00:00",
+ "time": "2026-12-11T20:01:26.379836+00:00",
  "account": "DEMO",
  "balance": 10417.0,
- "equity": 10420.37,
+ "equity": 10420.19,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,9 +23,23 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21193,
-   "profit": 3.37,
+   "price": 1.21204,
+   "profit": 3.31,
    "time": "2026-12-08T00:01:00+00:00"
+  },
+  {
+   "ticket": 3056049400,
+   "symbol": "DE30",
+   "system": "TL493-H4",
+   "signal_id": "DE30-H4-mr_reclaim_chop-1797004800",
+   "side": "BUY",
+   "lots": 0.07,
+   "price_open": 25278.3,
+   "sl": 25022.7,
+   "tp": 25683.0,
+   "price": 25276.8,
+   "profit": -0.12,
+   "time": "2026-12-11T20:01:09+00:00"
   }
  ],
  "closed": [
@@ -226,6 +240,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-11T20:01:08.645488+00:00",
+   "signal": "DE30-H4-mr_reclaim_chop-1797004800",
+   "symbol": "DE30",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 25278.3,
+   "fill": 25278.3,
+   "signal_entry": 25286.8,
+   "slip_pts": 0.0,
+   "spread_pts": 5.0,
+   "drift_r": -0.032,
+   "delay_s": 69
+  },
   {
    "time": "2026-12-11T01:00:55.372511+00:00",
    "signal": "NZDJPY-H4-pa_sold_m3-1796932800",
@@ -806,20 +835,6 @@
    "slip_pts": -0.0,
    "drift_r": -0.128,
    "delay_s": 3699
-  },
-  {
-   "time": "2026-11-20T12:01:59.865440+00:00",
-   "signal": "EURJPY-H4-pa_ins_year-1795161600",
-   "symbol": "EURJPY",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "SELL",
-   "asked": 174.082,
-   "fill": 174.082,
-   "signal_entry": 174.121,
-   "slip_pts": -0.0,
-   "drift_r": 0.057,
-   "delay_s": 120
   }
  ],
  "swap_watch": {
@@ -848,7 +863,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-11T19:01:26.520614+00:00",
+  "time": "2026-12-11T20:01:08.598617+00:00",
   "symbols": 41,
   "ok": true
  },
