@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-11T08:00:21.193954+00:00",
+ "time": "2026-12-11T08:19:17.072702+00:00",
  "account": "DEMO",
- "balance": 10438.31,
- "equity": 10436.23,
+ "balance": 10431.39,
+ "equity": 10434.75,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 190.027,
    "sl": 188.049,
    "tp": null,
-   "price": 187.419,
-   "profit": 16.18,
+   "price": 187.778,
+   "profit": 13.96,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -35,8 +35,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21033,
-   "profit": 4.23,
+   "price": 1.21021,
+   "profit": 4.29,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -49,23 +49,9 @@
    "price_open": 1.44005,
    "sl": 1.43456,
    "tp": null,
-   "price": 1.4368,
-   "profit": -4.52,
+   "price": 1.43696,
+   "profit": -4.3,
    "time": "2026-12-10T16:00:56+00:00"
-  },
-  {
-   "ticket": 3045285854,
-   "symbol": "USDCHF",
-   "system": "TL635-H1",
-   "signal_id": "USDCHF-H1-vb_hv_t200-1796914800",
-   "side": "BUY",
-   "lots": 0.01,
-   "price_open": 0.86399,
-   "sl": 0.85805,
-   "tp": null,
-   "price": 0.86,
-   "profit": -4.64,
-   "time": "2026-12-10T16:01:27+00:00"
   },
   {
    "ticket": 3046969934,
@@ -77,8 +63,8 @@
    "price_open": 1.44072,
    "sl": 1.43456,
    "tp": 1.44834,
-   "price": 1.4368,
-   "profit": -5.46,
+   "price": 1.43696,
+   "profit": -5.23,
    "time": "2026-12-10T20:01:20+00:00"
   },
   {
@@ -91,12 +77,25 @@
    "price_open": 86.482,
    "sl": 86.902,
    "tp": 85.674,
-   "price": 86.799,
-   "profit": -7.87,
+   "price": 86.698,
+   "profit": -5.36,
    "time": "2026-12-11T01:00:55+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3045285854,
+   "signal_id": "USDCHF-H1-vb_hv_t200-1796914800",
+   "time": "2026-12-11T08:19:15.791484+00:00",
+   "symbol": "USDCHF",
+   "system": "TL635-H1",
+   "side": "BUY",
+   "lots": 0.01,
+   "price_open": 0.86399,
+   "price": 0.85805,
+   "reason": "SL",
+   "profit": -6.92
+  },
   {
    "ticket": 2948431366,
    "signal_id": "HK50-H4-ssl_channel-1795737600",
@@ -278,19 +277,6 @@
    "price": 25962.4,
    "reason": "SL",
    "profit": -13.21
-  },
-  {
-   "ticket": 2948431323,
-   "signal_id": "AUDCAD-H4-mr_stoch_raw-1795737600",
-   "time": "2026-12-04T09:17:12.135412+00:00",
-   "symbol": "AUDCAD",
-   "system": "TL174-H4",
-   "side": "SELL",
-   "lots": 0.02,
-   "price_open": 0.94825,
-   "price": 0.93796,
-   "reason": "TP",
-   "profit": 14.42
   }
  ],
  "fills": [
@@ -916,7 +902,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-11T07:01:09.850001+00:00",
+  "time": "2026-12-11T08:00:52.006073+00:00",
   "symbols": 41,
   "ok": true
  },
