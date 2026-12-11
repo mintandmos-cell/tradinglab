@@ -45,15 +45,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.081,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-11T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 86.902
+  "stop_now": 86.902,
+  "exit_reason": "SL",
+  "exit_price": 86.902
  },
  {
   "id": "JP225-H4-mo_acc_year-1796918400",
@@ -109,7 +111,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1525.72,
-  "stop_now": 58847.62
+  "stop_now": 58712.62
  },
  {
   "id": "USDCAD-H4-bb_breakout-1796904000",
@@ -157,15 +159,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.024,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-11T08:00:00+00:00",
   "user_status": "new",
   "late": true,
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": null,
-  "stop_now": 1.43456
+  "stop_now": 1.43456,
+  "exit_reason": "SL",
+  "exit_price": 1.43456
  },
  {
   "id": "XAUUSD-H4-pa_mss_m3-1796918400",
@@ -385,15 +389,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.027,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-11T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 0.00735,
-  "stop_now": 1.43456
+  "stop_now": 1.43456,
+  "exit_reason": "SL",
+  "exit_price": 1.43456
  },
  {
   "id": "JP225-H4-ema_cross-1796846400",
@@ -1775,15 +1781,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.021,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 1.686,
+  "exit_time": "2026-12-11T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.539,
-  "stop_now": 188.049
+  "stop_now": 188.049,
+  "exit_reason": "Trail",
+  "exit_price": 188.049
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1796140800",
