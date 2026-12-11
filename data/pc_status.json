@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-11T01:00:30.747447+00:00",
+ "time": "2026-12-11T01:01:28.385028+00:00",
  "account": "DEMO",
  "balance": 10438.31,
- "equity": 10456.77,
+ "equity": 10457.09,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 190.027,
    "sl": 188.049,
    "tp": null,
-   "price": 186.997,
-   "profit": 18.75,
+   "price": 186.961,
+   "profit": 18.98,
    "time": "2026-12-02T13:03:04+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21447,
-   "profit": 1.99,
+   "price": 1.2147,
+   "profit": 1.87,
    "time": "2026-12-08T00:01:00+00:00"
   },
   {
@@ -51,8 +51,8 @@
    "price_open": 1.44005,
    "sl": 1.43456,
    "tp": null,
-   "price": 1.43959,
-   "profit": -0.64,
+   "price": 1.43952,
+   "profit": -0.74,
    "time": "2026-12-10T16:00:56+00:00"
   },
   {
@@ -65,8 +65,8 @@
    "price_open": 0.86399,
    "sl": 0.85805,
    "tp": null,
-   "price": 0.86393,
-   "profit": -0.07,
+   "price": 0.86405,
+   "profit": 0.07,
    "time": "2026-12-10T16:01:27+00:00"
   },
   {
@@ -79,9 +79,23 @@
    "price_open": 1.44072,
    "sl": 1.43456,
    "tp": 1.44834,
-   "price": 1.43959,
-   "profit": -1.57,
+   "price": 1.43952,
+   "profit": -1.67,
    "time": "2026-12-10T20:01:20+00:00"
+  },
+  {
+   "ticket": 3048110627,
+   "symbol": "NZDJPY",
+   "system": "TL887-H4",
+   "signal_id": "NZDJPY-H4-pa_sold_m3-1796932800",
+   "side": "SELL",
+   "lots": 0.04,
+   "price_open": 86.482,
+   "sl": 86.902,
+   "tp": 85.674,
+   "price": 86.471,
+   "profit": 0.27,
+   "time": "2026-12-11T01:00:55+00:00"
   }
  ],
  "closed": [
@@ -282,6 +296,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-11T01:00:55.372511+00:00",
+   "signal": "NZDJPY-H4-pa_sold_m3-1796932800",
+   "symbol": "NZDJPY",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 86.482,
+   "fill": 86.482,
+   "signal_entry": 86.411,
+   "slip_pts": -0.0,
+   "spread_pts": 10.0,
+   "drift_r": -0.145,
+   "delay_s": 3655
+  },
   {
    "time": "2026-12-10T20:01:20.747715+00:00",
    "signal": "USDCAD-H4-bb_breakout-1796904000",
@@ -861,20 +890,6 @@
    "slip_pts": -0.0,
    "drift_r": 0.057,
    "delay_s": 120
-  },
-  {
-   "time": "2026-11-20T04:02:35.479843+00:00",
-   "signal": "AUDCAD-H4-mr_drop_wild-1795132800",
-   "symbol": "AUDCAD",
-   "tf": "H4",
-   "status": "TRIAL",
-   "side": "BUY",
-   "asked": 0.95473,
-   "fill": 0.95473,
-   "signal_entry": 0.95491,
-   "slip_pts": 0.0,
-   "drift_r": -0.028,
-   "delay_s": 155
   }
  ],
  "swap_watch": {
@@ -903,7 +918,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-11T00:01:33.278860+00:00",
+  "time": "2026-12-11T01:00:55.325637+00:00",
   "symbols": 41,
   "ok": true
  },
