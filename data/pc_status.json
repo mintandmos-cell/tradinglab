@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-11T08:38:23.246973+00:00",
+ "time": "2026-12-11T08:51:17.647486+00:00",
  "account": "DEMO",
- "balance": 10427.43,
- "equity": 10421.64,
+ "balance": 10417.0,
+ "equity": 10421.05,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,26 +21,25 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.21028,
-   "profit": 4.26,
+   "price": 1.21068,
+   "profit": 4.05,
    "time": "2026-12-08T00:01:00+00:00"
-  },
-  {
-   "ticket": 3048110627,
-   "symbol": "NZDJPY",
-   "system": "TL887-H4",
-   "signal_id": "NZDJPY-H4-pa_sold_m3-1796932800",
-   "side": "SELL",
-   "lots": 0.04,
-   "price_open": 86.482,
-   "sl": 86.902,
-   "tp": 85.674,
-   "price": 86.887,
-   "profit": -10.05,
-   "time": "2026-12-11T01:00:55+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3048110627,
+   "signal_id": "NZDJPY-H4-pa_sold_m3-1796932800",
+   "time": "2026-12-11T08:51:16.491267+00:00",
+   "symbol": "NZDJPY",
+   "system": "TL887-H4",
+   "side": "SELL",
+   "lots": 0.04,
+   "price_open": 86.482,
+   "price": 86.902,
+   "reason": "SL",
+   "profit": -10.43
+  },
   {
    "ticket": 3046969934,
    "signal_id": "USDCAD-H4-bb_breakout-1796904000",
@@ -222,19 +221,6 @@
    "price": 1.42527,
    "reason": "SL",
    "profit": -9.26
-  },
-  {
-   "ticket": 2988968864,
-   "signal_id": "EURJPY-H1-mo_m121_gold-1796335200",
-   "time": "2026-12-07T11:43:12.579672+00:00",
-   "symbol": "EURJPY",
-   "system": "TL601-H1",
-   "side": "SELL",
-   "lots": 0.04,
-   "price_open": 174.056,
-   "price": 174.418,
-   "reason": "SL",
-   "profit": -9.03
   }
  ],
  "fills": [
