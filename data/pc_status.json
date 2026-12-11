@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-11T08:34:27.615077+00:00",
+ "time": "2026-12-11T08:38:23.246973+00:00",
  "account": "DEMO",
- "balance": 10443.67,
- "equity": 10424.09,
+ "balance": 10427.43,
+ "equity": 10421.64,
  "start_balance": 10000.0,
  "positions": [
   {
@@ -21,37 +21,9 @@
    "price_open": 1.21819,
    "sl": 1.2281,
    "tp": 1.20481,
-   "price": 1.20996,
-   "profit": 4.44,
+   "price": 1.21028,
+   "profit": 4.26,
    "time": "2026-12-08T00:01:00+00:00"
-  },
-  {
-   "ticket": 3045280369,
-   "symbol": "USDCAD",
-   "system": "TL704-H4",
-   "signal_id": "USDCAD-H4-vb_hv_r50-1796904000",
-   "side": "BUY",
-   "lots": 0.02,
-   "price_open": 1.44005,
-   "sl": 1.43456,
-   "tp": null,
-   "price": 1.43509,
-   "profit": -6.91,
-   "time": "2026-12-10T16:00:56+00:00"
-  },
-  {
-   "ticket": 3046969934,
-   "symbol": "USDCAD",
-   "system": "TL29-H4",
-   "signal_id": "USDCAD-H4-bb_breakout-1796904000",
-   "side": "BUY",
-   "lots": 0.02,
-   "price_open": 1.44072,
-   "sl": 1.43456,
-   "tp": 1.44834,
-   "price": 1.43509,
-   "profit": -7.85,
-   "time": "2026-12-10T20:01:20+00:00"
   },
   {
    "ticket": 3048110627,
@@ -63,12 +35,38 @@
    "price_open": 86.482,
    "sl": 86.902,
    "tp": 85.674,
-   "price": 86.855,
-   "profit": -9.26,
+   "price": 86.887,
+   "profit": -10.05,
    "time": "2026-12-11T01:00:55+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3046969934,
+   "signal_id": "USDCAD-H4-bb_breakout-1796904000",
+   "time": "2026-12-11T08:38:22.168885+00:00",
+   "symbol": "USDCAD",
+   "system": "TL29-H4",
+   "side": "BUY",
+   "lots": 0.02,
+   "price_open": 1.44072,
+   "price": 1.43456,
+   "reason": "SL",
+   "profit": -8.59
+  },
+  {
+   "ticket": 3045280369,
+   "signal_id": "USDCAD-H4-vb_hv_r50-1796904000",
+   "time": "2026-12-11T08:38:21.122037+00:00",
+   "symbol": "USDCAD",
+   "system": "TL704-H4",
+   "side": "BUY",
+   "lots": 0.02,
+   "price_open": 1.44005,
+   "price": 1.43456,
+   "reason": "SL",
+   "profit": -7.65
+  },
   {
    "ticket": 2977312830,
    "signal_id": "CHFJPY-H4-mr_crsi_year-1796198400",
@@ -237,32 +235,6 @@
    "price": 174.418,
    "reason": "SL",
    "profit": -9.03
-  },
-  {
-   "ticket": 2996166465,
-   "signal_id": "DE30-H4-vb_dq_t200-1796371200",
-   "time": "2026-12-07T01:02:52.655521+00:00",
-   "symbol": "DE30",
-   "system": "TL637-H4",
-   "side": "BUY",
-   "lots": 0.07,
-   "price_open": 25951.1,
-   "price": 25772.5,
-   "reason": "SL",
-   "profit": -13.54
-  },
-  {
-   "ticket": 2979755489,
-   "signal_id": "GBPJPY-H4-pa_ins_wild-1796227200",
-   "time": "2026-12-04T16:18:22.449423+00:00",
-   "symbol": "GBPJPY",
-   "system": "TL845-H4",
-   "side": "SELL",
-   "lots": 0.01,
-   "price_open": 209.308,
-   "price": 208.902,
-   "reason": "SL",
-   "profit": 2.53
   }
  ],
  "fills": [
