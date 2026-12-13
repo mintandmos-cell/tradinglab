@@ -85,6 +85,13 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   Never help hide automation from a prop firm (The5ers needs written approval for automated trading).
 - Settings: `data/settings.json` = shared research config (committed). `data/local.json` = balance, ntfy topic, PIN, MT5 path (git-ignored). Never commit secrets.
 
+- ALL PORTFOLIOS PAGE (user, 13 Dec 2026): route `all` ("ทุกพอร์ต", nav group 2) = TL (pc_status) + IntradayLab + FourPort P1–P5.
+  IL/FP repos are private: the page reads report/forward/{IL,P1..P5}_status.json and *_trades.csv (IL: report/forward_trades.csv)
+  with a read-only fine-grained token the user pastes on that page (`local.priv_token`, synced encrypted, never committed).
+  The IL and FP robots publish their status when positions change and nightly. PC MOVE (13 Dec 2026): TL + IL robots now run
+  on the "mint" PC (TL at D:\Backtest\TradingLab, IL at C:\Users\panot\IntradayLab, FourPort at D:\FourPort); mint-tru retired
+  (settings `pc_move`; the robot with local `pc_main` keeps running).
+
 ## Real-trading upgrades (user: "do everything", 2 Nov 2026)
 - COSTS: `data/exness/costs.json` (PC task `cost_stats` -> `autotrader.broker_costs`: 75th pct of the H1 bars' spread over ~3 y,
   swap_long/short + swap_mode + triple day) -> `config.broker_costs` merges into `symbol_spec` (spread, swap in price/night).

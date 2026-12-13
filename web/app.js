@@ -462,6 +462,7 @@ const ICONS = {
   systems: SVG('<path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>'),
   lab: SVG('<path d="M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7.5 15h9"/>'),
   signals: SVG('<path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15.5 6 9"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
+  all: SVG('<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>'),
   port: SVG('<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/><path d="M12 11v3"/>'),
   calc: SVG('<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="2.6"/>'),
   settings: SVG('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
@@ -475,13 +476,14 @@ const ROUTES = {
   systems: { title: "ระบบเทรด", sub: "Equity curve และรายละเอียดของทุกระบบ (700 ระบบ: 7 แนวคิด แนวคิดละ 100 · วิธีปิด 3 แบบในทุกระบบ)", render: renderSystems, ws: true },
   lab: { title: "Strategy Lab", sub: "ผลทดสอบทีละขั้น: Backtest → Walk-Forward → สุ่ม → Robustness → Monte Carlo", render: renderLab, ws: true },
   signals: { title: "สัญญาณ", sub: "สัญญาณเข้าเทรด พร้อม Lot / SL / TP · ติดตามผล · ประวัติ", render: renderSignals },
+  all: { title: "ทุกพอร์ต", sub: "ผลเทรดของทั้ง 7 พอร์ต: TradingLab · IntradayLab · FourPort P1–P5", render: renderAll },
   port: { title: "พอร์ต MT5", sub: "ออเดอร์ที่โปรแกรมเทรดให้ · ความเสี่ยงแยกกลุ่ม · ระบบของแต่ละสินทรัพย์", render: renderPort },
   calc: { title: "เครื่องคำนวณ", sub: "Lot size · R:R · SL / TP", render: renderCalc },
   settings: { title: "ตั้งค่า", sub: "บัญชี ความเสี่ยง ชื่อสัญลักษณ์ การแจ้งเตือน", render: renderSettings },
   guide: { title: "คู่มือ", sub: "วิธีใช้งานทีละขั้น", render: renderGuide },
 };
 // three groups (2 Nov 2026 reorganisation): analyse → trade → app
-const NAV_GROUPS = [["chart", "systems", "lab"], ["signals", "port", "calc"], ["settings", "guide"]];
+const NAV_GROUPS = [["chart", "systems", "lab"], ["signals", "all", "port", "calc"], ["settings", "guide"]];
 const NAV_ORDER = NAV_GROUPS.flat();
 function route() { const r = location.hash.replace(/^#\/?/, "").split("?")[0]; return ROUTES[r] ? r : (ROUTES[prefs.get().home] ? prefs.get().home : "chart"); }
 
@@ -1864,6 +1866,7 @@ ${symGroups().map(({ g, list }) => `- ${g.icon} **${g.label} (${g.short})**: ${l
 - **🧪 Strategy Lab:** ผลทดสอบทีละขั้นของระบบเดียว (ข้อมูล → Backtest → Walk-Forward → หักค่าโชค → สุ่ม → Robustness → Monte Carlo → ผลตัดสิน) · ปุ่ม **▶ สั่งวิเคราะห์ใหม่ทันที**
 ### 💼 กลุ่มเทรด
 - **🔔 สัญญาณ:** สัญญาณที่ยังเข้าได้ (Lot / SL / TP) สำหรับเทรดมือ · สัญญาณที่กำลังติดตาม · ประวัติและผล forward test
+- **🗂️ ทุกพอร์ต:** สรุปทั้ง 7 พอร์ตในหน้าเดียว (TradingLab · IntradayLab · FourPort P1–P5): equity, กำไรจากทุนเริ่ม, ออเดอร์ที่ถือ, ไม้ที่ปิด, อัตราชนะ, ผลรวม R และกราฟกำไรสะสม · IntradayLab และ FourPort ต้องใส่ token แบบอ่านอย่างเดียวครั้งเดียว (ท้ายหน้า)
 - **💼 พอร์ต MT5:** ยอดเงิน / equity ของบัญชีที่โปรแกรมเทรดให้ · ความเสี่ยงที่เปิดอยู่แยก 5 กลุ่มสินทรัพย์ · ออเดอร์ที่ถือ (กดแถวเพื่อไปกราฟ) · ออเดอร์ที่ปิด · ระบบของแต่ละสินทรัพย์
 - **🧮 เครื่องคำนวณ:** เลือกสินทรัพย์ (แยกกลุ่ม) และฝั่ง ใส่ราคาเข้า + SL → ได้ Lot ทันที
 ### ⚙️ กลุ่มแอป
@@ -2170,6 +2173,113 @@ const CLUSTERS = { usd_fx: ["คู่เงิน USD", ["EURUSD", "GBPUSD", "U
   natgas: ["ก๊าซธรรมชาติ", ["XNGUSD"]], us_equity: ["หุ้นสหรัฐ", ["NAS100", "US500", "GOOGL", "MSFT", "AMZN", "META", "AAPL"]],
   world_equity: ["ดัชนีนอกสหรัฐ", ["DE30", "JP225", "UK100", "FR40", "HK50", "AUS200"]], crypto: ["คริปโต", ["BTCUSD", "ETHUSD"]] };
 const clusterCap = (k) => { const c = S.settings?.cluster_risk_pct || {}; return +(c[k] ?? c.default ?? 1.5); };
+// ------------------------------------------------------------------ ALL PORTFOLIOS (user, 13 Dec 2026)
+// TradingLab's own status is public; IntradayLab and FourPort live in private repositories, so this page reads them
+// with a read-only GitHub token that the user pastes once (kept in the encrypted settings sync, never in the repo).
+const PRIV = { il: "mintandmos-cell/intradaylab", fp: "mintandmos-cell/fourport" };
+const _privCache = {};
+const privToken = () => local.get().priv_token || "";
+async function ghPriv(repo, path, raw = true) {
+  const key = repo + "/" + path, hit = _privCache[key];
+  if (hit && Date.now() - hit.t < 180000) return hit.v;
+  const tok = privToken();
+  if (!tok) return null;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=main&t=${Date.now()}`,
+      { headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + tok }, cache: "no-store" });
+    if (r.status === 401 || r.status === 403) throw new Error("token ใช้ไม่ได้ (" + r.status + ")");
+    if (!r.ok) return null;
+    const v = await r.text();
+    _privCache[key] = { t: Date.now(), v };
+    return v;
+  } catch (e) { if (/token/.test(e.message)) throw e; return hit ? hit.v : null; }
+}
+function parseCsv(txt) {
+  if (!txt) return [];
+  const lines = txt.trim().split(/\r?\n/); if (lines.length < 2) return [];
+  const split = (l) => { const out = []; let cur = "", q = false;
+    for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { out.push(cur); cur = ""; } else cur += ch; }
+    out.push(cur); return out; };
+  const h = split(lines[0]);
+  return lines.slice(1).map((l) => { const c = split(l); return Object.fromEntries(h.map((k, i) => [k, c[i]])); });
+}
+function sparkSvg(vals, w = 220, h = 44) {
+  if (vals.length < 3) return `<div class="muted small">ยังไม่มีไม้ที่ปิด</div>`;
+  const mn = Math.min(0, ...vals), mx = Math.max(0, ...vals), sp = mx - mn || 1;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * w).toFixed(1)},${(h - (v - mn) / sp * h).toFixed(1)}`).join(" ");
+  const z = (h - (0 - mn) / sp * h).toFixed(1), last = vals[vals.length - 1];
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none"><line x1="0" x2="${w}" y1="${z}" y2="${z}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/>
+    <polyline points="${pts}" fill="none" stroke="${last >= 0 ? "var(--pos, #22c55e)" : "var(--neg, #ef4444)"}" stroke-width="2"/></svg>`;
+}
+async function loadPortfolios() {
+  const list = [];
+  const pc = await pcStatus();
+  list.push({ key: "TL", name: "TradingLab", sub: "H1 / H4 / D1 · 41 ตลาด · วิจัยทุก 1 ปี", st: pc && { time: pc.time, balance: pc.balance, equity: pc.equity,
+    start_balance: pc.start_balance, positions: (pc.positions || []).map((x) => ({ ...x, open: x.price_open, comment: robotTag(x) })) },
+    trades: (pc && pc.closed || []).map((x) => ({ time: x.time, symbol: x.symbol, tag: robotTag(x), side: x.side, profit: +x.profit || 0, r: null, reason: reasonTh(x.reason) || x.reason })),
+    note: "ปิดล่าสุดจากคอม (ไม่ใช่ประวัติทั้งหมด)" });
+  const tok = privToken();
+  const subs = { P1: "สั้น M5/M10/M15 รายสินทรัพย์ · วิจัยทุก 6 เดือน", P2: "ยาว H1/H2/H4 รายสินทรัพย์ · วิจัยทุก 1 ปี", P3: "สั้น M5/M10/M15 กองทุน · วิจัยทุก 6 เดือน",
+    P4: "ยาว H1/H2/H4 กองทุน · วิจัยทุก 1 ปี", P5: "BTC Long อย่างเดียว ไม่มี leverage · วิจัยทุก 1 ปี" };
+  const jobs = [["IL", "IntradayLab", "สั้น M5/M10/M15 · วิจัยทุก 6 เดือน", PRIV.il, "report/forward/IL_status.json", "report/forward_trades.csv"],
+    ...["P1", "P2", "P3", "P4", "P5"].map((p) => [p, "FourPort " + p, subs[p], PRIV.fp, `report/forward/${p}_status.json`, `report/forward/${p}_trades.csv`])];
+  let err = "";
+  const got = await Promise.all(jobs.map(async ([key, name, sub, repo, sPath, tPath]) => {
+    if (!tok) return { key, name, sub, locked: true };
+    try {
+      const [sj, tc] = await Promise.all([ghPriv(repo, sPath), ghPriv(repo, tPath)]);
+      const trades = parseCsv(tc).map((x) => ({ time: x.closed_utc, symbol: x.symbol, tag: x.tag, side: x.side, profit: +x.profit_usd || 0,
+        r: x.r === "" || x.r == null ? null : +x.r, reason: x.reason }));
+      return { key, name, sub, st: sj ? JSON.parse(sj) : null, trades };
+    } catch (e) { err = e.message; return { key, name, sub, locked: true }; }
+  }));
+  return { list: list.concat(got), err };
+}
+async function renderAll(view) {
+  view.innerHTML = `<div class="page"><div class="muted" style="padding:20px">กำลังโหลดทั้ง 7 พอร์ต…</div></div>`;
+  const { list, err } = await loadPortfolios();
+  const rows = list.map((p) => {
+    const st = p.st || {}, bal = +st.balance || 0, eq = +st.equity || bal, start = +st.start_balance || 0, tr = p.trades || [];
+    const wins = tr.filter((x) => x.profit > 0).length, rs = tr.filter((x) => x.r != null), sumR = rs.reduce((a, x) => a + x.r, 0);
+    const age = st.time ? (Date.now() - new Date(st.time)) / 60000 : null;
+    return { ...p, bal, eq, start, tr, wins, sumR, nR: rs.length, age, pos: st.positions || [], pnl: tr.reduce((a, x) => a + x.profit, 0) };
+  });
+  const tbl = rows.map((p) => `<tr class="click" data-pf="${p.key}"><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sub)}</div></td>
+    ${p.locked ? `<td colspan="7" class="muted">🔒 ต้องใส่ token ด้านล่าง</td>` : !p.st ? `<td colspan="7" class="muted">ยังไม่มีข้อมูลจากโรบอท</td>` : `
+    <td class="num">${p.bal ? "$" + fnum(p.eq, 2) : "–"}</td>
+    <td class="num ${cls(p.bal - p.start)}">${p.start ? (p.bal >= p.start ? "+" : "") + fnum((p.bal / p.start - 1) * 100, 2) + "%" : "–"}</td>
+    <td class="num">${p.pos.length}</td><td class="num">${p.tr.length}</td>
+    <td class="num">${p.tr.length ? fnum(p.wins / p.tr.length * 100, 0) + "%" : "–"}</td>
+    <td class="num ${cls(p.sumR)}">${p.nR ? (p.sumR >= 0 ? "+" : "") + fnum(p.sumR, 2) + "R" : "–"}</td>
+    <td class="small ${p.age != null && p.age > 26 * 60 ? "neg" : "muted"}">${p.st.time ? ago(p.st.time) : "–"}</td>`}</tr>`).join("");
+  const detail = (p) => p.locked || !p.st ? "" : `<div class="card" id="pf-${p.key}" style="margin-top:12px"><div class="pad-x" style="padding:12px 14px">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(p.name)}</h3><span class="muted small">${esc(p.sub)}</span></div>
+      <div class="hero-kpis" style="margin-top:10px">${kpi("Equity", p.bal ? "$" + fnum(p.eq, 2) : "–", p.start ? `เริ่ม $${fnum(p.start, 0)}` : "")}
+        ${kpi("ถืออยู่", String(p.pos.length), fusd(p.pos.reduce((a, x) => a + (+x.profit || 0), 0)))}
+        ${kpi("ปิดแล้ว", String(p.tr.length), fusd(p.pnl), cls(p.pnl))}${kpi("ผลรวม R", p.nR ? fnum(p.sumR, 2) + "R" : "–", p.nR ? `เฉลี่ย ${fnum(p.sumR / p.nR, 2)}R/ไม้` : "", cls(p.sumR))}</div>
+      <div style="margin-top:8px">${sparkSvg(p.tr.reduce((a, x) => (a.push(a[a.length - 1] + x.profit), a), [0]))}<div class="small muted">กำไร/ขาดทุนสะสม (USD) ตามลำดับไม้ที่ปิด${p.note ? " · " + esc(p.note) : ""}</div></div></div>
+    ${p.pos.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ถืออยู่</th><th>ระบบ</th><th>ฝั่ง</th><th class="num">Lot</th><th class="num">ราคาเข้า</th><th class="num">SL</th><th class="num">TP</th><th class="num">กำไร</th></tr></thead><tbody>
+      ${p.pos.map((x) => `<tr><td><b>${esc(x.symbol)}</b></td><td class="mono">${esc(x.comment || "")}</td><td>${statusBadge(x.side === "BUY" ? "LONG" : "SHORT")}</td><td class="num">${fnum(x.lots, 2)}</td>
+        <td class="num">${x.open ?? "–"}</td><td class="num neg">${x.sl || "–"}</td><td class="num pos">${x.tp || "ไม่ตั้ง"}</td><td class="num ${cls(x.profit)}">${fusd(x.profit)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${p.tr.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ปิดเมื่อ</th><th>สินทรัพย์</th><th>ระบบ</th><th>ฝั่ง</th><th>ปิดด้วย</th><th class="num">R</th><th class="num">กำไร</th></tr></thead><tbody>
+      ${p.tr.slice(-15).reverse().map((x) => `<tr><td>${x.time ? fdt(x.time) : "–"}</td><td><b>${esc(x.symbol || "")}</b></td><td class="mono">${esc(x.tag || "")}</td><td>${x.side ? statusBadge(x.side === "BUY" ? "LONG" : "SHORT") : "–"}</td>
+        <td>${esc(x.reason || "")}</td><td class="num ${cls(x.r)}">${x.r != null ? fnum(x.r, 2) : "–"}</td><td class="num ${cls(x.profit)}">${fusd(x.profit)}</td></tr>`).join("")}</tbody></table></div>` : ""}</div>`;
+  const tot = rows.filter((p) => !p.locked && p.st);
+  view.innerHTML = `<div class="page">
+    ${err ? `<div class="banner"><span class="ic">⚠️</span><div>${esc(err)} — ตรวจ token ด้านล่าง</div></div>` : ""}
+    <div class="hero-kpis">${kpi("พอร์ตที่มีข้อมูล", `${tot.length}/7`)}${kpi("ถืออยู่รวม", String(tot.reduce((a, p) => a + p.pos.length, 0)), "ออเดอร์")}
+      ${kpi("ไม้ที่ปิดรวม", String(tot.reduce((a, p) => a + p.tr.length, 0)))}${kpi("กำไร/ขาดทุนไม้ที่ปิด", fusd(tot.reduce((a, p) => a + p.pnl, 0)), "รวมทุกพอร์ต (USD)", cls(tot.reduce((a, p) => a + p.pnl, 0)))}</div>
+    <div class="card" style="margin-top:12px"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>พอร์ต</th><th class="num">Equity</th><th class="num">จากทุนเริ่ม</th><th class="num">ถืออยู่</th><th class="num">ปิดแล้ว</th><th class="num">ชนะ</th><th class="num">ผลรวม R</th><th>อัปเดต</th></tr></thead>
+      <tbody>${tbl}</tbody></table></div>
+      <div class="hint pad-x" style="padding:8px 14px 12px">ทุกบัญชีเป็นเดโม่ · โรบอทส่งสถานะเมื่อเปิด/ปิดออเดอร์ และทุกคืน · TradingLab แสดงเฉพาะไม้ที่ปิดล่าสุดจากคอม (ดูทั้งหมดที่หน้า "สัญญาณ")</div></div>
+    ${rows.map(detail).join("")}
+    <div class="card" style="margin-top:12px"><div class="pad-x stack" style="padding:12px 14px;gap:8px"><b>🔑 token สำหรับพอร์ตส่วนตัว (IntradayLab · FourPort)</b>
+      <div class="hint">GitHub → Settings → Developer settings → Fine-grained tokens → Generate · Repository access: <b>intradaylab</b> และ <b>fourport</b> · Permissions → Contents: <b>Read-only</b> · token เก็บในเครื่องนี้ และส่งไปเครื่องอื่นแบบเข้ารหัสเมื่อเปิด "ซิงก์" ไว้</div>
+      <div class="row"><input class="inp mono" id="privTok" value="${esc(privToken())}" placeholder="github_pat_…" autocomplete="off" style="flex:1"><button class="btn sm primary" id="privSave">บันทึก</button></div></div></div>
+  </div>`;
+  $("#privSave").onclick = () => { local.set({ priv_token: $("#privTok").value.trim() }); for (const k in _privCache) delete _privCache[k]; toast("บันทึกแล้ว", 1400); renderAll(view); };
+  $$("[data-pf]", view).forEach((tr) => tr.onclick = () => { const el = $("#pf-" + tr.dataset.pf); if (el) el.scrollIntoView({ behavior: "smooth" }); });
+}
 async function renderPort(view) {
   const [sigs, syms, pc, killed, slip, book, health] = await Promise.all([api("/api/signals"), api("/api/symbols"), pcStatus(), ghLive("data/research/auto_off.json"),
     api("/api/slippage").catch(() => ({})), api("/api/book").catch(() => null), api("/api/health").catch(() => null)]);
