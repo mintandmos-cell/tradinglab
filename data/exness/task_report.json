@@ -1,12 +1,8 @@
 {
  "id": "2026-12-09-start-fourport-3",
- "started": "2026-12-09T12:49:19.405768+00:00",
+ "started": "2026-12-13T05:35:35.418576+00:00",
  "symbols": {},
  "server": "Exness-MT5Trial17",
  "utc_offset_h": 0.0,
- "fourport": {
-  "error": "D:\\FourPort\\app\\start_live.bat not found",
-  "git_pull": ""
- },
- "finished": "2026-12-09T12:49:19.749505+00:00"
+ "finished": "2026-12-13T05:35:35.723561+00:00"
 }
