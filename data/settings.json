@@ -138,5 +138,18 @@
    "UKOIL": 1.0,
    "JP225": 1.0
   }
+ },
+ "pc_move": {
+  "active": true,
+  "to": "mint",
+  "since": "2026-12-13",
+  "_note": "user 13 Dec 2026: TradingLab + IntradayLab move from mint-tru to mint; the new PC's data/local.json has autotrade.pc_main = true",
+  "never_logins": [
+   416700070,
+   416700072,
+   416700082,
+   416700090,
+   416737422
+  ]
  }
 }

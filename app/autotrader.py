@@ -926,6 +926,28 @@ def main() -> None:
     mt5 = _mt5()
     a = mt5.account_info()
     print(f"[OK] MT5: {a.server} | account {a.login} | {_kind()} | balance {a.balance:,.2f} {a.currency}")
+    move = settings.get("pc_move") or {}
+    if move.get("active") and not c.get("pc_main"):
+        # user, 13 Dec 2026: everything moves to the "mint" PC. A robot whose data/local.json has no autotrade.pc_main
+        # (= the old PC) stops for good: removes its Startup entry, tells the phone, never trades again here.
+        import os
+        try:
+            os.remove(os.path.join(os.environ.get("APPDATA", ""), r"Microsoft\Windows\Start Menu\Programs\Startup",
+                                   "TradingLab-autotrade.cmd"))
+        except OSError:
+            pass
+        _log("retired", reason="moved to the main PC", host=os.environ.get("COMPUTERNAME"))
+        _push(c, "ย้ายเครื่องแล้ว", f"โรบอทบนเครื่อง {os.environ.get('COMPUTERNAME')} หยุดถาวร (ย้ายไปเครื่อง {move.get('to')})", 3)
+        print(f"[STOP] This PC is retired - the auto-trader now runs on {move.get('to')}. You can close this window.")
+        return
+    if int(a.login) in {int(x) for x in move.get("never_logins", [])}:
+        print(f"[X] MT5 is logged in to {a.login}, an account of another program (FourPort / IntradayLab) - log in to the "
+              "TradingLab demo account in this MT5, then run again")
+        _push(c, "บัญชีผิด", f"MT5 ล็อกอินบัญชี {a.login} ซึ่งเป็นของโปรแกรมอื่น — ไม่เทรด", 4)
+        return
+    if c.get("expected_login") and int(a.login) != int(c["expected_login"]):
+        print(f"[X] MT5 account {a.login} is not the TradingLab account {c['expected_login']} - not trading")
+        return
     if not mt5.terminal_info().trade_allowed:
         print("[!] Turn on the 'Algo Trading' button in MT5 (green) - otherwise orders are rejected")
     names = {sym: data.mt5_resolve(settings["mt5_symbol_map"].get(sym, sym)) for sym in settings["mt5_symbol_map"]}
