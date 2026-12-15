@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-15T20:01:05.024872+00:00",
+ "time": "2026-12-15T20:02:15.028912+00:00",
  "account": "DEMO",
  "balance": 10414.25,
- "equity": 10415.9,
+ "equity": 10416.31,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 173.92,
    "sl": 174.58,
    "tp": 172.607,
-   "price": 174.295,
-   "profit": -4.64,
+   "price": 174.283,
+   "profit": -4.49,
    "time": "2026-12-14T03:03:04+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 104.688,
    "sl": 105.252,
    "tp": null,
-   "price": 104.263,
-   "profit": 5.25,
+   "price": 104.262,
+   "profit": 5.27,
    "time": "2026-12-14T16:00:47+00:00"
   },
   {
@@ -51,9 +51,23 @@
    "price_open": 1401.44,
    "sl": 1337.75,
    "tp": null,
-   "price": 1407.96,
-   "profit": 1.04,
+   "price": 1407.87,
+   "profit": 1.03,
    "time": "2026-12-15T13:01:03+00:00"
+  },
+  {
+   "ticket": 3078124018,
+   "symbol": "JP225",
+   "system": "TL596-H4",
+   "signal_id": "JP225-H4-mo_acc_year-1797350400",
+   "side": "SELL",
+   "lots": 3.0,
+   "price_open": 58039.4,
+   "sl": 59532.4,
+   "tp": null,
+   "price": 58026.1,
+   "profit": 0.25,
+   "time": "2026-12-15T20:01:57+00:00"
   }
  ],
  "closed": [
@@ -98,6 +112,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-15T20:01:57.464050+00:00",
+   "signal": "JP225-H4-mo_acc_year-1797350400",
+   "symbol": "JP225",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 58039.4,
+   "fill": 58039.4,
+   "signal_entry": 57998.9,
+   "slip_pts": -0.0,
+   "spread_pts": 22.0,
+   "drift_r": -0.026,
+   "delay_s": 117
+  },
   {
    "time": "2026-12-15T13:01:03.372778+00:00",
    "signal": "ETHUSD-H4-pa_out_calm-1797321600",
@@ -185,7 +214,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-15T19:00:40.782452+00:00",
+  "time": "2026-12-15T20:01:57.430861+00:00",
   "symbols": 41,
   "ok": true
  },
