@@ -109,7 +109,7 @@
   "origin": "pc",
   "cluster": "crypto",
   "trail_dist": 82.67,
-  "stop_now": 1497.72
+  "stop_now": 1447.41
  },
  {
   "id": "EURJPY-H1-mo_m121_gold-1797213600",
@@ -2421,7 +2421,7 @@
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 1.467,
-  "stop_now": 160.272
+  "stop_now": 160.518
  },
  {
   "id": "JP225-H4-ema_cross-1795780800",
