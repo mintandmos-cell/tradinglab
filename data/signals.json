@@ -327,15 +327,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.019,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-15T16:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": null,
-  "stop_now": 25022.67
+  "stop_now": 25022.67,
+  "exit_reason": "SL",
+  "exit_price": 25022.67
  },
  {
   "id": "NZDJPY-H4-pa_sold_m3-1796932800",
