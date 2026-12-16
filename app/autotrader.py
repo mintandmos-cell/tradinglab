@@ -532,6 +532,14 @@ def trail_positions(c: dict, st: dict) -> int:
         buy = p.type == mt5.POSITION_TYPE_BUY
         if p.sl and ((buy and new <= p.sl + (info.point if info else 0)) or (not buy and new >= p.sl - (info.point if info else 0))):
             continue
+        tick = mt5.symbol_info_tick(p.symbol)
+        if tick is not None and ((buy and new >= tick.bid) or (not buy and new <= tick.ask)):
+            # 16 Dec 2026 (JP225 short): price already crossed the new trailing stop, so MT5 refuses it as an SL
+            # ("Invalid stops"). The backtest exits at the next bar's open in that case -> close at market now.
+            if not c["dry_run"] and _close(c, p, f"Trailing stop {new} ถูกราคาผ่านไปแล้ว — ปิดตามระบบ"):
+                _log("trail_close", symbol=p.symbol, ticket=p.ticket, stop=new, bid=tick.bid, ask=tick.ask)
+                moved += 1
+            continue
         req = {"action": mt5.TRADE_ACTION_SLTP, "symbol": p.symbol, "position": p.ticket, "sl": new, "tp": p.tp, "magic": c["magic"]}
         if c["dry_run"]:
             _log("trail_dry", symbol=p.symbol, ticket=p.ticket, sl=new)
