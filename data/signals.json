@@ -53,7 +53,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1226.83,
-  "stop_now": 59532.43
+  "stop_now": 58747.73
  },
  {
   "id": "ETHUSD-H4-pa_out_calm-1797321600",
@@ -1138,15 +1138,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.024,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 1.499,
+  "exit_time": "2026-12-15T00:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "aud_cross",
   "trail_dist": null,
-  "stop_now": 1.2281
+  "stop_now": 1.2281,
+  "exit_reason": "TP",
+  "exit_price": 1.20481
  },
  {
   "id": "JP225-H4-ema_cross-1796659200",
@@ -2537,7 +2539,7 @@
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 1.467,
-  "stop_now": 160.518
+  "stop_now": 160.672
  },
  {
   "id": "JP225-H4-ema_cross-1795780800",
