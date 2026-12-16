@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-16T14:00:15.424790+00:00",
+ "time": "2026-12-16T14:26:52.993344+00:00",
  "account": "DEMO",
- "balance": 10414.25,
- "equity": 10423.13,
+ "balance": 10404.06,
+ "equity": 10424.34,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 173.92,
    "sl": 174.58,
    "tp": 172.607,
-   "price": 173.517,
-   "profit": 4.97,
+   "price": 173.358,
+   "profit": 6.94,
    "time": "2026-12-14T03:03:04+00:00"
   },
   {
@@ -35,23 +35,9 @@
    "price_open": 104.688,
    "sl": 105.252,
    "tp": null,
-   "price": 103.754,
-   "profit": 11.53,
+   "price": 103.666,
+   "profit": 12.62,
    "time": "2026-12-14T16:00:47+00:00"
-  },
-  {
-   "ticket": 3074514891,
-   "symbol": "ETHUSD",
-   "system": "TL836-H4",
-   "signal_id": "ETHUSD-H4-pa_out_calm-1797321600",
-   "side": "BUY",
-   "lots": 0.16,
-   "price_open": 1401.44,
-   "sl": 1337.75,
-   "tp": null,
-   "price": 1368.45,
-   "profit": -5.28,
-   "time": "2026-12-15T13:01:03+00:00"
   },
   {
    "ticket": 3078124018,
@@ -63,8 +49,8 @@
    "price_open": 58039.4,
    "sl": 58459.8,
    "tp": null,
-   "price": 58408.1,
-   "profit": -6.82,
+   "price": 58344.2,
+   "profit": -5.64,
    "time": "2026-12-15T20:01:57+00:00"
   },
   {
@@ -77,8 +63,8 @@
    "price_open": 173.981,
    "sl": 174.496,
    "tp": 172.662,
-   "price": 173.517,
-   "profit": 8.59,
+   "price": 173.358,
+   "profit": 11.54,
    "time": "2026-12-16T04:01:33+00:00"
   },
   {
@@ -91,12 +77,25 @@
    "price_open": 25050.2,
    "sl": 24805.5,
    "tp": 25395.3,
-   "price": 24995.3,
-   "profit": -4.11,
+   "price": 24981.1,
+   "profit": -5.18,
    "time": "2026-12-16T08:01:58+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3074514891,
+   "signal_id": "ETHUSD-H4-pa_out_calm-1797321600",
+   "time": "2026-12-16T14:26:36.874644+00:00",
+   "symbol": "ETHUSD",
+   "system": "TL836-H4",
+   "side": "BUY",
+   "lots": 0.16,
+   "price_open": 1401.44,
+   "price": 1337.75,
+   "reason": "SL",
+   "profit": -10.19
+  },
   {
    "ticket": 3056049400,
    "signal_id": null,
@@ -270,7 +269,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-16T13:00:40.244669+00:00",
+  "time": "2026-12-16T14:02:44.282702+00:00",
   "symbols": 41,
   "ok": true
  },
