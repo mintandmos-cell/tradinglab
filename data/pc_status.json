@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-16T16:00:18.947783+00:00",
+ "time": "2026-12-16T16:11:50.286680+00:00",
  "account": "DEMO",
- "balance": 10396.27,
- "equity": 10419.01,
+ "balance": 10377.96,
+ "equity": 10414.28,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 173.92,
    "sl": 174.58,
    "tp": 172.607,
-   "price": 173.219,
-   "profit": 8.65,
+   "price": 173.261,
+   "profit": 8.13,
    "time": "2026-12-14T03:03:04+00:00"
   },
   {
@@ -38,7 +38,7 @@
    "sl": 105.252,
    "tp": null,
    "price": 103.484,
-   "profit": 14.85,
+   "profit": 14.86,
    "time": "2026-12-14T16:00:47+00:00"
   },
   {
@@ -51,26 +51,25 @@
    "price_open": 173.981,
    "sl": 174.496,
    "tp": 172.662,
-   "price": 173.219,
-   "profit": 14.1,
+   "price": 173.261,
+   "profit": 13.33,
    "time": "2026-12-16T04:01:33+00:00"
-  },
-  {
-   "ticket": 3081629684,
-   "symbol": "DE30",
-   "system": "TL493-H4",
-   "signal_id": "DE30-H4-mr_reclaim_chop-1797393600",
-   "side": "BUY",
-   "lots": 0.07,
-   "price_open": 25050.2,
-   "sl": 24805.5,
-   "tp": 25395.3,
-   "price": 24851.5,
-   "profit": -14.86,
-   "time": "2026-12-16T08:01:58+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3081629684,
+   "signal_id": "DE30-H4-mr_reclaim_chop-1797393600",
+   "time": "2026-12-16T16:11:49.194488+00:00",
+   "symbol": "DE30",
+   "system": "TL493-H4",
+   "side": "BUY",
+   "lots": 0.07,
+   "price_open": 25050.2,
+   "price": 24805.5,
+   "reason": "SL",
+   "profit": -18.31
+  },
   {
    "ticket": 3078124018,
    "signal_id": "JP225-H4-mo_acc_year-1797350400",
@@ -270,9 +269,16 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-16T15:01:47.030569+00:00",
+  "time": "2026-12-16T16:00:48.480115+00:00",
   "symbols": 41,
   "ok": true
  },
- "skipped": []
+ "skipped": [
+  {
+   "signal_id": "XAUUSD-H4-pa_sold_m3-1797422400",
+   "symbol": "XAUUSD",
+   "time": "2026-12-16T16:00:48.482667+00:00",
+   "reason": "lot 0.0012 < min 0.01 (0.01 lot would risk 0.85% > ceiling 0.0%)"
+  }
+ ]
 }
