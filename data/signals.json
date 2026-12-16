@@ -271,15 +271,17 @@
   "reverse_of": "SHORT",
   "price_source": "Exness MT5",
   "cost_r": 0.043,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-16T12:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "crypto",
   "trail_dist": 95.37,
-  "stop_now": 1337.75
+  "stop_now": 1337.75,
+  "exit_reason": "SL",
+  "exit_price": 1337.75
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1797249600",
