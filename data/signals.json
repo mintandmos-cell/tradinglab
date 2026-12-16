@@ -157,15 +157,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.009,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.096,
+  "exit_time": "2026-12-16T04:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1226.83,
-  "stop_now": 58019.33
+  "stop_now": 58019.33,
+  "exit_reason": "Trail",
+  "exit_price": 58145.9
  },
  {
   "id": "ETHUSD-H4-pa_out_calm-1797321600",
