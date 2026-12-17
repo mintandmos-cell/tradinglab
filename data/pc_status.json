@@ -8,10 +8,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-17T12:00:16.628291+00:00",
+ "time": "2026-12-17T12:02:20.990564+00:00",
  "account": "DEMO",
  "balance": 10377.96,
- "equity": 10409.05,
+ "equity": 10408.58,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -24,8 +24,8 @@
    "price_open": 173.92,
    "sl": 174.58,
    "tp": 172.607,
-   "price": 173.263,
-   "profit": 8.11,
+   "price": 173.284,
+   "profit": 7.85,
    "time": "2026-12-14T03:03:04+00:00"
   },
   {
@@ -38,8 +38,8 @@
    "price_open": 104.688,
    "sl": 105.252,
    "tp": null,
-   "price": 103.904,
-   "profit": 9.68,
+   "price": 103.92,
+   "profit": 9.48,
    "time": "2026-12-14T16:00:47+00:00"
   },
   {
@@ -52,9 +52,37 @@
    "price_open": 173.981,
    "sl": 174.496,
    "tp": 172.662,
-   "price": 173.263,
-   "profit": 13.3,
+   "price": 173.284,
+   "profit": 12.91,
    "time": "2026-12-16T04:01:33+00:00"
+  },
+  {
+   "ticket": 3091687088,
+   "symbol": "DE30",
+   "system": "TL493-H4",
+   "signal_id": "DE30-H4-mr_reclaim_chop-1797494400",
+   "side": "SELL",
+   "lots": 0.07,
+   "price_open": 25079.9,
+   "sl": 25312.9,
+   "tp": 24731.2,
+   "price": 25071.5,
+   "profit": 0.63,
+   "time": "2026-12-17T12:00:55+00:00"
+  },
+  {
+   "ticket": 3091687287,
+   "symbol": "JP225",
+   "system": "TL2-H4",
+   "signal_id": "JP225-H4-ema_cross-1797494400",
+   "side": "BUY",
+   "lots": 3.0,
+   "price_open": 60136.4,
+   "sl": 58496.7,
+   "tp": 62637.2,
+   "price": 60122.9,
+   "profit": -0.25,
+   "time": "2026-12-17T12:00:56+00:00"
   }
  ],
  "closed": [
@@ -138,6 +166,36 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-17T12:00:56.951767+00:00",
+   "signal": "JP225-H4-ema_cross-1797494400",
+   "symbol": "JP225",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 60136.4,
+   "fill": 60136.4,
+   "signal_entry": 60152.9,
+   "slip_pts": 0.0,
+   "spread_pts": 22.0,
+   "drift_r": -0.01,
+   "delay_s": 57
+  },
+  {
+   "time": "2026-12-17T12:00:55.529184+00:00",
+   "signal": "DE30-H4-mr_reclaim_chop-1797494400",
+   "symbol": "DE30",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 25079.9,
+   "fill": 25079.9,
+   "signal_entry": 25080.2,
+   "slip_pts": -0.0,
+   "spread_pts": 5.0,
+   "drift_r": 0.001,
+   "delay_s": 56
+  },
   {
    "time": "2026-12-16T08:01:58.838504+00:00",
    "signal": "DE30-H4-mr_reclaim_chop-1797393600",
@@ -270,7 +328,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-17T11:01:33.408166+00:00",
+  "time": "2026-12-17T12:00:39.861852+00:00",
   "symbols": 41,
   "ok": true
  },
