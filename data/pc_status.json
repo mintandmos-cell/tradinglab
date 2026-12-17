@@ -8,26 +8,12 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-17T12:02:20.990564+00:00",
+ "time": "2026-12-17T12:52:55.011094+00:00",
  "account": "DEMO",
- "balance": 10377.96,
- "equity": 10408.58,
+ "balance": 10418.81,
+ "equity": 10426.26,
  "start_balance": 10417.0,
  "positions": [
-  {
-   "ticket": 3062183181,
-   "symbol": "EURJPY",
-   "system": "TL601-H1",
-   "signal_id": "EURJPY-H1-mo_m121_gold-1797213600",
-   "side": "SELL",
-   "lots": 0.02,
-   "price_open": 173.92,
-   "sl": 174.58,
-   "tp": 172.607,
-   "price": 173.284,
-   "profit": 7.85,
-   "time": "2026-12-14T03:03:04+00:00"
-  },
   {
    "ticket": 3068093752,
    "symbol": "AUDJPY",
@@ -38,23 +24,9 @@
    "price_open": 104.688,
    "sl": 105.252,
    "tp": null,
-   "price": 103.92,
-   "profit": 9.48,
+   "price": 103.602,
+   "profit": 13.48,
    "time": "2026-12-14T16:00:47+00:00"
-  },
-  {
-   "ticket": 3080273862,
-   "symbol": "EURJPY",
-   "system": "TL895-H4",
-   "signal_id": "EURJPY-H4-pa_ins_year-1797379200",
-   "side": "SELL",
-   "lots": 0.03,
-   "price_open": 173.981,
-   "sl": 174.496,
-   "tp": 172.662,
-   "price": 173.284,
-   "profit": 12.91,
-   "time": "2026-12-16T04:01:33+00:00"
   },
   {
    "ticket": 3091687088,
@@ -66,8 +38,8 @@
    "price_open": 25079.9,
    "sl": 25312.9,
    "tp": 24731.2,
-   "price": 25071.5,
-   "profit": 0.63,
+   "price": 25135.0,
+   "profit": -4.13,
    "time": "2026-12-17T12:00:55+00:00"
   },
   {
@@ -80,12 +52,38 @@
    "price_open": 60136.4,
    "sl": 58496.7,
    "tp": 62637.2,
-   "price": 60122.9,
-   "profit": -0.25,
+   "price": 60034.0,
+   "profit": -1.9,
    "time": "2026-12-17T12:00:56+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3080273862,
+   "signal_id": "EURJPY-H4-pa_ins_year-1797379200",
+   "time": "2026-12-17T12:52:53.941967+00:00",
+   "symbol": "EURJPY",
+   "system": "TL895-H4",
+   "side": "SELL",
+   "lots": 0.03,
+   "price_open": 173.981,
+   "price": 172.662,
+   "reason": "TP",
+   "profit": 24.55
+  },
+  {
+   "ticket": 3062183181,
+   "signal_id": "EURJPY-H1-mo_m121_gold-1797213600",
+   "time": "2026-12-17T12:52:52.819508+00:00",
+   "symbol": "EURJPY",
+   "system": "TL601-H1",
+   "side": "SELL",
+   "lots": 0.02,
+   "price_open": 173.92,
+   "price": 172.607,
+   "reason": "TP",
+   "profit": 16.3
+  },
   {
    "ticket": 3081629684,
    "signal_id": "DE30-H4-mr_reclaim_chop-1797393600",
