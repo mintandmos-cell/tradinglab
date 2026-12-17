@@ -8,10 +8,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-17T20:00:45.500604+00:00",
+ "time": "2026-12-17T20:02:35.109072+00:00",
  "account": "DEMO",
  "balance": 10418.81,
- "equity": 10427.62,
+ "equity": 10427.76,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -24,8 +24,8 @@
    "price_open": 104.688,
    "sl": 105.252,
    "tp": null,
-   "price": 104.144,
-   "profit": 6.74,
+   "price": 104.135,
+   "profit": 6.85,
    "time": "2026-12-14T16:00:47+00:00"
   },
   {
@@ -38,8 +38,8 @@
    "price_open": 25079.9,
    "sl": 25312.9,
    "tp": 24731.2,
-   "price": 25262.8,
-   "profit": -13.73,
+   "price": 25265.4,
+   "profit": -13.94,
    "time": "2026-12-17T12:00:55+00:00"
   },
   {
@@ -52,9 +52,23 @@
    "price_open": 60136.4,
    "sl": 58496.7,
    "tp": 62637.2,
-   "price": 60986.7,
-   "profit": 15.8,
+   "price": 61007.4,
+   "profit": 16.18,
    "time": "2026-12-17T12:00:56+00:00"
+  },
+  {
+   "ticket": 3095199084,
+   "symbol": "AUDCAD",
+   "system": "TL174-H4",
+   "signal_id": "AUDCAD-H4-mr_stoch_raw-1797523200",
+   "side": "SELL",
+   "lots": 0.02,
+   "price_open": 0.93112,
+   "sl": 0.93664,
+   "tp": 0.92215,
+   "price": 0.93122,
+   "profit": -0.14,
+   "time": "2026-12-17T20:01:53+00:00"
   }
  ],
  "closed": [
@@ -164,6 +178,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-17T20:01:53.686144+00:00",
+   "signal": "AUDCAD-H4-mr_stoch_raw-1797523200",
+   "symbol": "AUDCAD",
+   "tf": "H4",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 0.93112,
+   "fill": 0.93112,
+   "signal_entry": 0.93084,
+   "slip_pts": -0.0,
+   "spread_pts": 12.0,
+   "drift_r": -0.048,
+   "delay_s": 114
+  },
   {
    "time": "2026-12-17T12:00:56.951767+00:00",
    "signal": "JP225-H4-ema_cross-1797494400",
@@ -326,11 +355,17 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-17T19:00:58.230740+00:00",
+  "time": "2026-12-17T20:01:53.638137+00:00",
   "symbols": 41,
   "ok": true
  },
  "skipped": [
+  {
+   "signal_id": "NAS100-H4-pa_maru_range-1797523200",
+   "symbol": "NAS100",
+   "time": "2026-12-17T20:01:53.649940+00:00",
+   "reason": "lot 0.0137 < min 0.05 (0.05 lot would risk 0.36% > ceiling 0.0%)"
+  },
   {
    "signal_id": "CHFJPY-H4-mr_crsi_year-1797494400",
    "symbol": "CHFJPY",
