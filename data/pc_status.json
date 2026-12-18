@@ -7,10 +7,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-18T00:00:26.857367+00:00",
+ "time": "2026-12-18T00:01:15.333171+00:00",
  "account": "DEMO",
  "balance": 10418.81,
- "equity": 10426.4,
+ "equity": 10426.76,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -23,8 +23,8 @@
    "price_open": 104.688,
    "sl": 105.252,
    "tp": null,
-   "price": 104.105,
-   "profit": 7.22,
+   "price": 104.096,
+   "profit": 7.33,
    "time": "2026-12-14T16:00:47+00:00"
   },
   {
@@ -37,8 +37,8 @@
    "price_open": 25079.9,
    "sl": 25312.9,
    "tp": 24731.2,
-   "price": 25176.0,
-   "profit": -7.22,
+   "price": 25178.0,
+   "profit": -7.37,
    "time": "2026-12-17T12:00:55+00:00"
   },
   {
@@ -51,8 +51,8 @@
    "price_open": 60136.4,
    "sl": 58496.7,
    "tp": 62637.2,
-   "price": 60520.4,
-   "profit": 7.13,
+   "price": 60534.7,
+   "profit": 7.4,
    "time": "2026-12-17T12:00:56+00:00"
   },
   {
@@ -65,9 +65,23 @@
    "price_open": 0.93112,
    "sl": 0.93664,
    "tp": 0.92215,
-   "price": 0.93079,
-   "profit": 0.46,
+   "price": 0.93067,
+   "profit": 0.62,
    "time": "2026-12-17T20:01:53+00:00"
+  },
+  {
+   "ticket": 3095803233,
+   "symbol": "ETHUSD",
+   "system": "TL367-D1",
+   "signal_id": "ETHUSD-D1-mr_touch_adx-1797465600",
+   "side": "SELL",
+   "lots": 0.1,
+   "price_open": 1439.35,
+   "sl": 1603.92,
+   "tp": 1290.82,
+   "price": 1439.66,
+   "profit": -0.03,
+   "time": "2026-12-18T00:00:58+00:00"
   }
  ],
  "closed": [
@@ -177,6 +191,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-18T00:00:58.964736+00:00",
+   "signal": "ETHUSD-D1-mr_touch_adx-1797465600",
+   "symbol": "ETHUSD",
+   "tf": "D1",
+   "status": "TRIAL",
+   "side": "SELL",
+   "asked": 1439.35,
+   "fill": 1439.3500000000001,
+   "signal_entry": 1447.37,
+   "slip_pts": -0.0,
+   "spread_pts": 70.0,
+   "drift_r": 0.051,
+   "delay_s": 59
+  },
   {
    "time": "2026-12-17T20:01:53.686144+00:00",
    "signal": "AUDCAD-H4-mr_stoch_raw-1797523200",
@@ -329,8 +358,8 @@
   }
  ],
  "swap_watch": {
-  "day": "2026-12-17",
-  "checked": 113,
+  "day": "2026-12-18",
+  "checked": 116,
   "charged": 3,
   "symbols": [
    "AAPL"
@@ -354,7 +383,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-17T23:01:10.099702+00:00",
+  "time": "2026-12-18T00:00:58.595537+00:00",
   "symbols": 41,
   "ok": true
  },
