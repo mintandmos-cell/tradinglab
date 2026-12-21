@@ -109,7 +109,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 261.55,
-  "stop_now": 25456.96
+  "stop_now": 25585.55
  },
  {
   "id": "HK50-H4-ssl_channel-1797796800",
@@ -213,15 +213,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.044,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-21T12:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 173.145
+  "stop_now": 173.145,
+  "exit_reason": "SL",
+  "exit_price": 173.145
  },
  {
   "id": "ETHUSD-D1-mr_touch_adx-1797465600",
