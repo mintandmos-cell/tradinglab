@@ -221,7 +221,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.374,
-  "stop_now": 187.825
+  "stop_now": 187.645
  },
  {
   "id": "DE30-H4-vb_dq_t200-1797840000",
@@ -277,7 +277,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 261.55,
-  "stop_now": 25679.75
+  "stop_now": 25733.95
  },
  {
   "id": "HK50-H4-ssl_channel-1797796800",
