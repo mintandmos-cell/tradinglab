@@ -53,7 +53,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 433.41,
-  "stop_now": 27246.2
+  "stop_now": 27314.67
  },
  {
   "id": "JP225-H4-mo_acc_year-1797912000",
@@ -333,7 +333,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 261.55,
-  "stop_now": 26106.85
+  "stop_now": 26205.65
  },
  {
   "id": "HK50-H4-ssl_channel-1797796800",
