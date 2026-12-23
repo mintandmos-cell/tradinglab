@@ -109,7 +109,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1021.01,
-  "stop_now": 61198.91
+  "stop_now": 61154.91
  },
  {
   "id": "EURJPY-H4-pa_ins_year-1797897600",
@@ -333,7 +333,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 261.55,
-  "stop_now": 25891.95
+  "stop_now": 25982.65
  },
  {
   "id": "HK50-H4-ssl_channel-1797796800",
