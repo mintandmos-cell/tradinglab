@@ -167,7 +167,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 433.41,
-  "stop_now": 27373.22
+  "stop_now": 27569.62
  },
  {
   "id": "JP225-H4-mo_acc_year-1797912000",
@@ -215,15 +215,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.011,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.311,
+  "exit_time": "2026-12-23T20:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 1021.01,
-  "stop_now": 61154.91
+  "stop_now": 61154.91,
+  "exit_reason": "Trail",
+  "exit_price": 61154.91
  },
  {
   "id": "EURJPY-H4-pa_ins_year-1797897600",
@@ -1242,15 +1244,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.037,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.925,
+  "exit_time": "2026-12-23T20:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 105.252
+  "stop_now": 105.252,
+  "exit_reason": "Rev",
+  "exit_price": 105.21
  },
  {
   "id": "ETHUSD-H4-pa_out_calm-1797235200",
