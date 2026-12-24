@@ -167,7 +167,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 433.41,
-  "stop_now": 27591.12
+  "stop_now": 27901.18
  },
  {
   "id": "JP225-H4-mo_acc_year-1797912000",
@@ -273,15 +273,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.046,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-24T12:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 173.367
+  "stop_now": 173.367,
+  "exit_reason": "SL",
+  "exit_price": 173.367
  },
  {
   "id": "US500-D1-mr_rsi2_m3-1797811200",
@@ -385,15 +387,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.024,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -0.766,
+  "exit_time": "2026-12-24T12:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.374,
-  "stop_now": 187.645
+  "stop_now": 187.645,
+  "exit_reason": "Trail",
+  "exit_price": 187.645
  },
  {
   "id": "DE30-H4-vb_dq_t200-1797840000",
@@ -733,7 +737,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 901.79,
-  "stop_now": 27182.15
+  "stop_now": 27432.8
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1797494400",
