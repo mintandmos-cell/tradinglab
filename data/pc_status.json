@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-24T14:39:18.664758+00:00",
+ "time": "2026-12-24T14:54:50.188976+00:00",
  "account": "DEMO",
- "balance": 10391.0,
- "equity": 10466.72,
+ "balance": 10385.51,
+ "equity": 10470.51,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 60136.4,
    "sl": 58496.7,
    "tp": 62637.2,
-   "price": 60901.9,
-   "profit": 14.19,
+   "price": 60942.4,
+   "profit": 14.94,
    "time": "2026-12-17T12:00:56+00:00"
   },
   {
@@ -35,8 +35,8 @@
    "price_open": 0.93112,
    "sl": 0.93664,
    "tp": 0.92215,
-   "price": 0.93462,
-   "profit": -4.89,
+   "price": 0.93492,
+   "profit": -5.31,
    "time": "2026-12-17T20:01:53+00:00"
   },
   {
@@ -49,8 +49,8 @@
    "price_open": 1439.35,
    "sl": 1603.92,
    "tp": 1290.82,
-   "price": 1562.09,
-   "profit": -12.27,
+   "price": 1572.69,
+   "profit": -13.33,
    "time": "2026-12-18T00:00:58+00:00"
   },
   {
@@ -64,22 +64,8 @@
    "sl": 26205.7,
    "tp": null,
    "price": 26399.8,
-   "profit": 45.97,
+   "profit": 45.94,
    "time": "2026-12-21T12:01:20+00:00"
-  },
-  {
-   "ticket": 3114029020,
-   "symbol": "CHFJPY",
-   "system": "TL470-H4",
-   "signal_id": "CHFJPY-H4-mr_crsi_year-1797854400",
-   "side": "SELL",
-   "lots": 0.01,
-   "price_open": 186.757,
-   "sl": 187.645,
-   "tp": null,
-   "price": 187.568,
-   "profit": -5.01,
-   "time": "2026-12-21T16:00:54+00:00"
   },
   {
    "ticket": 3122551702,
@@ -91,8 +77,8 @@
    "price_open": 27480.81,
    "sl": 27591.12,
    "tp": null,
-   "price": 28028.83,
-   "profit": 27.4,
+   "price": 28096.78,
+   "profit": 30.8,
    "time": "2026-12-22T20:01:48+00:00"
   },
   {
@@ -105,12 +91,25 @@
    "price_open": 105.205,
    "sl": 104.865,
    "tp": null,
-   "price": 105.623,
-   "profit": 10.33,
+   "price": 105.689,
+   "profit": 11.96,
    "time": "2026-12-23T20:01:25+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3114029020,
+   "signal_id": "CHFJPY-H4-mr_crsi_year-1797854400",
+   "time": "2026-12-24T14:54:34.170618+00:00",
+   "symbol": "CHFJPY",
+   "system": "TL470-H4",
+   "side": "SELL",
+   "lots": 0.01,
+   "price_open": 186.757,
+   "price": 187.645,
+   "reason": "SL",
+   "profit": -5.49
+  },
   {
    "ticket": 3116745475,
    "signal_id": "EURJPY-H4-pa_ins_year-1797897600",
