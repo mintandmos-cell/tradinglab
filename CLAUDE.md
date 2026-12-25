@@ -90,7 +90,7 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   user, 25 Dec: tabs never move between pages - never put them back inside a page. M15 button is off until the robot's candles exist.
   The older pages (chart, systems, lab, signals, port = health and risk, calc, settings, guide) open from the menu button.
   DATA: `app/webfeed.py` (robot, every 60 s) force-moves the side branch `pc-live` (live.json quotes + positions, m15.json) and
-  writes data/pc_trades.csv on main; `app/web_table.py` -> site data/web_systems.json. IL / FP: status, trades and
+  writes data/pc_trades.csv on main (rebuilt 25 Dec 2026 from the git history of pc_status.json until the robot writes its own); `app/web_table.py` -> site data/web_systems.json. IL / FP: status, trades and
   report/web/*_systems.json of the PRIVATE repos, read in the browser with the user's token - never copy them to this public repo.
   Test: `python -m tests.check_webfeed`.
 - Settings: `data/settings.json` = shared research config (committed). `data/local.json` = balance, ntfy topic, PIN, MT5 path (git-ignored). Never commit secrets.
