@@ -86,6 +86,8 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
 - NEW WEB APP (user, 25 Dec 2026, design 5 "พอร์ตอยู่บน"; replaces the icon rail, the `all` route and the old page order above):
   `web/port.js` + `web/port.css` = strip of 8 portfolios (TL IL P1-P6, sparkline each, always visible) + route `#/p?pf=&tab=&sym=&tf=`
   with 4 tabs (orders + live chart with entries / exits · calendar history · equity · tested systems with one dot per gate).
+  The 4 tabs are ONE icon bar in the shell (`#ptabs`, `renderTabs`): left rail on iPad / computer, row under the strip on a phone;
+  user, 25 Dec: tabs never move between pages - never put them back inside a page. M15 button is off until the robot's candles exist.
   The older pages (chart, systems, lab, signals, port = health and risk, calc, settings, guide) open from the menu button.
   DATA: `app/webfeed.py` (robot, every 60 s) force-moves the side branch `pc-live` (live.json quotes + positions, m15.json) and
   writes data/pc_trades.csv on main; `app/web_table.py` -> site data/web_systems.json. IL / FP: status, trades and

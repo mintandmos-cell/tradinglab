@@ -13,7 +13,7 @@ const PFS = [
   { k: "P5", n: "BTC Spot", sub: "FourPort P5 · ซื้ออย่างเดียว", every: "1 ปี" },
   { k: "P6", n: "AI รายสัปดาห์", sub: "FourPort P6 · เข้าจันทร์ ออกศุกร์", every: "" },
 ];
-const PF_TABS = [["main", "ออเดอร์ที่ถือ"], ["history", "ประวัติ"], ["equity", "เส้นเงินทุน"], ["systems", "ระบบที่ทดสอบ"]];
+const PF_TABS = [["main", "ออเดอร์ที่ถือ", "ออเดอร์"], ["history", "ประวัติ", "ประวัติ"], ["equity", "เส้นเงินทุน", "เงินทุน"], ["systems", "ระบบที่ทดสอบ", "ระบบ"]];
 const PF_REPO = { TL: "mintandmos-cell/tradinglab", IL: "mintandmos-cell/intradaylab", FP: "mintandmos-cell/fourport" };
 const TH_MON = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
 const PF_STATUS = { ACTIVE: "ผ่าน", TRIAL: "ทดลอง", WATCH: "เฝ้าดู", OFF: "ไม่ผ่าน" };
@@ -176,7 +176,21 @@ function pfSpark(d, w = 150, h = 36) {
   const P = E.map((v, i) => `${X(i)},${Y(v)}`).join(" ");
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="${ud(tot)}"><polygon points="0,${Y(0)} ${P} ${w},${Y(0)}"/><line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" class="z"/><polyline points="${P}"/></svg>`;
 }
+// the four pages of a portfolio: one icon bar that never moves (left side on iPad / computer, under the strip on a phone)
+const TAB_ICON = {
+  main: '<path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="5" width="5" height="9" rx="1"/>',
+  history: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/>',
+  equity: '<path d="M3 20.5h18"/><path d="m3.5 16 5.5-6 4 3.5L20.5 5"/><path d="M15.5 5h5v5"/>',
+  systems: '<path d="m3.5 6.5 1.8 1.8L8.5 5M3.5 17l1.8 1.8 3.2-3.3"/><path d="M12.5 7h8M12.5 17.5h8"/>',
+};
+function renderTabs() {
+  const el = $("#ptabs"); if (!el) return;
+  const s = pfSel(), on = route() === "p" ? s.tab : "", d = Pf.data[s.pf], n = d && !d.locked && d.ok ? d.pos.length : 0;
+  const html = PF_TABS.map(([k, name, short]) => `<a class="${k === on ? "on" : ""}" href="${pfHref({ pf: s.pf, tab: k })}" title="${name}" aria-label="${name}" ${k === on ? 'aria-current="page"' : ""}><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_ICON[k]}</svg>${k === "main" && n ? `<u>${n}</u>` : ""}</i><span>${short}</span></a>`).join("");
+  if (el._html !== html) { el._html = html; el.innerHTML = html; }
+}
 function renderStrip() {
+  renderTabs();
   const el = $("#strip"); if (!el) return;
   const cur = route() === "p" ? pfSel().pf : "";
   const html = PFS.map((p) => {
@@ -209,14 +223,13 @@ async function renderPf(view) {
   const d = Pf.data[sel.pf] || { trades: [], pos: [] };
   d.meta ||= PFS.find((p) => p.k === sel.pf);
   document.title = `${d.meta.n} · TradingLab`;
-  const tabs = `<nav class="ptabs">${PF_TABS.map(([k, n]) => `<a class="${k === sel.tab ? "on" : ""}" href="${pfHref({ pf: sel.pf, tab: k })}">${n}${k === "main" && !d.locked ? ` <u>${d.pos.length}</u>` : ""}</a>`).join("")}</nav>`;
   view.innerHTML = `<div class="pfp ${sel.tab}" id="pfp"></div>`;
   const box = $("#pfp");
   if (d.locked) pfLocked(box, d, view);
-  else if (sel.tab === "main") await pfMain(box, d, sel, tabs, alive);
-  else if (sel.tab === "history") pfHistory(box, d, sel, tabs);
-  else if (sel.tab === "equity") pfEquity(box, d, sel, tabs);
-  else await pfSystems(box, d, sel, tabs, alive);
+  else if (sel.tab === "main") await pfMain(box, d, sel, alive);
+  else if (sel.tab === "history") pfHistory(box, d, sel);
+  else if (sel.tab === "equity") pfEquity(box, d, sel);
+  else await pfSystems(box, d, sel, alive);
   if (!alive()) return;
   // the other portfolios of the strip, then a fresh copy every minute (positions) — prices every 30 s
   clearInterval(Pf.timer);
@@ -236,13 +249,14 @@ async function renderPf(view) {
 // what must redraw the page: a position opened / closed / moved its stop, or a new closed trade
 const pfStamp = (d) => (d ? [d.locked, d.ok, d.trades.length, ...d.pos.map((p) => `${p.id}:${p.sl}:${p.tp}`)].join("|") : "");
 
+const PF_TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({ name: "TradingLab", description: "read IntradayLab + FourPort in the TradingLab app", target_name: "mintandmos-cell", expires_in: "366", contents: "read" });
 function pfLocked(box, d, view) {
   box.innerHTML = `<div class="lock"><h2>${esc(d.meta.n)} เป็นพอร์ตส่วนตัว</h2>
-    <p>${d.bad ? "กุญแจที่ใส่ไว้หมดอายุหรือใช้ไม่ได้ ใส่อันใหม่ได้ที่นี่" : "ใส่กุญแจอ่านอย่างเดียว (GitHub token) ครั้งเดียว เครื่องนี้จะเห็นครบทุกพอร์ต"}</p>
-    <div class="row"><input class="inp mono" id="pfTok" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><button class="btn primary" id="pfTokSave">เปิดดูพอร์ต</button></div>
-    <details><summary>ขอกุญแจอย่างไร</summary><ol><li>เปิด <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">หน้าสร้าง token ของ GitHub</a></li>
-      <li>Repository access เลือก <b>intradaylab</b> และ <b>fourport</b></li><li>Permissions → Contents → <b>Read-only</b></li><li>กด Generate แล้วคัดลอกมาวางด้านบน</li></ol>
-      <p class="muted">กุญแจเก็บในเครื่องนี้ และส่งไปเครื่องอื่นแบบเข้ารหัสเมื่อเปิดซิงค์ไว้</p></details></div>`;
+    <p>${d.bad ? "กุญแจเดิมหมดอายุหรือใช้ไม่ได้ ทำใหม่ตาม 3 ขั้นนี้" : "ใส่กุญแจครั้งเดียว เปิดได้ครบทั้ง 7 พอร์ต กุญแจนี้อ่านได้อย่างเดียว สั่งซื้อขายไม่ได้"}</p>
+    <ol><li><b>เปิดหน้าขอกุญแจ</b><br><a class="btn" href="${PF_TOKEN_URL}" target="_blank" rel="noopener">เปิด GitHub</a></li>
+      <li><b>เลือก 2 กล่องข้อมูล</b><br>ที่ Repository access กด <b>Only select repositories</b> แล้วเลือก <b>intradaylab</b> กับ <b>fourport</b> จากนั้นเลื่อนลงล่างสุด กด <b>Generate token</b> แล้วคัดลอกรหัสที่ขึ้นต้นด้วย github_pat_</li>
+      <li><b>วางกุญแจที่นี่</b><div class="row"><input class="inp mono" id="pfTok" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="กุญแจ GitHub"><button class="btn primary" id="pfTokSave">เปิดดูพอร์ต</button></div></li></ol>
+    <p class="muted">กุญแจเก็บในเครื่องนี้เท่านั้น ถ้าเปิดซิงค์ไว้ในตั้งค่า เครื่องอื่นจะได้ไปด้วยแบบเข้ารหัส อย่าส่งกุญแจให้ใครในแชท</p></div>`;
   $("#pfTokSave").onclick = () => { const v = $("#pfTok").value.trim(); if (!v) return; pfSetToken(v); renderPf(view); };
 }
 function pfSetToken(v) { local.set({ priv_token: v }); Pf.tokenBad = false; Pf.allAt = 0; Object.keys(_pfFiles).forEach((k) => delete _pfFiles[k]); PFS.forEach((p) => { if (p.k !== "TL") delete Pf.data[p.k]; }); }
@@ -261,21 +275,23 @@ function pfOrders(d, sym) {
     <span class="r"><b data-v="pl" class="${ud(v.profit)}">${sgn(v.profit)}</b><small data-v="price">${px(v.price, p.sym)}</small></span></button>`; }).join("")}</div>`;
   return wide + small + `<p class="nt">แตะออเดอร์ไหน กราฟเปลี่ยนเป็นสินทรัพย์นั้น · กำไรรวม swap แล้ว · สเปรดเป็นจุดตอนเข้า</p>`;
 }
-async function pfMain(box, d, sel, tabs, alive) {
+async function pfMain(box, d, sel, alive) {
   const last = d.trades[d.trades.length - 1];
   const asked = d.pos.some((p) => p.sym === sel.sym) || d.trades.some((x) => x.sym === sel.sym) || S.symbols.some((x) => x.symbol === sel.sym);
   const biggest = d.pos.slice().sort((a, b) => Math.abs(b.profit) - Math.abs(a.profit))[0];
   const sym = asked ? sel.sym : biggest?.sym || last?.sym || (d.k === "P5" ? "BTCUSD" : "XAUUSD");
-  if (!TF_SEC[sel.tf]) await Pf.loadM15();                    // short trades open on M15 once the robot sends those candles
+  await Pf.loadM15().catch(() => null);
   if (!alive()) return;
-  const tf = TF_SEC[sel.tf] ? sel.tf : ["IL", "P1", "P3"].includes(d.k) && Pf.m15?.bars?.[sym] ? "M15" : "H1";
+  const has15 = !!Pf.m15?.bars?.[sym];                         // M15 candles come only from the robot; without them the button is off and H1 opens
+  const tf = TF_SEC[sel.tf] && (sel.tf !== "M15" || has15) ? sel.tf : has15 && (sel.tf === "M15" || ["IL", "P1", "P3"].includes(d.k)) ? "M15" : "H1";
   const syms = [...new Set([...d.pos.map((p) => p.sym), ...d.trades.slice().reverse().map((x) => x.sym), ...S.symbols.map((x) => x.symbol)])];
   const today = dayKey(Date.now() / 1000), closed = d.trades.filter((x) => dayKey(x.t1) === today).reduce((a, x) => a + x.net, 0);
   box.innerHTML = `${pfStats([["เงินในพอร์ต · เดโม่", "–", "", "sEq"], ["กำไรที่ยังไม่ปิด", "–", "", "sOpen"], ["ปิดวันนี้", sgn(closed), ud(closed)], ["ถืออยู่", `${d.pos.length} ไม้`], ["อัปเดต", "–", "", "sAt"]])}
     <div class="ct"><label class="symp"><select id="pfSym" aria-label="เลือกสินทรัพย์">${syms.map((s) => `<option ${s === sym ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></label><span class="mu">${esc(SYM_TH[sym] || "")}</span>
-      <span class="segs">${Object.keys(TF_SEC).map((t) => `<a class="${t === tf ? "on" : ""}" href="${pfHref({ pf: d.k, sym, tf: t, at: sel.at })}">${t}</a>`).join("")}</span><span class="rt"><span id="pfPx" class="num"></span><span id="pfLive"></span></span></div>
+      <span class="segs">${Object.keys(TF_SEC).map((t) => t === "M15" && !has15 ? `<a class="off" id="no15" href="javascript:void 0" aria-disabled="true">M15</a>` : `<a class="${t === tf ? "on" : ""}" href="${pfHref({ pf: d.k, sym, tf: t, at: sel.at })}">${t}</a>`).join("")}</span><span class="rt"><span id="pfPx" class="num"></span><span id="pfLive"></span></span></div>
     <div class="chart pfchart" id="pfChart"><div class="empty"><div class="spinner"></div></div></div>
-    ${tabs}<div id="pfOrders">${pfOrders(d, sym)}</div>`;
+    <div id="pfOrders">${pfOrders(d, sym)}</div>`;
+  if ($("#no15")) $("#no15").onclick = () => toast("กราฟ M15 รอราคาจากโรบอทบนเครื่อง mint ระหว่างนี้ดู H1 ก่อน", 3500);
   $("#pfSym").onchange = (e) => go(pfHref({ pf: d.k, sym: e.target.value, tf }));
   const pick = (e) => { const r = e.target.closest("[data-sym]"); if (r) go(pfHref({ pf: d.k, sym: r.dataset.sym, tf })); };
   $("#pfOrders").onclick = pick;
@@ -413,8 +429,8 @@ function pfSum(tr) {
   return { n: tr.length, net: s(tr), win: tr.length ? w.length / tr.length * 100 : 0, aw: w.length ? s(w) / w.length : null, al: l.length ? s(l) / l.length : null, pf: l.length ? s(w) / -s(l) : null, dd };
 }
 const pfPartial = (d) => (d.partial ? `<p class="nt warn">ตอนนี้เห็นเฉพาะไม้ที่ปิดล่าสุด ประวัติครบทุกไม้จะขึ้นเมื่อโรบอทบนเครื่อง mint รับโปรแกรมใหม่แล้ว</p>` : "");
-function pfHistory(box, d, sel, tabs) {
-  if (!d.trades.length) { box.innerHTML = tabs + pfNone("ยังไม่มีไม้ที่ปิด", "เมื่อโรบอทปิดไม้แรก ปฏิทินกำไรขาดทุนจะเริ่มที่นี่"); return; }
+function pfHistory(box, d, sel) {
+  if (!d.trades.length) { box.innerHTML = pfNone("ยังไม่มีไม้ที่ปิด", "เมื่อโรบอทปิดไม้แรก ปฏิทินกำไรขาดทุนจะเริ่มที่นี่"); return; }
   const days = {}, months = {};
   d.trades.forEach((x) => { const k = dayKey(x.t1); (days[k] ||= []).push(x); (months[k.slice(0, 7)] ||= []).push(x); });
   const sum = (a) => a.reduce((q, x) => q + x.net, 0), mk = Object.keys(months).sort(), S0 = pfSum(d.trades);
@@ -434,7 +450,7 @@ function pfHistory(box, d, sel, tabs) {
       }
     }
     const list = (days[st.d] || []).slice().reverse(), dv = sum(list);
-    box.innerHTML = `${tabs}<div class="hrow">${pfStats([["กำไรสะสม", sgn(S0.net), ud(S0.net)], ["จำนวนไม้", S0.n], ["ชนะ", fnum(S0.win, 1) + "%"], ["ไม้ชนะเฉลี่ย", sgn(S0.aw), "up"], ["ไม้แพ้เฉลี่ย", sgn(S0.al), "dn"]])}
+    box.innerHTML = `<div class="hrow">${pfStats([["กำไรสะสม", sgn(S0.net), ud(S0.net)], ["จำนวนไม้", S0.n], ["ชนะ", fnum(S0.win, 1) + "%"], ["ไม้ชนะเฉลี่ย", sgn(S0.aw), "up"], ["ไม้แพ้เฉลี่ย", sgn(S0.al), "dn"]])}
       <div class="mo">${mk.slice().reverse().map((m) => { const v = sum(months[m]), dk = Object.keys(days).filter((k) => k.startsWith(m)); return `<button data-m="${m}" class="${m === st.m ? "on" : ""}"><b>${mName(m)}</b><strong class="${ud(v)}">${sgn(v)}</strong><small>${months[m].length} ไม้ · วันบวก ${dk.filter((k) => sum(days[k]) > 0).length}/${dk.length}</small></button>`; }).join("")}</div></div>
       ${pfPartial(d)}<div class="hg"><section><h3>${mName(st.m)} <small>กำไรขาดทุน USD ของแต่ละวัน · แตะวันเพื่อดูไม้</small></h3>
       <div class="cal">${["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา", "รวมสัปดาห์"].map((x) => `<i>${x}</i>`).join("")}${g}</div></section>
@@ -459,15 +475,15 @@ function pfTrend(pts) {      // least-squares line through the last 30 days (at 
   const b = a.reduce((q, p) => q + (p.time - mx) * (p.value - my), 0) / sxx, rise = b * (end - a[0].time), span = Math.max(...a.map((p) => p.value)) - Math.min(...a.map((p) => p.value));
   return { from: { time: a[0].time, value: my + b * (a[0].time - mx) }, to: { time: end, value: my + b * (end - mx) }, dir: Math.abs(rise) < 0.2 * span ? 0 : Math.sign(rise) };
 }
-function pfEquity(box, d, sel, tabs) {
-  if (!d.trades.length) { box.innerHTML = tabs + pfNone("ยังไม่มีเส้นเงินทุน", "เส้นจะเริ่มเมื่อโรบอทปิดไม้แรก"); return; }
+function pfEquity(box, d, sel) {
+  if (!d.trades.length) { box.innerHTML = pfNone("ยังไม่มีเส้นเงินทุน", "เส้นจะเริ่มเมื่อโรบอทปิดไม้แรก"); return; }
   const rg = Pf.range || "all", now = Date.now() / 1000, cut = { "7d": now - 7 * 86400, "30d": now - 30 * 86400, all: 0 }[rg];
   const tr = d.trades.filter((x) => x.t1 >= cut), S0 = pfSum(tr);
   let a = 0; const pts = dedupeTimes([{ time: (tr[0]?.t1 || now) - 3600, value: 0 }, ...tr.map((x) => ({ time: x.t1, value: +(a += x.net).toFixed(2) }))]), T = pfTrend(pts);
-  box.innerHTML = `${tabs}${pfStats([["กำไรสะสม", sgn(S0.net), ud(S0.net)], ["แนวโน้ม 30 วันล่าสุด", !T ? "ไม้ยังน้อย" : T.dir > 0 ? "ขึ้น" : T.dir < 0 ? "ลง" : "ทรงตัว", !T ? "" : T.dir > 0 ? "up" : T.dir < 0 ? "dn" : ""], ["ถอยลึกสุด", S0.dd ? "−" + fnum(S0.dd, 2) : "0.00", S0.dd ? "dn" : ""], ["ชนะ", fnum(S0.win, 1) + "%"], ["กำไร ÷ ขาดทุน", S0.pf == null ? "–" : fnum(S0.pf, 2)]])}
+  box.innerHTML = `${pfStats([["กำไรสะสม", sgn(S0.net), ud(S0.net)], ["แนวโน้ม 30 วันล่าสุด", !T ? "ไม้ยังน้อย" : T.dir > 0 ? "ขึ้น" : T.dir < 0 ? "ลง" : "ทรงตัว", !T ? "" : T.dir > 0 ? "up" : T.dir < 0 ? "dn" : ""], ["ถอยลึกสุด", S0.dd ? "−" + fnum(S0.dd, 2) : "0.00", S0.dd ? "dn" : ""], ["ชนะ", fnum(S0.win, 1) + "%"], ["กำไร ÷ ขาดทุน", S0.pf == null ? "–" : fnum(S0.pf, 2)]])}
     <div class="ct"><b>เส้นเงินทุน ${esc(d.meta.n)}</b><span class="segs">${[["7d", "1 สัปดาห์"], ["30d", "1 เดือน"], ["all", "ทั้งหมด"]].map(([k, n]) => `<a href="javascript:void 0" data-rg="${k}" class="${k === rg ? "on" : ""}">${n}</a>`).join("")}</span><span class="rt mu">${tr.length ? `${tr.length} ไม้ · ${thDate(tr[0].t1)} – ${thDate(tr[tr.length - 1].t1)}` : ""}</span></div>
     ${pfPartial(d)}<div class="chart pfeq" id="pfEq"></div><p class="nt">นับเฉพาะไม้ที่ปิดแล้ว หน่วย USD · เส้นประคือแนวโน้ม 30 วันล่าสุด</p>`;
-  $$("[data-rg]", box).forEach((b) => b.onclick = (e) => { e.preventDefault(); Pf.range = b.dataset.rg; S.charts.forEach((c) => { try { c.remove(); } catch { /* gone */ } }); S.charts = []; pfEquity(box, d, sel, tabs); });
+  $$("[data-rg]", box).forEach((b) => b.onclick = (e) => { e.preventDefault(); Pf.range = b.dataset.rg; S.charts.forEach((c) => { try { c.remove(); } catch { /* gone */ } }); S.charts = []; pfEquity(box, d, sel); });
   if (!tr.length) { $("#pfEq").innerHTML = pfNone("ช่วงนี้ไม่มีไม้ที่ปิด"); return; }
   const ch = makeChart($("#pfEq"), { rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 2 }, localization: { priceFormatter: (v) => sgn(v, 0) } });
   const acc = cssVar("--accent2"), s = ch.addBaselineSeries({ baseValue: { type: "price", price: 0 }, lineWidth: 2, priceLineVisible: false, topLineColor: acc, bottomLineColor: acc,
@@ -491,12 +507,12 @@ async function pfTable(k) {
   return (Pf.sys[k] = raw);
 }
 const pfPlain = (s) => String(s || "").replace(/_/g, " ");
-async function pfSystems(box, d, sel, tabs, alive) {
-  if (d.k === "P6") return pfWeekly(box, tabs, alive);
-  box.innerHTML = `${tabs}<div class="empty"><div class="spinner"></div></div>`;
+async function pfSystems(box, d, sel, alive) {
+  if (d.k === "P6") return pfWeekly(box, alive);
+  box.innerHTML = `<div class="empty"><div class="spinner"></div></div>`;
   const T = await pfTable(d.k).catch(() => null);
   if (!alive()) return;
-  if (!T) { box.innerHTML = tabs + pfNone("ยังไม่มีตารางผลสอบ", "โหลดไม่ได้ในตอนนี้ ลองกดโหลดใหม่ในเมนู"); return; }
+  if (!T) { box.innerHTML = pfNone("ยังไม่มีตารางผลสอบ", "โหลดไม่ได้ในตอนนี้ ลองกดโหลดใหม่ในเมนู"); return; }
   const G = T.gates, f = (Pf.filter ||= {})[d.k] ||= { st: "", sym: "", tf: "", sort: "dots", q: "", n: 60 };
   const cnt = { ACTIVE: 0, TRIAL: 0, WATCH: 0, OFF: 0 }; T.list.forEach((x) => cnt[x.st]++);
   const e = (v) => (v == null ? "–" : T.unit === "%" ? sgn(v * 100) + "%" : sgn(v) + "R");
@@ -506,7 +522,7 @@ async function pfSystems(box, d, sel, tabs, alive) {
   const dots = (x) => (x.n == null ? '<span class="mu">ไม้น้อยเกินไป ไม่ได้ตรวจต่อ</span>' : G.map((g, i) => `<i class="o ${x.r[13] >> i & 1 ? "up" : "dn"}" title="${esc((GATE_TH[g.key] || [g.name])[0])}"></i>`).join(""));
   const miss = (x) => G.filter((g, i) => !(x.r[13] >> i & 1)).map((g) => (GATE_TH[g.key] || [g.name])[0]);
   const chip = (v, n) => `<a href="javascript:void 0" data-st="${v}" class="${f.st === v ? "on" : ""}">${n}</a>`;
-  box.innerHTML = `${tabs}${pfStats([["ทดสอบทั้งหมด", fnum(T.list.length, 0)], ["ระบบ", fnum(T.systems.length, 0)], ["ไทม์เฟรม", ["M5", "M10", "M15", "H1", "H2", "H4", "D1"].filter((t) => T.tfs.includes(t)).join(" ")], d.k !== "P3" && d.k !== "P4" && ["ตลาด", T.symbols.length], ["ผ่าน", fnum(cnt.ACTIVE, 0), cnt.ACTIVE ? "up" : ""], ["ทดลอง", fnum(cnt.TRIAL, 0), "ac"], ["เฝ้าดู", fnum(cnt.WATCH, 0)], ["ไม่ผ่าน", fnum(cnt.OFF, 0), "dn"]])}
+  box.innerHTML = `${pfStats([["ทดสอบทั้งหมด", fnum(T.list.length, 0)], ["ระบบ", fnum(T.systems.length, 0)], ["ไทม์เฟรม", ["M5", "M10", "M15", "H1", "H2", "H4", "D1"].filter((t) => T.tfs.includes(t)).join(" ")], d.k !== "P3" && d.k !== "P4" && ["ตลาด", T.symbols.length], ["ผ่าน", fnum(cnt.ACTIVE, 0), cnt.ACTIVE ? "up" : ""], ["ทดลอง", fnum(cnt.TRIAL, 0), "ac"], ["เฝ้าดู", fnum(cnt.WATCH, 0)], ["ไม่ผ่าน", fnum(cnt.OFF, 0), "dn"]])}
     <div class="fl"><span class="segs" id="fSt">${chip("", "ทั้งหมด")}${chip("ACTIVE", "ผ่าน")}${chip("TRIAL", "ทดลอง")}${chip("WATCH", "เฝ้าดู")}${chip("OFF", "ไม่ผ่าน")}</span>
       <select id="fSym" aria-label="เลือกตลาด"><option value="">ทุกตลาด</option>${T.symbols.map((s) => `<option value="${esc(s)}" ${f.sym === s ? "selected" : ""}>${esc(s === "FUND" ? "กองทุน" : s)}</option>`).join("")}</select>
       <select id="fTf" aria-label="เลือกไทม์เฟรม"><option value="">ทุกไทม์เฟรม</option>${T.tfs.map((s) => `<option ${f.tf === s ? "selected" : ""}>${s}</option>`).join("")}</select>
@@ -557,12 +573,12 @@ function pfSystemSheet(x, T, d, e, fw) {
       : G.map((g, i) => { const ok = r[13] >> i & 1, t = GATE_TH[g.key] || [g.name, ""]; return `<div class="gt"><i class="o ${ok ? "up" : "dn"}"></i><span><b>${esc(t[0])}</b><small>${esc(t[1])}</small><small class="faint">เกณฑ์: ${esc(g.name)}</small></span><em class="${ok ? "up" : "dn"}">${ok ? "ผ่าน" : "ไม่ผ่าน"}</em></div>`; }).join("")}
     ${d.k === "TL" ? `<p><a class="btn" href="#/systems?symbol=${x.sym}&tf=${x.tf}&strategy=${x.sys[3]}">กติกาและเส้นกำไรของระบบนี้</a></p>` : ""}</div>`);
 }
-async function pfWeekly(box, tabs, alive) {
-  box.innerHTML = `${tabs}<div class="empty"><div class="spinner"></div></div>`;
+async function pfWeekly(box, alive) {
+  box.innerHTML = `<div class="empty"><div class="spinner"></div></div>`;
   const rows = parseCsv(await pfFile(PF_REPO.FP, "weekly_ai/ledger.csv").catch(() => null)); if (!alive()) return;
   const done = rows.filter((x) => x.hit !== "" && x.hit != null && x.call !== "FLAT"), hit = done.filter((x) => /^(1|true)/i.test(x.hit)).length;
   const C = { UP: ["ขึ้น", "up"], DOWN: ["ลง", "dn"], FLAT: ["ไม่เทรด", "mu"] };
-  box.innerHTML = tabs + (!rows.length ? pfNone("ยังไม่มีคำทำนาย") : `${pfStats([["คำทำนายทั้งหมด", rows.length], ["รู้ผลแล้ว", done.length], ["ทายถูก", done.length ? `${hit} จาก ${done.length}` : "รอผลสัปดาห์แรก"]])}
+  box.innerHTML = (!rows.length ? pfNone("ยังไม่มีคำทำนาย") : `${pfStats([["คำทำนายทั้งหมด", rows.length], ["รู้ผลแล้ว", done.length], ["ทายถูก", done.length ? `${hit} จาก ${done.length}` : "รอผลสัปดาห์แรก"]])}
     <p class="nt">พอร์ตนี้ไม่มีระบบให้สอบ เพราะ AI ทำนายใหม่ทุกวันเสาร์ จึงให้คะแนนจากคำทำนายแต่ละสัปดาห์แทน</p>
     ${rows.slice().reverse().map((x) => { const c = C[x.call] || [x.call, ""]; return `<div class="tr wk"><span><b>${esc(x.symbol)}</b> <span class="${c[1]}">${c[0]}</span> มั่นใจ ${esc(x.confidence)}%<small>สัปดาห์ ${thDate(isoSec(x.week))}</small><small class="why">${esc(x.reason)}</small></span><span class="r">${x.result_pct ? `<b class="${ud(+x.result_pct)}">${sgn(+x.result_pct)}%</b><small>${x.call === "FLAT" ? "ไม่ได้เทรด" : /^(1|true)/i.test(x.hit) ? "ทายถูก" : "ทายผิด"}</small>` : "<small>รอผล</small>"}</span></div>`; }).join("")}`);
 }
