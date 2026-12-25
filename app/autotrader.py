@@ -33,7 +33,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from . import data, ghsync, notify, scanner, sizing
-from .config import DATA_DIR, SYMBOLS, TIMEFRAMES, load_settings, read_json, write_json
+from .config import DATA_DIR, SYMBOLS, TIMEFRAMES, away, load_settings, read_json, write_json
 from .strategies import STRATEGIES
 
 log = logging.getLogger("tradinglab.autotrader")
@@ -202,6 +202,9 @@ def execute(c: dict, s: dict, balance: float) -> str:
     for q in mine:                                                     # opposite position -> stop-and-reverse
         if not _close(c, q, "สัญญาณกลับทิศ"):
             return "retry"
+    if away(load_settings()):
+        _skip(s, symbol=sym, system=tag, reason="พักเปิดไม้ใหม่: ช่วงปิดคอม")
+        return "done"
     info, tick = mt5.symbol_info(name), mt5.symbol_info_tick(name)
     if not info or not tick:
         return "retry"

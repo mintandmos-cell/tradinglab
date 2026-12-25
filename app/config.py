@@ -5,6 +5,7 @@ import json
 import os
 import secrets
 import threading
+from datetime import datetime, timezone
 from copy import deepcopy
 from pathlib import Path
 
@@ -310,6 +311,18 @@ def broker_costs(sym: str) -> dict:
     if byh and pt:
         out["spread_by_hour"] = [float(v) * pt if v is not None else None for v in byh]
     return out
+
+
+def _utc(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def away(cfg: dict, now=None) -> bool:
+    """config `away` {from, to} (UTC): the user switches the PC off - no new positions in this span (25 Dec 2026)."""
+    a = cfg.get("away") or {}
+    if not a.get("from") or not a.get("to"):
+        return False
+    return _utc(a["from"]) <= (now or datetime.now(timezone.utc)) < _utc(a["to"])
 
 
 def symbol_spec(sym: str, settings: dict | None = None) -> dict:

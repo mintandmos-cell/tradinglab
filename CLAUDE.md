@@ -296,3 +296,6 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
 - Keep costs realistic (spread + slippage + commission per symbol in `app/config.py` / `symbol_overrides`).
 - After code changes: `python -m app.research XAUUSD`, `python -m app.export`, and check the pages (local server and `site/` via a static server).
 - Nothing here is investment advice; the user executes trades themself.
+- PC AWAY (user, 25 Dec 2026): `away` {from, to} in data/settings.json (and config.json of FourPort / IntradayLab) = the PC is
+  switched off by plan: robots open nothing new in the span, health `pc_offline` is info only. 29 Dec 2026 - 4 Jan 2027: the
+  TradingLab round stays on the cloud on 1 Jan; IntradayLab + FourPort run theirs on Sat 9 Jan 2027 (first Saturday the PC is on).

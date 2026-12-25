@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
-from .config import RESEARCH_DIR, SYMBOLS, read_json, swap_mode, symbol_spec, write_json
+from .config import RESEARCH_DIR, SYMBOLS, away, load_settings, read_json, swap_mode, symbol_spec, write_json
 
 log = logging.getLogger("tradinglab.health")
 OUT = RESEARCH_DIR / "health.json"
@@ -61,7 +61,8 @@ def checks(now: datetime | None = None) -> tuple[list[dict], list[str]]:
                             f"คอมที่รันโปรแกรมเทรดเงียบไป {dur} (สัญญาณล่าสุด {last} น.) — อาจไฟดับ / คอมดับ / เน็ตหลุด / โปรแกรมปิด · "
                             f"ระหว่างนี้ไม่มีการเปิดออเดอร์ใหม่ ไม่เลื่อน SL และไม่ปิดตามสัญญาณกลับทิศ"
                             + (f" · ออเดอร์ที่ค้างใน MT5 {len(held)} ตัว ({', '.join(sorted(set(held))[:8])}) ยังมี SL/TP ที่โบรกเกอร์คุ้มครองอยู่" if held else "")
-                            + " · คลาวด์จะแจ้งสัญญาณแทนจนกว่าคอมจะกลับมา"))
+                            + " · คลาวด์จะแจ้งสัญญาณแทนจนกว่าคอมจะกลับมา",
+                            **({"level": "info"} if away(load_settings(), now) else {})))   # a planned switch-off: no pushes
     # Exness bars freshness (BTC trades 24/7, so its file must be recent when the PC is on)
     done.append("bars_stale")
     # 13 Nov 2026: false alarms — the PC uploads the bars at ~hh:02-hh:06 while this check runs at hh:03-hh:04 on a copy
