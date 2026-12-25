@@ -5,7 +5,7 @@
 "use strict";
 const PFS = [
   { k: "TL", n: "TradingLab", sub: "H1 H4 D1 · 41 ตลาด", every: "1 ปี" },
-  { k: "IL", n: "IntradayLab", sub: "M5 M10 M15 ปิดในวัน", every: "6 เดือน", moved: true },
+  { k: "IL", n: "IntradayLab", sub: "M5 M10 M15 ปิดในวัน", every: "6 เดือน", round: true },
   { k: "P1", n: "สั้น รายตลาด", sub: "FourPort P1 · M5 M10 M15", every: "6 เดือน" },
   { k: "P2", n: "ยาว รายตลาด", sub: "FourPort P2 · H1 H2 H4", every: "1 ปี" },
   { k: "P3", n: "สั้น กองทุน", sub: "FourPort P3 · กฎเดียวทุกตลาด", every: "6 เดือน" },
@@ -123,7 +123,7 @@ const Pf = {
         side: x.side === "1" || x.side === "BUY" ? "BUY" : "SELL", lots: +x.lots, open: +x.open, close: +x.close, net: +x.profit_usd || 0,
         swap: x.swap_usd ? +x.swap_usd : null, comm: x.commission_usd ? +x.commission_usd : null, r: x.r ? +x.r : null, risk: +x.risk_usd || null,
         reason: x.reason, tag: x.tag || (x.week ? "AI " + x.week.slice(5) : ""), sys: x.system || "" }));
-      d = { ok: !!st, t: isoSec(st?.time), balance: st?.balance, equity: st?.equity, start: st?.start_balance, halted: st?.halted, trades, st,
+      d = { ok: !!st, t: isoSec(st?.time), balance: st?.balance, equity: st?.equity, start: meta.round && st?.start_balance ? Math.round(st.start_balance / 100) * 100 : st?.start_balance, halted: st?.halted, trades, st,
         pos: (st?.positions || []).map((x) => ({ id: x.ticket, sym: pfSym(x.symbol), side: x.side, lots: +x.lots, open: +x.open, price: x.price != null ? +x.price : null, sl: +x.sl, tp: +x.tp,
           profit: +x.profit + (+x.swap || 0), swap: x.swap ?? null, comm: null, t0: isoSec(x.opened) || (k === "P6" ? isoSec(st?.this_week?.[x.symbol]?.at) : null), tag: x.comment, risk: x.risk_usd })) };
     }
@@ -155,11 +155,11 @@ const Pf = {
   },
   open(d) { return d.pos.reduce((a, p) => a + (Pf.value(p, d.t).profit || 0), 0); },
   equity(d) { return d.balance != null ? +d.balance + Pf.open(d) : null; },
-  // total shown on the strip: from the start balance; IntradayLab's demo was topped up on the way, so there the trades are added up
-  total(d) {
-    const closed = d.trades.reduce((a, x) => a + x.net, 0);
-    return !d.meta?.moved && d.start && d.balance != null ? Pf.equity(d) - d.start : closed + Pf.open(d);
-  },
+  // `round`: that demo was topped up in whole hundreds while it was trading, its start_balance holds the profit made until then too
+  // everything is measured from the money put in, so: money put in + total = money in the account
+  total(d) { return d.start && d.balance != null ? Pf.equity(d) - d.start : d.trades.reduce((a, x) => a + x.net, 0) + Pf.open(d); },
+  // booked by the account but in no trade record (a position that opened and hit its stop between two looks of the robot, old swap)
+  gap(d) { const g = d.start && d.balance != null ? d.balance - d.start - d.trades.reduce((a, x) => a + x.net, 0) : 0; return Math.abs(g) >= 1 ? +g.toFixed(2) : 0; },
 };
 function pfSignalTime(x) {  // old close records: the entry = the candle after the signal bar
   const m = String(x.signal_id || "").match(/-(H1|H4|D1)-.*-(\d+)$/);
@@ -168,8 +168,8 @@ function pfSignalTime(x) {  // old close records: the entry = the candle after t
 
 // ------------------------------------------------------------------ strip: every portfolio, always visible
 function pfSpark(d, w = 150, h = 36) {
-  const tot = Pf.total(d), open = Pf.open(d), sum = d.trades.reduce((a, x) => a + x.net, 0);
-  let a = tot - open - sum;                                     // not 0 when older trades are missing from the record
+  const tot = Pf.total(d);
+  let a = 0;                                                    // what the record misses (Pf.gap) is the last step, as on the equity page
   const E = d.trades.length ? [a, ...d.trades.map((x) => (a += x.net))] : [0];
   if (Math.abs(tot - E[E.length - 1]) > 0.02) E.push(tot);
   if (E.length < 2) return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" class="z"/></svg>`;
@@ -287,7 +287,7 @@ async function pfMain(box, d, sel, alive) {
   const tf = TF_SEC[sel.tf] && (sel.tf !== "M15" || has15) ? sel.tf : has15 && (sel.tf === "M15" || ["IL", "P1", "P3"].includes(d.k)) ? "M15" : "H1";
   const syms = [...new Set([...d.pos.map((p) => p.sym), ...d.trades.slice().reverse().map((x) => x.sym), ...S.symbols.map((x) => x.symbol)])];
   const today = dayKey(Date.now() / 1000), closed = d.trades.filter((x) => dayKey(x.t1) === today).reduce((a, x) => a + x.net, 0);
-  box.innerHTML = `${pfStats([["เงินในพอร์ต · เดโม่", "–", "", "sEq"], ["กำไรที่ยังไม่ปิด", "–", "", "sOpen"], ["ปิดวันนี้", sgn(closed), ud(closed)], ["ถืออยู่", `${d.pos.length} ไม้`], ["อัปเดต", "–", "", "sAt"]])}
+  box.innerHTML = `${pfStats([["เงินในพอร์ต · เดโม่", "–", "", "sEq"], d.start && ["เงินที่ใส่ไว้", fnum(d.start, 0)], ["กำไรรวม", "–", "", "sTot"], ["กำไรที่ยังไม่ปิด", "–", "", "sOpen"], ["ปิดวันนี้", sgn(closed), ud(closed)], ["ถืออยู่", `${d.pos.length} ไม้`], ["อัปเดต", "–", "", "sAt"]])}
     <div class="ct"><label class="symp"><select id="pfSym" aria-label="เลือกสินทรัพย์">${syms.map((s) => `<option ${s === sym ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></label><span class="mu">${esc(SYM_TH[sym] || "")}</span>
       <span class="segs">${Object.keys(TF_SEC).map((t) => t === "M15" && !has15 ? `<a class="off" id="no15" href="javascript:void 0" aria-disabled="true">M15</a>` : `<a class="${t === tf ? "on" : ""}" href="${pfHref({ pf: d.k, sym, tf: t, at: sel.at })}">${t}</a>`).join("")}</span><span class="rt"><span id="pfPx" class="num"></span><span id="pfLive"></span></span></div>
     <div class="chart pfchart" id="pfChart"><div class="empty"><div class="spinner"></div></div></div>
@@ -301,6 +301,7 @@ async function pfMain(box, d, sel, alive) {
   const tick = () => {
     const c = D(), eq = Pf.equity(c), op = Pf.open(c), q = Pf.quote(sym), t = Math.max(c.t || 0, c.pos.length ? Math.max(...c.pos.map((p) => Pf.value(p, c.t).t || 0)) : 0);
     $("#sEq").textContent = eq == null ? "–" : `${fnum(eq, 2)} USD`;
+    const tot = Pf.total(c); $("#sTot").textContent = sgn(tot); $("#sTot").className = ud(tot);
     $("#sOpen").textContent = sgn(op); $("#sOpen").className = ud(op);
     $("#sAt").textContent = t ? `${dayKey(t) === today ? "" : thDate(t) + " "}${thTime(t)} น.` : "–";
     c.pos.forEach((p) => { const v = Pf.value(p, c.t); $$(`[data-id="${p.id}"]`, box).forEach((r) => {
@@ -429,6 +430,7 @@ function pfSum(tr) {
   let a = 0, pk = 0, dd = 0; tr.forEach((x) => { a += x.net; pk = Math.max(pk, a); dd = Math.max(dd, pk - a); });
   return { n: tr.length, net: s(tr), win: tr.length ? w.length / tr.length * 100 : 0, aw: w.length ? s(w) / w.length : null, al: l.length ? s(l) / l.length : null, pf: l.length ? s(w) / -s(l) : null, dd };
 }
+const pfGap = (d) => (Pf.gap(d) ? `<p class="nt warn">มี <b class="${ud(Pf.gap(d))}">${sgn(Pf.gap(d))} USD</b> ที่บัญชีคิดไปแล้วแต่ไม่อยู่ในบันทึกรายไม้ ยอดในพอร์ตคือตัวเลขจริง${Pf.gap(d) < 0 ? " ส่วน % ชนะและสถิติรายไม้จึงยังดูดีเกินจริง" : ""}</p>` : "");
 const pfPartial = (d) => (d.partial ? `<p class="nt warn">ตอนนี้เห็นเฉพาะไม้ที่ปิดล่าสุด ประวัติครบทุกไม้จะขึ้นเมื่อโรบอทบนเครื่อง mint รับโปรแกรมใหม่แล้ว</p>` : "");
 function pfHistory(box, d, sel) {
   if (!d.trades.length) { box.innerHTML = pfNone("ยังไม่มีไม้ที่ปิด", "เมื่อโรบอทปิดไม้แรก ปฏิทินกำไรขาดทุนจะเริ่มที่นี่"); return; }
@@ -451,9 +453,9 @@ function pfHistory(box, d, sel) {
       }
     }
     const list = (days[st.d] || []).slice().reverse(), dv = sum(list);
-    box.innerHTML = `<div class="hrow">${pfStats([["กำไรสะสม", sgn(S0.net), ud(S0.net)], ["จำนวนไม้", S0.n], ["ชนะ", fnum(S0.win, 1) + "%"], ["ไม้ชนะเฉลี่ย", sgn(S0.aw), "up"], ["ไม้แพ้เฉลี่ย", sgn(S0.al), "dn"]])}
+    box.innerHTML = `<div class="hrow">${pfStats([[Pf.gap(d) ? "กำไรตามบันทึก" : "กำไรสะสม", sgn(S0.net), ud(S0.net)], ["จำนวนไม้", S0.n], ["ชนะ", fnum(S0.win, 1) + "%"], ["ไม้ชนะเฉลี่ย", sgn(S0.aw), "up"], ["ไม้แพ้เฉลี่ย", sgn(S0.al), "dn"]])}
       <div class="mo">${mk.slice().reverse().map((m) => { const v = sum(months[m]), dk = Object.keys(days).filter((k) => k.startsWith(m)); return `<button data-m="${m}" class="${m === st.m ? "on" : ""}"><b>${mName(m)}</b><strong class="${ud(v)}">${sgn(v)}</strong><small>${months[m].length} ไม้ · วันบวก ${dk.filter((k) => sum(days[k]) > 0).length}/${dk.length}</small></button>`; }).join("")}</div></div>
-      ${pfPartial(d)}<div class="hg"><section><h3>${mName(st.m)} <small>กำไรขาดทุน USD ของแต่ละวัน · แตะวันเพื่อดูไม้</small></h3>
+      ${pfPartial(d)}${pfGap(d)}<div class="hg"><section><h3>${mName(st.m)} <small>กำไรขาดทุน USD ของแต่ละวัน · แตะวันเพื่อดูไม้</small></h3>
       <div class="cal">${["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา", "รวมสัปดาห์"].map((x) => `<i>${x}</i>`).join("")}${g}</div></section>
       <section class="dl"><h3>${list.length ? thDate(list[0].t1) : "เลือกวัน"} <small>${list.length} ไม้</small> <strong class="${ud(dv)}">${list.length ? sgn(dv) : ""}</strong></h3>
       ${list.map((x) => `<button class="tr" data-at="${x.t0 || x.t1}" data-sym="${esc(x.sym)}"><span><b>${esc(x.sym)}</b> ${sideTh(x.side)} ${fnum(x.lots, 2)}<small>${x.t0 ? (dayKey(x.t0) === dayKey(x.t1) ? thTime(x.t0) : thDt(x.t0)) + " → " : "ปิด "}${thTime(x.t1)} น. · ${px(x.open, x.sym)} → ${px(x.close, x.sym)}</small><small>${esc(x.tag || "")} · ${pfReason(x.reason)}${x.swap != null ? ` · swap ${fnum(x.swap, 2)}` : ""}${x.comm != null ? ` · ค่าคอม ${fnum(x.comm, 2)}` : ""}</small></span><span class="r"><b class="${ud(x.net)}">${sgn(x.net)}</b>${x.r != null ? `<small>${sgn(x.r)}R</small>` : ""}</span></button>`).join("")}
@@ -480,10 +482,13 @@ function pfEquity(box, d, sel) {
   if (!d.trades.length) { box.innerHTML = pfNone("ยังไม่มีเส้นเงินทุน", "เส้นจะเริ่มเมื่อโรบอทปิดไม้แรก"); return; }
   const rg = Pf.range || "all", now = Date.now() / 1000, cut = { "7d": now - 7 * 86400, "30d": now - 30 * 86400, all: 0 }[rg];
   const tr = d.trades.filter((x) => x.t1 >= cut), S0 = pfSum(tr);
-  let a = 0; const pts = dedupeTimes([{ time: (tr[0]?.t1 || now) - 3600, value: 0 }, ...tr.map((x) => ({ time: x.t1, value: +(a += x.net).toFixed(2) }))]), T = pfTrend(pts);
-  box.innerHTML = `${pfStats([["กำไรสะสม", sgn(S0.net), ud(S0.net)], ["แนวโน้ม 30 วันล่าสุด", !T ? "ไม้ยังน้อย" : T.dir > 0 ? "ขึ้น" : T.dir < 0 ? "ลง" : "ทรงตัว", !T ? "" : T.dir > 0 ? "up" : T.dir < 0 ? "dn" : ""], ["ถอยลึกสุด", S0.dd ? "−" + fnum(S0.dd, 2) : "0.00", S0.dd ? "dn" : ""], ["ชนะ", fnum(S0.win, 1) + "%"], ["กำไร ÷ ขาดทุน", S0.pf == null ? "–" : fnum(S0.pf, 2)]])}
+  let a = 0; const pts = dedupeTimes([{ time: (tr[0]?.t1 || now) - 3600, value: 0 }, ...tr.map((x) => ({ time: x.t1, value: +(a += x.net).toFixed(2) }))]); let T = pfTrend(pts);
+  const all = rg === "all" && d.start && d.balance != null, gap = all ? Pf.gap(d) : 0, real = +(S0.net + gap).toFixed(2);
+  if (Math.abs(gap) > 50) T = null;                             // no trend from a record with a large hole
+  if (gap) pts.push({ time: Math.max(d.t || 0, pts[pts.length - 1].time + 3600), value: real });
+  box.innerHTML = `${pfStats([all && ["เงินที่ใส่ไว้", fnum(d.start, 2)], ["กำไรสะสม", sgn(real), ud(real)], all && ["= ยอดในพอร์ต", fnum(d.balance, 2)], ["แนวโน้ม 30 วันล่าสุด", Math.abs(gap) > 50 ? "รอบันทึกครบ" : !T ? "ไม้ยังน้อย" : T.dir > 0 ? "ขึ้น" : T.dir < 0 ? "ลง" : "ทรงตัว", !T ? "" : T.dir > 0 ? "up" : T.dir < 0 ? "dn" : ""], ["ถอยลึกสุด", S0.dd ? "−" + fnum(S0.dd, 2) : "0.00", S0.dd ? "dn" : ""], ["ชนะ", fnum(S0.win, 1) + "%"], ["กำไร ÷ ขาดทุน", S0.pf == null ? "–" : fnum(S0.pf, 2)]])}
     <div class="ct"><b>เส้นเงินทุน ${esc(d.meta.n)}</b><span class="segs">${[["7d", "1 สัปดาห์"], ["30d", "1 เดือน"], ["all", "ทั้งหมด"]].map(([k, n]) => `<a href="javascript:void 0" data-rg="${k}" class="${k === rg ? "on" : ""}">${n}</a>`).join("")}</span><span class="rt mu">${tr.length ? `${tr.length} ไม้ · ${thDate(tr[0].t1)} – ${thDate(tr[tr.length - 1].t1)}` : ""}</span></div>
-    ${pfPartial(d)}<div class="chart pfeq" id="pfEq"></div><p class="nt">นับเฉพาะไม้ที่ปิดแล้ว หน่วย USD · เส้นประคือแนวโน้ม 30 วันล่าสุด</p>`;
+    ${pfPartial(d)}${pfGap(d)}<div class="chart pfeq" id="pfEq"></div><p class="nt">นับเฉพาะไม้ที่ปิดแล้ว หน่วย USD${gap ? ` · จุดสุดท้ายรวม ${sgn(gap)} ที่ไม่อยู่ในบันทึก` : ""} · เส้นประคือแนวโน้ม 30 วันล่าสุด</p>`;
   $$("[data-rg]", box).forEach((b) => b.onclick = (e) => { e.preventDefault(); Pf.range = b.dataset.rg; S.charts.forEach((c) => { try { c.remove(); } catch { /* gone */ } }); S.charts = []; pfEquity(box, d, sel); });
   if (!tr.length) { $("#pfEq").innerHTML = pfNone("ช่วงนี้ไม่มีไม้ที่ปิด"); return; }
   const ch = makeChart($("#pfEq"), { rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 2 }, localization: { priceFormatter: (v) => sgn(v, 0) } });
