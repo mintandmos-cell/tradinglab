@@ -176,6 +176,9 @@ function pfSpark(d, w = 150, h = 36) {
   let a = 0;                                                    // what the record misses (Pf.gap) is the last step, as on the equity page
   const E = d.trades.length ? [a, ...d.trades.map((x) => (a += x.net))] : [0];
   if (Math.abs(tot - E[E.length - 1]) > 0.02) E.push(tot);
+  return pfSparkE(E, w, h, tot);
+}
+function pfSparkE(E, w, h, tot = E[E.length - 1]) {
   if (E.length < 2) return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" class="z"/></svg>`;
   const lo = Math.min(0, ...E), hi = Math.max(0, ...E), X = (i) => (i / (E.length - 1) * w).toFixed(1), Y = (v) => (3 + (hi - v) / (hi - lo || 1) * (h - 6)).toFixed(1);
   const P = E.map((v, i) => `${X(i)},${Y(v)}`).join(" ");
@@ -185,6 +188,7 @@ function pfSpark(d, w = 150, h = 36) {
 // iPad / computer: the left rail holds every page. Phone: a row under the strip with the daily pages + "เพิ่มเติม" for the rest.
 const TAB_ICON = {
   home: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  rank: '<path d="M4 20.5h16"/><rect x="4.5" y="12" width="4" height="8.5"/><rect x="10" y="4" width="4" height="16.5"/><rect x="15.5" y="8.5" width="4" height="12"/>',
   main: '<path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="5" width="5" height="9" rx="1"/>',
   history: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/>',
   equity: '<path d="M3 20.5h18"/><path d="m3.5 16 5.5-6 4 3.5L20.5 5"/><path d="M15.5 5h5v5"/>',
@@ -200,7 +204,7 @@ function renderTabs() {
   const el = $("#ptabs"); if (!el) return;
   const r = route(), s = pfSel(), on = r === "p" ? s.tab : ["chart", "systems", "lab"].includes(r) ? "systems" : r, d = Pf.data[s.pf], n = d && !d.locked && d.ok ? d.pos.length : 0;
   const item = (k, href, name, short, badge = "", c = "") => `<a class="${k === on ? "on" : ""} ${c}" ${href ? `href="${href}"` : `href="javascript:void 0" id="nav_${k}"`} title="${name}" aria-label="${name}" ${k === on ? 'aria-current="page"' : ""}><i>${navIcon(k)}${badge}</i><span>${short}</span></a>`;
-  const html = item("home", "#/home", "ภาพรวมทุกพอร์ต", "ภาพรวม") + "<hr>"
+  const html = item("home", "#/home", "ภาพรวมทุกพอร์ต", "ภาพรวม") + item("rank", "#/rank", "วิเคราะห์: คู่เงิน ไทม์เฟรม และระบบไหนกำไรมากสุด", "วิเคราะห์") + "<hr>"
     + PF_TABS.map(([k, name, short]) => item(k, pfHref({ pf: s.pf, tab: k }), name, short, k === "main" && n ? `<u>${n}</u>` : "")).join("") + '<hr class="big">'
     + NAV_PAGES.map(([k, short, sub]) => item(k, "#/" + k, `${short}: ${sub}`, short, k === "port" && tlOffline() ? '<u class="bad">!</u>' : "", "big")).join("") + '<hr class="big end">'
     + NAV_END.map(([k, short, sub]) => item(k, "#/" + k, `${short}: ${sub}`, short, "", "big")).join("") + item("refresh", "", "โหลดข้อมูลใหม่ทั้งหมด", "โหลดใหม่", "", "big")
@@ -662,4 +666,139 @@ async function pfWeekly(box, alive) {
   box.innerHTML = (!rows.length ? pfNone("ยังไม่มีคำทำนาย") : `${pfStats([["คำทำนายทั้งหมด", rows.length], ["รู้ผลแล้ว", done.length], ["ทายถูก", done.length ? `${hit} จาก ${done.length}` : "รอผลสัปดาห์แรก"]])}
     <p class="nt">พอร์ตนี้ไม่มีระบบให้สอบ เพราะ AI ทำนายใหม่ทุกวันเสาร์ จึงให้คะแนนจากคำทำนายแต่ละสัปดาห์แทน</p>
     ${rows.slice().reverse().map((x) => { const c = C[x.call] || [x.call, ""]; return `<div class="tr wk"><span><b>${esc(x.symbol)}</b> <span class="${c[1]}">${c[0]}</span> มั่นใจ ${esc(x.confidence)}%<small>สัปดาห์ ${thDate(isoSec(x.week))}</small><small class="why">${esc(x.reason)}</small></span><span class="r">${x.result_pct ? `<b class="${ud(+x.result_pct)}">${sgn(+x.result_pct)}%</b><small>${x.call === "FLAT" ? "ไม่ได้เทรด" : /^(1|true)/i.test(x.hit) ? "ทายถูก" : "ทายผิด"}</small>` : "<small>รอผล</small>"}</span></div>`; }).join("")}`);
+}
+
+// ------------------------------------------------------------------ analysis (user, 25 Dec 2026): which market, timeframe, system … makes the most
+// Two sources that are never mixed: closed demo trades (USD or % of the portfolio's own money) and the tested systems of one portfolio
+// (average per trade in the exam period). It lives in this file because app/export.py lists the web files and a change there restarts the robot.
+const FAM_TH = { "Trend following": "ตามเทรนด์", Momentum: "แรงส่งราคา", "Volatility breakout": "ทะลุกรอบผันผวน", Breakout: "ทะลุกรอบ", "Breakout / time": "ทะลุกรอบ / ตามเวลา", Pullback: "ย่อแล้วเข้า",
+  "Mean reversion": "ราคากลับค่าเฉลี่ย", "Pullback + mean reversion": "ย่อแล้วเข้า / กลับค่าเฉลี่ย", "Session / liquidity": "ช่วงเวลาตลาด", Session: "ช่วงเวลาตลาด", "Price action": "รูปแบบแท่งเทียน", "Smart money / ICT": "รอยเท้ารายใหญ่ (ICT)" };
+const TF_ORDER = ["M5", "M10", "M15", "H1", "H2", "H4", "D1", "W1"], WEEK_TH = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์", "เสาร์"];
+const RK_FEW = 30;              // fewer trades than this say little
+const rkGroup = (sym) => { const g = S.symbols.find((x) => x.symbol === sym)?.group; return ASSET_GROUPS.find((a) => a.groups.includes(g))?.label || (/^(US30|US500|NAS100)$/.test(sym) ? "ดัชนีหุ้น" : sym === "NVDA" ? "หุ้นสหรัฐ" : "อื่น ๆ"); };
+const rkTf = (tag) => (/^AI /.test(tag) ? "W1" : (String(tag).match(/-(M5|M10|M15|H1|H2|H4|D1)$/) || [])[1] || "ไม่ทราบ");
+const tfName = (t) => (t === "W1" ? "รายสัปดาห์" : t);
+const pfName = (k) => PFS.find((p) => p.k === k)?.n || k;
+
+// what the trades / the tests can be grouped by: [key, name, question on the card]
+const RK_DIM = { sym: "คู่เงิน / สินทรัพย์", tf: "ไทม์เฟรม", sys: "ระบบ", pf: "พอร์ต", grp: "กลุ่มตลาด", fam: "แนวระบบ", side: "ซื้อ / ขาย", day: "วันที่ปิด", exit: "ปิดด้วย" };
+const RK_LIVE = ["sym", "tf", "sys", "pf", "grp", "fam", "side", "day", "exit"], RK_TEST = ["sym", "tf", "sys", "grp", "fam"];
+
+const Rk = {
+  st: { src: "live", pf: "", days: "", unit: "usd", dim: "sym", pick: null },
+  // one row per closed trade: every key it can be grouped by, and its result in both units
+  live() {
+    const { pf, days } = Rk.st, from = days ? Math.floor((Date.now() / 1000 + BKK_OFFSET) / 86400 - days + 1) * 86400 - BKK_OFFSET : 0, out = [];
+    PFS.forEach((p) => { const d = Pf.data[p.k]; if (!d || !d.ok || (pf && p.k !== pf)) return;
+      const T = Pf.sys[p.k], info = T && (T.byNo ||= Object.fromEntries(T.systems.map((s) => [s[0], s])));
+      d.trades.forEach((x) => { if (x.t1 < from) return;
+        const no = (String(x.tag).match(/^(?:FP\d-|TL|IL)(\d+)-/) || [])[1], st = p.k === "TL" ? S.strategies.find((s) => String(s.no) === no) : null, row = info?.[no];
+        const name = st?.name || row?.[1] || x.sys || "", fam = st?.family || row?.[2];
+        out.push({ sym: x.sym, tf: rkTf(x.tag), sys: no ? `${p.k}|${no}` : `${p.k}|`, sysName: no ? `#${no} ${name ? pfPlain(name) : p.k === "TL" ? "(เลิกใช้แล้ว)" : ""}` : p.k === "P6" ? "AI ทำนายรายสัปดาห์" : "ไม่ทราบระบบ", pf: p.k, grp: rkGroup(x.sym),
+          fam: FAM_TH[fam] || fam || (p.k === "P6" ? "AI ทำนาย" : "ไม่ทราบ"), side: x.side === "BUY" ? "ซื้อ" : "ขาย", day: WEEK_TH[bkk(x.t1).getUTCDay()], exit: pfReason(x.reason) || "ไม่ทราบ",
+          t: x.t1, v: x.net, pct: d.start ? x.net / d.start * 100 : 0 }); }); });
+    return out.sort((a, b) => a.t - b.t);
+  },
+  // one row per tested system x market x timeframe with trades in the exam period
+  test() {
+    const k = Rk.st.pf, T = Pf.sys[k]; if (!T) return [];
+    return T.list.filter((x) => x.r[4] > 0 && x.r[5] != null).map((x) => ({ sym: x.sym === "FUND" ? "" : x.sym, tf: x.tf, sys: `${k}|${x.sys[0]}`, sysName: `#${x.sys[0]} ${pfPlain(x.sys[1])}`, pf: k,
+      grp: x.sym === "FUND" ? "" : rkGroup(x.sym), fam: FAM_TH[x.sys[2]] || x.sys[2], n: x.r[4], e: x.r[5] * (T.unit === "%" ? 100 : 1), ok: x.st === "ACTIVE" || x.st === "TRIAL" }));
+  },
+  val: (x) => (Rk.st.unit === "pct" ? x.pct : x.v),
+  // {key, name, v (what is ranked), n (trades) …}, best first
+  sum(rows, dim) {
+    const m = new Map(), live = Rk.st.src === "live";
+    rows.forEach((x) => { const key = x[dim]; if (key === "") return; let g = m.get(key);
+      if (!g) m.set(key, g = { key, name: dim === "sys" ? x.sysName : dim === "tf" ? tfName(key) : dim === "pf" ? pfName(key) : key, sub: dim === "sys" ? pfName(x.pf) : dim === "sym" ? SYM_TH[key] || "" : "", n: 0, tot: 0, win: 0, up: 0, dn: 0, big: 0, tests: 0, ok: 0, good: 0 });
+      if (live) { const v = Rk.val(x); g.n++; g.tot += v; if (x.v > 0) { g.win++; g.up += v; } else g.dn -= v; g.big = Math.max(g.big, v); }
+      else { g.n += x.n; g.tot += x.n * x.e; g.tests++; if (x.ok) g.ok++; if (x.e > 0) g.good++; } });
+    const out = [...m.values()]; out.forEach((g) => { g.avg = g.n ? g.tot / g.n : 0; g.v = live ? g.tot : g.avg; g.few = g.n < (live ? RK_FEW : 100); });
+    return out.sort((a, b) => (live ? 0 : a.few - b.few) || b.v - a.v);     // exams: groups with too few trades come last
+  },
+  unit: () => (Rk.st.src === "live" ? (Rk.st.unit === "pct" ? "%" : "") : Pf.sys[Rk.st.pf]?.unit === "%" ? "%" : "R"),
+  f: (v) => sgn(v, Rk.st.src === "live" ? 2 : 3) + Rk.unit(),
+};
+
+const rkBar = (v, max) => `<span class="rb ${v < 0 ? "dn" : "up"}"><i style="--w:${(Math.min(1, Math.abs(v) / (max || 1)) * 50).toFixed(1)}%"></i></span>`;
+function rkTable(L, live) {
+  const max = Math.max(...L.map((g) => Math.abs(g.v)), 0);
+  return `<table class="rk"><thead><tr><th>#</th><th>ชื่อ</th><th class="bar-h"></th><th class="r">${live ? "กำไรรวม" : "เฉลี่ยต่อไม้"}</th><th class="r">ไม้</th>${live ? '<th class="r w">ชนะ</th><th class="r w">กำไร ÷ ขาดทุน</th><th class="r w">เฉลี่ยต่อไม้</th>' : '<th class="r w">ผลสอบเป็นบวก</th><th class="r w">ผ่าน / ทดลอง</th>'}</tr></thead><tbody>
+    ${L.map((g, i) => `<tr data-key="${esc(g.key)}" tabindex="0" class="${g.key === Rk.st.pick ? "sel" : ""}"><td class="mu">${i + 1}</td><td class="nm"><b>${esc(g.name)}</b>${g.sub ? ` <small class="mu">${esc(g.sub)}</small>` : ""}</td><td class="bar-h">${rkBar(g.v, max)}</td><td class="r ${ud(g.v)}"><b>${Rk.f(g.v)}</b></td><td class="r ${g.few ? "wn" : ""}" ${g.few ? 'title="ไม้ยังน้อย"' : ""}>${fnum(g.n, 0)}</td>
+      ${live ? `<td class="r w">${fnum(g.win / g.n * 100, 0)}%</td><td class="r w">${g.dn ? fnum(g.up / g.dn, 2) : "–"}</td><td class="r w ${ud(g.avg)}">${Rk.f(g.avg)}</td>` : `<td class="r w">${fnum(g.good / g.tests * 100, 0)}% <small class="mu">จาก ${fnum(g.tests, 0)}</small></td><td class="r w">${g.ok || "–"}</td>`}</tr>`).join("")}</tbody></table>`;
+}
+// market x timeframe: one coloured cell per pair
+function rkCross(rows) {
+  const L = Rk.sum(rows, "sym"), tfs = TF_ORDER.filter((t) => rows.some((x) => x.tf === t)), cell = {};
+  L.forEach((g) => { const own = rows.filter((x) => x.sym === g.key); cell[g.key] = Object.fromEntries(Rk.sum(own, "tf").map((c) => [c.key, c])); });
+  const max = Math.max(...L.flatMap((g) => Object.values(cell[g.key]).map((c) => Math.abs(c.v))), 0) || 1;
+  return `<table class="rk cx"><thead><tr><th>สินทรัพย์</th><th class="r">รวม</th>${tfs.map((t) => `<th>${tfName(t)}</th>`).join("")}</tr></thead><tbody>${L.map((g) => `<tr data-key="${esc(g.key)}" tabindex="0" class="${g.key === Rk.st.pick ? "sel" : ""}"><td><b>${esc(g.name)}</b></td><td class="r ${ud(g.v)}"><b>${Rk.f(g.v)}</b></td>
+    ${tfs.map((t) => { const c = cell[g.key][t]; return c ? `<td class="c ${c.v < 0 ? "dn" : "up"}" style="--a:${(0.15 + 0.85 * Math.sqrt(Math.abs(c.v) / max)).toFixed(2)}"><b>${Rk.f(c.v)}</b><small>${fnum(c.n, 0)} ไม้</small></td>` : '<td class="c mu">·</td>'; }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+// everything about one row of the ranking
+function rkDetail(rows, dim, key) {
+  const own = rows.filter((x) => x[dim] === key), live = Rk.st.src === "live", g = Rk.sum(own, dim)[0]; if (!g) return pfNone("ไม่มีข้อมูล");
+  const dims = (live ? ["tf", "sym", "sys", "pf", "side"] : ["tf", "sym", "sys"]).filter((k) => k !== dim && !(k === "pf" && (Rk.st.pf || dim === "sys")));
+  const tiles = live ? [["กำไรรวม", Rk.f(g.v), ud(g.v)], ["ไม้", fnum(g.n, 0)], ["ชนะ", fnum(g.win / g.n * 100, 0) + "%"], ["เฉลี่ยต่อไม้", Rk.f(g.avg), ud(g.avg)]]
+    : [["เฉลี่ยต่อไม้", Rk.f(g.v), ud(g.v)], ["ไม้ที่สอบ", fnum(g.n, 0)], ["ชุดที่สอบ", fnum(g.tests, 0)], ["ผ่าน / ทดลอง", g.ok]];
+  let a = 0; const E = live ? [0, ...own.map((x) => (a += Rk.val(x)))] : [];
+  const lean = live && g.v > 0 && g.big > g.v / 2 && g.n > 1;     // one trade carries the result
+  return `<h3>${esc(g.name)} <small>${esc(g.sub)}</small></h3><div class="kv">${tiles.map(([k, v, c]) => `<div><small>${k}</small><b class="${c || ""}">${v}</b></div>`).join("")}</div>
+    ${E.length > 2 ? `<div class="rks">${pfSparkE(E, 300, 60)}</div>` : ""}
+    ${g.few ? `<p class="nt warn">มีแค่ ${fnum(g.n, 0)} ไม้ ยังสรุปไม่ได้ว่าดีหรือแย่จริง</p>` : ""}${lean ? `<p class="nt warn">กำไรพึ่งไม้ใหญ่ไม้เดียว (${Rk.f(g.big)})</p>` : ""}
+    ${dims.map((k) => { const L = Rk.sum(own, k), max = Math.max(...L.map((x) => Math.abs(x.v)), 0); if (!L.length) return "";
+      const show = L.length > 6 ? [...L.slice(0, 3), ...L.slice(-3)] : L;
+      return `<h4>แยกตาม${RK_DIM[k]}${L.length > 6 ? ` <small>ดีสุด 3 แย่สุด 3 จาก ${L.length}</small>` : ""}</h4>${show.map((x) => `<div class="rr"><span>${esc(x.name)}<small>${fnum(x.n, 0)} ไม้</small></span>${rkBar(x.v, max)}<b class="${ud(x.v)}">${Rk.f(x.v)}</b></div>`).join("")}`; }).join("")}`;
+}
+
+async function renderRank(view) {
+  const token = ++Pf.seq, alive = () => token === Pf.seq && route() === "rank", st = Rk.st;
+  if (!PFS.every((p) => Pf.data[p.k])) { Pf.allAt = Date.now(); await Pf.loadAll(); if (!alive()) return; renderStrip(); }
+  const table = async (k) => { try { return await pfTable(k); } catch { return null; } };
+  const load = async () => {      // the exam tables: the "tested" source itself; for the trades they give the systems' readable names and families
+    if (st.src === "test") return table(st.pf);
+    await Promise.all(["IL", "P1", "P2", "P3", "P4", "P5"].filter((k) => Pf.data[k]?.ok && Pf.data[k].trades.length).map(table));
+  };
+  let named = PFS.every((p) => !Pf.data[p.k]?.trades?.length || ["TL", "P6"].includes(p.k) || Pf.sys[p.k]);     // first picture at once, names a moment later
+  const draw = async () => {
+    const live = st.src === "live", dims = live ? RK_LIVE : RK_TEST;
+    if (!live && (!st.pf || st.pf === "P6")) st.pf = "TL";
+    if (st.dim !== "cross" && !dims.includes(st.dim)) st.dim = "sym";
+    const box = $("#rkBody"); if (box) box.classList.add("busy");
+    if (live && st.dim !== "fam" && !named) { named = true; load().then(() => { if (alive() && Rk.st.src === "live" && !$(".syspop")) draw(); }); } else await load();
+    if (!alive()) return;
+    const rows = live ? Rk.live() : Rk.test(), dim = st.dim === "cross" ? "sym" : st.dim, L = Rk.sum(rows, dim), locked = PFS.some((p) => Pf.data[p.k]?.locked);
+    if (!L.some((g) => g.key === st.pick)) st.pick = L[0]?.key ?? null;
+    const opt = (v, n, c) => `<option value="${v}" ${v === c ? "selected" : ""}>${n}</option>`;
+    const card = (k, q) => { const A = Rk.sum(rows, k), B = A.filter((g) => !g.few), top = live ? A[0] : B[0] || A[0], low = live ? A[A.length - 1] : B[B.length - 1]; if (!top) return "";
+      return `<button class="wn-c" data-go="${k}" data-key="${esc(top.key)}"><small>${q}</small><b>${esc(top.name)}</b><strong class="${ud(top.v)}">${Rk.f(top.v)}</strong><small>${fnum(top.n, 0)} ไม้${live ? ` · ชนะ ${fnum(top.win / top.n * 100, 0)}%` : ""}${top.few ? ' · <span class="wt">ไม้ยังน้อย</span>' : ""}</small>${low && low !== top ? `<small class="lo">แย่สุด ${esc(low.name)} <span class="${ud(low.v)}">${Rk.f(low.v)}</span></small>` : ""}</button>`; };
+    const sum = rows.reduce((a, x) => a + (live ? Rk.val(x) : 0), 0);
+    view.innerHTML = `<div class="pfp rank" id="pfp">
+      <div class="fl"><span class="segs" id="rkSrc"><a href="javascript:void 0" data-v="live" class="${live ? "on" : ""}">เทรดจริง (เดโม่)</a><a href="javascript:void 0" data-v="test" class="${live ? "" : "on"}">ผลสอบย้อนหลัง</a></span>
+        <select id="rkPf" aria-label="เลือกพอร์ต">${live ? opt("", "ทุกพอร์ต", st.pf) : ""}${PFS.filter((p) => live || p.k !== "P6").map((p) => opt(p.k, p.n, st.pf)).join("")}</select>
+        ${live ? `<select id="rkDays" aria-label="เลือกช่วงเวลา">${opt("", "ตั้งแต่เริ่ม", String(st.days))}${opt("30", "30 วันล่าสุด", String(st.days))}${opt("7", "7 วันล่าสุด", String(st.days))}</select>
+        <select id="rkUnit" aria-label="เลือกหน่วย">${opt("usd", "หน่วย USD", st.unit)}${opt("pct", "หน่วย % ของทุนพอร์ต", st.unit)}</select><span class="rt mu">ปิดแล้ว ${fnum(rows.length, 0)} ไม้ รวม <b class="${ud(sum)}">${Rk.f(sum)}</b></span>` : `<span class="rt mu">${fnum(rows.length, 0)} ชุดที่มีไม้ในช่วงสอบ</span>`}</div>
+      ${!rows.length ? pfNone(!live ? (Pf.data[st.pf]?.locked ? "พอร์ตนี้ยังล็อกอยู่" : "ยังโหลดผลสอบไม่ได้") : "ช่วงนี้ไม่มีไม้ที่ปิด", !live ? "แตะพอร์ตที่แถบบนเพื่อใส่กุญแจ หรือกด โหลดใหม่" : "ลองเลือกช่วงเวลาหรือพอร์ตอื่น") : `
+      <div class="wn3">${card("sym", live ? "สินทรัพย์ที่กำไรมากสุด" : "สินทรัพย์ที่ผลสอบดีสุด")}${card("tf", live ? "ไทม์เฟรมที่กำไรมากสุด" : "ไทม์เฟรมที่ผลสอบดีสุด")}${card("sys", live ? "ระบบที่กำไรมากสุด" : "ระบบที่ผลสอบดีสุด")}</div>
+      <div class="fl dm"><span class="segs" id="rkDim">${dims.filter((k) => Rk.sum(rows, k).length && !(k === "pf" && st.pf)).map((k) => `<a href="javascript:void 0" data-v="${k}" class="${k === st.dim ? "on" : ""}">${RK_DIM[k]}</a>`).join("")}${rows.some((x) => x.sym) ? `<a href="javascript:void 0" data-v="cross" class="${st.dim === "cross" ? "on" : ""}">สินทรัพย์ × ไทม์เฟรม</a>` : ""}</span></div>
+      <div class="h2c" id="rkBody"><section><div class="sc">${st.dim === "cross" ? rkCross(rows) : rkTable(L, live)}
+        <p class="nt">${live ? `นับเฉพาะไม้ที่ปิดแล้ว ตัวเลขไม้สีเหลืองคือมีไม่ถึง ${RK_FEW} ไม้ อันดับยังเปลี่ยนได้ง่าย${!st.pf && st.unit === "usd" ? " · แต่ละพอร์ตใช้ทุนไม่เท่ากัน เลือกหน่วย % เพื่อเทียบอย่างยุติธรรม" : ""}` : "ผลสอบกับราคาในอดีตหลังหักต้นทุน อันดับ 1 จากการลองหลายร้อยแบบมีโชคปนอยู่เสมอ ไม่ใช่คำแนะนำให้เลือกใช้เฉพาะตัวนั้น · กลุ่มที่มีไม่ถึง 100 ไม้อยู่ท้ายตาราง"}${live && locked ? " · บางพอร์ตยังล็อกอยู่ จึงยังไม่ถูกนับ" : ""}</p></div></section>
+      <section class="wide"><div class="sc" id="rkDet">${rkDetail(rows, dim, st.pick)}</div></section></div>`}</div>`;
+    const set = (o) => { Object.assign(st, o); draw(); };
+    $("#rkSrc").onclick = (e) => { const b = e.target.closest("[data-v]"); if (b) { e.preventDefault(); set({ src: b.dataset.v, pf: "", pick: null }); } };
+    $("#rkPf").onchange = (e) => set({ pf: e.target.value, pick: null });
+    if (live) { $("#rkDays").onchange = (e) => set({ days: +e.target.value || "" }); $("#rkUnit").onchange = (e) => set({ unit: e.target.value }); }
+    if (!rows.length) return;
+    $("#rkDim").onclick = (e) => { const b = e.target.closest("[data-v]"); if (b) { e.preventDefault(); const x = $("#rkDim").scrollLeft; Object.assign(st, { dim: b.dataset.v, pick: null }); draw().then(() => { if ($("#rkDim")) $("#rkDim").scrollLeft = x; }); } };
+    $$(".wn-c", view).forEach((b) => b.onclick = () => set({ dim: b.dataset.go, pick: b.dataset.key }));
+    const pick = (e) => { const r = e.target.closest("tr[data-key]"); if (!r) return;
+      st.pick = r.dataset.key; $$("tr.sel", view).forEach((x) => x.classList.remove("sel")); r.classList.add("sel");
+      const html = rkDetail(rows, dim, st.pick); $("#rkDet").innerHTML = html;
+      if (!$("#rkDet").offsetWidth) pfSheet(`<div class="sh"><h3>${RK_DIM[dim]}</h3><button class="ibtn" data-x aria-label="ปิด">✕</button></div><div class="sb rksh">${html}</div>`); };
+    $("#rkBody").onclick = pick; $("#rkBody").onkeydown = (e) => { if (e.key === "Enter") pick(e); };
+  };
+  view.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  await draw();
+  clearInterval(Pf.timer);
+  Pf.timer = setInterval(async () => { if (!alive()) return clearInterval(Pf.timer); if (document.hidden) return; const n = () => PFS.map((p) => Pf.data[p.k]?.trades.length).join(), was = n(); Pf.allAt = Date.now(); await Pf.loadAll(); if (alive()) { renderStrip(); if (n() !== was && !$(".syspop")) draw(); } }, 120000);
 }
