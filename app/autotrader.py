@@ -32,7 +32,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from . import data, ghsync, notify, scanner, sizing
+from . import data, ghsync, notify, scanner, sizing, webfeed
 from .config import DATA_DIR, SYMBOLS, TIMEFRAMES, away, load_settings, read_json, write_json
 from .strategies import STRATEGIES
 
@@ -338,6 +338,7 @@ def _pos_row(st: dict, p) -> dict:
             "side": "BUY" if p.type == mt5.POSITION_TYPE_BUY else "SELL", "lots": p.volume,
             "price_open": round(p.price_open, dg), "sl": round(p.sl, dg) if p.sl else None, "tp": round(p.tp, dg) if p.tp else None,
             "price": round(p.price_current, dg), "profit": round(p.profit + getattr(p, "swap", 0.0), 2),
+            "swap": round(getattr(p, "swap", 0.0), 2),
             "time": (datetime.fromtimestamp(p.time, timezone.utc) - pd.Timedelta(hours=data.mt5_utc_offset() or 0)).isoformat()}
 
 
@@ -1044,6 +1045,10 @@ def main() -> None:
                         _beat["at"] = time.time() - 240              # try again in ~1 min, not 5
                         _log("beat_fail", secs=ghsync.LAST.get("beat_secs"), error=ghsync.LAST.get("beat_error"))
                 cycle(c, st, new_bar)
+                try:                                                 # live prices / positions / trade record for the web app
+                    webfeed.tick(mt5, c["magic"], REASONS, [_pos_row(st, p) for p in _positions(c)], st.get("closed", []))
+                except Exception as e:
+                    log.warning("web feed: %r", e)
                 if new_bar and st.pop("scan_ok", False):         # a failed scan (MT5 not connected...) is retried
                     last_hour = st["last_hour"] = hour
                 elif new_bar:
