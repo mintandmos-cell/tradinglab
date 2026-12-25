@@ -79,6 +79,7 @@ async function pfFile(repo, path, { ref = "main", ttl = 180000 } = {}) {
   _pfFiles[key] = { t: Date.now(), v };
   return v;
 }
+const TL_START = 10000;      // USD when the demo began, 28 Oct 2026 (the status file restarts its own count at each PC move)
 const pfJson = (t) => { try { return t ? JSON.parse(t) : null; } catch { return null; } };
 
 const Pf = {
@@ -102,13 +103,13 @@ const Pf = {
       const L = Pf.live, fresh = L && L.positions && (!pc || L.t > isoSec(pc.time)), t = fresh ? L.t : isoSec(pc?.time);
       const fill = Object.fromEntries((pc?.fills || []).map((f) => [f.signal, f]));
       let trades = parseCsv(csv).map((x) => ({ id: x.ticket, t0: isoSec(x.opened_utc), t1: isoSec(x.closed_utc), sym: pfSym(x.symbol), side: x.side, lots: +x.lots,
-        open: +x.open, close: +x.close, net: +x.net, swap: +x.swap, comm: +x.commission, r: null, reason: x.reason, tag: robotTag(x) }));
+        open: +x.open, close: +x.close, net: +x.net, swap: x.swap === "" ? null : +x.swap, comm: x.commission === "" ? null : +x.commission, r: null, reason: x.reason, tag: robotTag(x) }));
       const full = trades.length > 0;
       const seen = new Set(trades.map((x) => String(x.id)));     // the newest closes reach the status file first
       trades = trades.concat((pc?.closed || []).filter((x) => !seen.has(String(x.ticket))).map((x) => ({ id: x.ticket,
         t0: isoSec(x.opened) || pfSignalTime(x), t1: isoSec(x.time), sym: pfSym(x.symbol), side: x.side, lots: +x.lots, open: +x.price_open, close: +x.price,
         net: +x.profit || 0, r: null, reason: x.reason, tag: robotTag(x) })));
-      d = { ok: !!(pc || fresh), t, balance: fresh ? L.balance : pc?.balance, equity: fresh ? L.equity : pc?.equity, start: pc?.start_balance, trades, partial: !full,
+      d = { ok: !!(pc || fresh), t, balance: fresh ? L.balance : pc?.balance, equity: fresh ? L.equity : pc?.equity, start: TL_START, trades, partial: !full,
         pos: ((fresh ? L.positions : pc?.positions) || []).map((x) => ({ id: x.ticket, sym: pfSym(x.symbol), side: x.side, lots: +x.lots, open: +x.price_open, price: +x.price,
           sl: +x.sl, tp: +x.tp, profit: +x.profit, swap: x.swap ?? null, comm: 0, t0: isoSec(x.time), tag: robotTag(x), spread: fill[x.signal_id]?.spread_pts ?? null })) };
     } else {
