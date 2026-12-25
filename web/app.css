@@ -14,7 +14,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; -webkit-text-size-adjust: 100%; }
-body { min-height: 100vh; overflow: hidden; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 /* iPad / iPhone: the page itself never zooms (pinch or double-tap); only charts take pinch / drag gestures */
 html, body { touch-action: pan-x pan-y; }
 @media (pointer: coarse) { .inp, select.inp, textarea.inp, input[type="date"].inp { font-size: 16px; } }
@@ -80,7 +80,7 @@ textarea.inp { height: auto; padding: 10px; min-height: 80px; font-family: var(-
 .formsec { font-size: 12px; text-transform: uppercase; letter-spacing: .7px; color: var(--faint); margin: 6px 0 -2px; font-weight: 650; }
 
 /* ---------- KPI ---------- */
-.kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
 .kpi { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-width: 0; }
 .kpi .k { font-size: 11.5px; color: var(--muted); font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi .v { font-family: var(--mono); font-size: 19px; font-weight: 650; margin-top: 4px; white-space: nowrap; }
@@ -346,7 +346,7 @@ label.f.full { grid-column: 1 / -1; }
 
 /* guide */
 .guide { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1240px; }
-.toc { position: sticky; top: 0; display: grid; gap: 2px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); max-height: calc(100dvh - 140px); overflow: auto; }
+.toc { position: sticky; top: 20px; display: grid; gap: 2px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); max-height: calc(100dvh - 140px); overflow: auto; }
 .toc-h { font-weight: 800; margin-bottom: 8px; }
 .toc a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; border-left: 2px solid transparent; }
 .toc a:hover { background: var(--panel2); color: var(--text); }
@@ -367,8 +367,7 @@ label.f.full { grid-column: 1 / -1; }
 }
 /* =====================================================================  phone: icon bar on top (pinned), workspace keeps the rail */
 @media (max-width: 760px) {
-  html, body { overflow-x: hidden; }
-  .topbar { padding: 8px 14px; }
+    .topbar { padding: 8px 14px; }
   .topbar h1 { font-size: 15px; } .topbar .sub { display: none; }
   .content.fill { padding: 6px; }
   .page { padding: 14px 14px 40px; gap: 14px; }

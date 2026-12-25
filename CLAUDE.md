@@ -88,7 +88,11 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   with 4 tabs (orders + live chart with entries / exits · calendar history · equity · tested systems with one dot per gate).
   The 4 tabs are ONE icon bar in the shell (`#ptabs`, `renderTabs`): left rail on iPad / computer, row under the strip on a phone;
   user, 25 Dec: tabs never move between pages - never put them back inside a page. M15 button is off until the robot's candles exist.
-  The older pages (chart, systems, lab, signals, port = health and risk, calc, settings, guide) open from the menu button.
+  NAVIGATION (user, 25 Dec 2026, later): every page sits in the ONE left rail (`renderTabs`): ภาพรวม (route `home`, all portfolios) · the 4 tabs ·
+  signals / health / calc · guide / settings / reload; phone = 5 icons + "เพิ่มเติม" (`openMore`). No menu button elsewhere. chart / systems / lab are
+  reached only from a TL system's popup (`pfSystemSheet`), back with `#tbBack`. Long pages are split with `subTabs`, never stacked.
+  FIT TO SCREEN (user): nothing scrolls the document; order / history / equity / overview fill the screen, only long lists scroll inside. Check 1180x820,
+  820x1180, 1133x744, 390x844, 1536x864 after every layout change. `dropClosed`: free-feed bars while Exness is closed are never drawn ("ตลาดปิด").
   Money rule (user, 25 Dec 2026): money put in + total = balance, on every page (`Pf.total`, `Pf.gap` = booked but not in the trade record).
   DATA: `app/webfeed.py` (robot, every 60 s) force-moves the side branch `pc-live` (live.json quotes + positions, m15.json) and
   writes data/pc_trades.csv on main (rebuilt 25 Dec 2026 from the git history of pc_status.json until the robot writes its own); `app/web_table.py` -> site data/web_systems.json. IL / FP: status, trades and
