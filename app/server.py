@@ -18,7 +18,7 @@ from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import charts, data, notify, research, scanner
+from . import charts, data, notify, research, scanner, web_table
 from .charts import clean
 from .config import AI_NOTES, DATA_DIR, ROOT, SYMBOLS, TIMEFRAMES, load_settings, read_json, save_settings, symbol_spec
 from .engine import run
@@ -247,6 +247,11 @@ def slippage():
 @app.get("/api/data_quality")
 def data_quality():
     return ok(read_json(research.RESEARCH_DIR / "data_quality.json", {}))
+
+
+@app.get("/api/web_systems")
+def web_systems():
+    return ok(web_table.table())
 
 
 @app.get("/api/research/candidates")

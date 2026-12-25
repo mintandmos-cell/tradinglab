@@ -106,6 +106,7 @@ async function staticApi(path, opts = {}) {
   if (p === "/api/compare") return staticGet("compare.json").catch(() => ({}));
   if (p === "/api/promotion") return staticGet("promotion.json").catch(() => null);
   if (p === "/api/book") return staticGet("book.json").catch(() => null);
+  if (p === "/api/web_systems") return staticGet("web_systems.json");
   if (p === "/api/health") return ghLive("data/research/health.json").then((x) => x || staticGet("health.json")).catch(() => staticGet("health.json").catch(() => null));
   if (p === "/api/slippage") return staticGet("slippage.json").catch(() => ({}));
   if (p === "/api/data_quality") return staticGet("data_quality.json").catch(() => ({}));
@@ -225,7 +226,7 @@ function dedupeTimes(points) {
 }
 
 // ------------------------------------------------------------------ personal display preferences (this device) + live prices
-const PREF_DEF = { candle: "classic", bars: 220, live: true, finnhub: "", twelve: "", liveMap: {}, home: "chart" };
+const PREF_DEF = { candle: "classic", bars: 220, live: true, finnhub: "", twelve: "", liveMap: {} };
 const prefs = { get() { return { ...PREF_DEF, ...store.get("prefs", {}) }; }, set(v) { store.set("prefs", { ...prefs.get(), ...v }); Sync.changed(); } };
 
 // ------------------------------------------------------------------ settings sync across the user's devices
@@ -472,28 +473,19 @@ const ICONS = {
   ind: SVG('<path d="M3 17c3-6 5-6 7-3s4 3 7-4l4-4"/>'),
 };
 const ROUTES = {
+  p: { title: "พอร์ต", sub: "", render: (v) => renderPf(v) },        // port.js: one tab per portfolio (design 5, 25 Dec 2026)
   chart: { title: "กราฟ", sub: "แท่งเทียน สัญญาณ และเทรดของระบบ", render: renderChart, ws: true },
   systems: { title: "ระบบเทรด", sub: "Equity curve และรายละเอียดของทุกระบบ (700 ระบบ: 7 แนวคิด แนวคิดละ 100 · วิธีปิด 3 แบบในทุกระบบ)", render: renderSystems, ws: true },
   lab: { title: "Strategy Lab", sub: "ผลทดสอบทีละขั้น: Backtest → Walk-Forward → สุ่ม → Robustness → Monte Carlo", render: renderLab, ws: true },
   signals: { title: "สัญญาณ", sub: "สัญญาณเข้าเทรด พร้อม Lot / SL / TP · ติดตามผล · ประวัติ", render: renderSignals },
-  all: { title: "ทุกพอร์ต", sub: "ผลเทรดของทั้ง 7 พอร์ต: TradingLab · IntradayLab · FourPort P1–P5", render: renderAll },
-  port: { title: "พอร์ต MT5", sub: "ออเดอร์ที่โปรแกรมเทรดให้ · ความเสี่ยงแยกกลุ่ม · ระบบของแต่ละสินทรัพย์", render: renderPort },
+  port: { title: "สุขภาพและความเสี่ยง", sub: "โรบอท TradingLab: การทำงาน · ความเสี่ยงแยกกลุ่ม · ราคาที่ได้จริง", render: renderPort },
   calc: { title: "เครื่องคำนวณ", sub: "Lot size · R:R · SL / TP", render: renderCalc },
   settings: { title: "ตั้งค่า", sub: "บัญชี ความเสี่ยง ชื่อสัญลักษณ์ การแจ้งเตือน", render: renderSettings },
   guide: { title: "คู่มือ", sub: "วิธีใช้งานทีละขั้น", render: renderGuide },
 };
-// three groups (2 Nov 2026 reorganisation): analyse → trade → app
-const NAV_GROUPS = [["chart", "systems", "lab"], ["signals", "all", "port", "calc"], ["settings", "guide"]];
-const NAV_ORDER = NAV_GROUPS.flat();
-function route() { const r = location.hash.replace(/^#\/?/, "").split("?")[0]; return ROUTES[r] ? r : (ROUTES[prefs.get().home] ? prefs.get().home : "chart"); }
-
-function renderNav(newCount = 0) {
-  const cur = route();
-  const item = (k) => `<a href="#/${k}" class="${cur === k ? "active" : ""}" data-tip="${ROUTES[k].title}" aria-label="${ROUTES[k].title}">${ICONS[k]}${k === "signals" && newCount ? `<span class="count">${newCount}</span>` : ""}</a>`;
-  const html = NAV_GROUPS.map((g) => g.map(item).join("")).join('<i class="nav-sep"></i>');
-  $("#nav").innerHTML = html;
-  $("#mnav").innerHTML = html;
-}
+// the portfolio strip is the navigation (25 Dec 2026); every other page opens from the menu button
+function route() { const r = location.hash.replace(/^#\/?/, "").split("?")[0]; return ROUTES[r] ? r : "p"; }
+function setTheme(t) { document.documentElement.dataset.theme = t; store.set("theme", t); navigate(); }
 
 async function refreshStatus() {
   try {
@@ -507,7 +499,6 @@ async function refreshStatus() {
     } else src = st.mt5.connected ? `<span class="dot on"></span> MT5 ${esc(st.mt5.account?.server || "")}` : `<span class="dot mid"></span> ข้อมูลฟรี`;
     const scan = st.static ? "" : st.scanner.last_scan ? `<span class="dot on"></span> สแกน ${ago(st.scanner.last_scan)}` : `<span class="dot off"></span> ยังไม่สแกน`;
     $("#statusLine").innerHTML = `${src}${scan ? ` <span class="faint">·</span> ${scan}` : ""}${st.research.running ? ` <span class="faint">·</span> <span class="spinner"></span> วิจัย ${esc(st.research.progress)}` : ""}`;
-    $("#sideFoot").innerHTML = `<span class="dot ${st.scanner.last_scan ? "on" : "off"}" data-tip="สแกนล่าสุด ${ago(st.scanner.last_scan)} · วิจัย ${ago(st.research_generated)}"></span>`;
   } catch (e) { $("#statusLine").innerHTML = `<span class="dot off"></span> เชื่อมต่อไม่ได้`; }
 }
 
@@ -515,13 +506,14 @@ async function navigate() {
   const k = route(), r = ROUTES[k];
   S.charts.forEach((c) => { try { c.remove(); } catch { /* already gone */ } }); S.charts = [];
   closeAllPopups(false);
-  Live.stop(); clearInterval(S.liveTimer);
+  Live.stop(); clearInterval(S.liveTimer); clearInterval(Pf.timer); Pf.onTick = null;
   $("#pageTitle").textContent = r.title; $("#pageSub").textContent = r.sub;
   document.title = `${r.title} · TradingLab`;
   document.body.dataset.page = k;
-  renderNav(S.newCount || 0);
+  renderStrip();
   const view = $("#view");
   view.className = "content" + (r.ws ? " fill" : "");
+  $("#topbar").hidden = k === "p";
   view.scrollTop = 0;
   view.innerHTML = `<div class="empty"><div class="spinner"></div></div>`;
   try { await r.render(view); } catch (e) { view.innerHTML = `<div class="pad"><div class="banner"><span class="ic">⚠️</span><div>เกิดข้อผิดพลาด: ${esc(e.message)}</div></div></div>`; console.error(e); }
@@ -1519,7 +1511,6 @@ function personalSettingsHtml() {
     <div class="card"><div class="hd"><h3><span class="ic">🎨</span>การแสดงผล<span class="desc">เฉพาะเครื่องนี้</span></h3></div><div class="bd stack" style="gap:14px">
       <div class="fgrid" style="grid-template-columns:1fr 1fr">
         <label class="f">ธีม<select class="inp" id="dTheme"><option value="dark" ${th === "dark" ? "selected" : ""}>มืด</option><option value="light" ${th === "light" ? "selected" : ""}>สว่าง</option></select></label>
-        <label class="f">หน้าแรกเมื่อเปิดแอป<select class="inp" id="dHome">${NAV_ORDER.map((k) => `<option value="${k}" ${P.home === k ? "selected" : ""}>${ROUTES[k].title}</option>`).join("")}</select></label>
         <label class="f">สีแท่งเทียน<select class="inp" id="dCandle">${Object.entries(CANDLE).map(([k, v]) => `<option value="${k}" ${P.candle === k ? "selected" : ""}>${v.name}</option>`).join("")}</select></label>
         <label class="f">จำนวนแท่งที่เห็นเมื่อเปิดกราฟ<input class="inp num" type="number" min="40" max="1000" step="10" id="dBars" value="${P.bars}"></label>
       </div>
@@ -1622,14 +1613,14 @@ function renderSyncCard() {
 function bindPersonalSettings(view) {
   const save = () => {
     const liveMap = Object.fromEntries($$("[data-live]", view).map((i) => [i.dataset.live, i.value.trim()]).filter(([k, v]) => v && v !== LIVE_DEFAULT[k]));
-    prefs.set({ home: $("#dHome").value, candle: $("#dCandle").value, bars: Math.min(1000, Math.max(40, +$("#dBars").value || 220)),
+    prefs.set({ candle: $("#dCandle").value, bars: Math.min(1000, Math.max(40, +$("#dBars").value || 220)),
       live: $("#lOn").checked, finnhub: $("#lKey").value.trim(), twelve: $("#lKey2").value.trim(), liveMap });
     S.recent = {};
     const t = $("#dTheme").value; if (t !== store.get("theme", "dark")) { store.set("theme", t); document.documentElement.dataset.theme = t; }
     prev(); toast("บันทึกแล้ว (เครื่องนี้)", 1400);
   };
   const prev = () => { const c = CANDLE[$("#dCandle").value] || CANDLE.classic; $("#dPrev").innerHTML = [1, 0, 1, 1, 0, 1].map((u, i) => `<i style="background:${u ? c.up : c.down};height:${14 + (i * 7) % 16}px"></i>`).join(""); };
-  $$("#dTheme, #dHome, #dCandle, #dBars, #lOn, #lKey, #lKey2, [data-live]", view).forEach((i) => i.addEventListener("change", save));
+  $$("#dTheme, #dCandle, #dBars, #lOn, #lKey, #lKey2, [data-live]", view).forEach((i) => i.addEventListener("change", save));
   prev();
   const KEYS = ["prefs", "personal", "theme", "sel", "labSel", "calc", "chartOverlay"];
   $("#bkCopy").onclick = async () => {
@@ -1658,6 +1649,9 @@ async function renderSettingsStatic(view) {
   const s = await api("/api/settings"); S.settings = s;
   const P = local.get(), G = s.research.gates;
   view.innerHTML = `<div class="page narrow">
+    <div class="card"><div class="hd"><h3><span class="ic">🔑</span>กุญแจดูพอร์ตส่วนตัว<span class="desc">IntradayLab และ FourPort</span></h3></div><div class="bd stack" style="gap:8px">
+      <div class="hint">GitHub token แบบอ่านอย่างเดียว ของ <b>intradaylab</b> และ <b>fourport</b> (Contents: Read-only) · ใส่แล้วราคาและกำไรของทุกพอร์ตจะอัปเดตเร็วขึ้นด้วย</div>
+      <div class="row"><input class="inp mono" id="privTok" value="${esc(privToken())}" placeholder="github_pat_…" autocomplete="off" style="flex:1"><button class="btn primary" id="privSave">บันทึก</button></div></div></div>
     <div class="set-grid">
       <div class="card"><div class="hd"><h3><span class="ic">💼</span>บัญชีของคุณ<span class="desc">บันทึกในเครื่องนี้ (มือถือ / iPad / คอม ตั้งแยกกัน)</span></h3></div><div class="bd stack" style="gap:12px">
         <div class="fgrid" style="grid-template-columns:1fr 1fr">
@@ -1685,6 +1679,7 @@ async function renderSettingsStatic(view) {
       ${s.force_off?.length ? `<div class="hint">ปิดโดย AI/ผู้ใช้: ${s.force_off.join(", ")}</div>` : ""}
     </div></div></div>`;
   bindPersonalSettings(view);
+  $("#privSave").onclick = () => { pfSetToken($("#privTok").value.trim()); toast("บันทึกแล้ว", 1400); Pf.loadAll().then(renderStrip); };
   $("#pSave").onclick = () => {
     const risk = parseFloat($("#pRisk").value);
     local.set({ account_balance: parseFloat($("#pBal").value) || 5000, risk_pct: risk > 0 ? risk : null,
@@ -1795,7 +1790,7 @@ function manualChapters() {
 - **ทุกต้นชั่วโมง + 5 วินาที:** อ่านแท่งเทียนจาก MT5 (ราคา Exness จริง) → หาสัญญาณของทุกระบบ ACTIVE → **ส่งแจ้งเตือนเข้ามือถือ + เปิดออเดอร์ใน MT5 ทันที** → ส่งสัญญาณขึ้นเว็บ
 - วาง **SL / TP ราคาเดียวกับในแจ้งเตือนเป๊ะ** · Lot คำนวณจากยอดเงินจริงในบัญชี MT5 (ต่ำกว่า 0.01 → เปิด 0.01)
 - ทุก 2 นาที: ตรวจว่าคลาวด์มีสัญญาณที่คอมยังไม่ได้เปิดไหม (เช่น ตอนคอมเพิ่งเปิดเครื่อง) → ตามเปิดให้ภายใน 4 แท่ง แต่ **ไม่ไล่ราคา** ถ้าราคาวิ่งไปเกิน 0.5R แล้ว
-- เมื่อออเดอร์ชน SL / TP หรือถูกปิดเพราะสัญญาณกลับทิศ → แจ้งเตือนเข้ามือถือ และอัปเดตหน้า **พอร์ต MT5**
+- เมื่อออเดอร์ชน SL / TP หรือถูกปิดเพราะสัญญาณกลับทิศ → แจ้งเตือนเข้ามือถือ และอัปเดตหน้า **TradingLab** บนแถบพอร์ต
 - ป้องกันพอร์ตพัง: ขาดทุนรวม 25% หยุดเปิดใหม่ · 30% ปิดทุกออเดอร์ · ไม่ยอมเทรดบัญชีจริงจนกว่าคุณจะอนุญาต
 ### ☁️ 2) คลาวด์ GitHub — ตัวสำรอง (ทำงานเองตลอด ไม่ต้องเปิดคอม)
 - **ทุก ~10–50 นาที:** ใช้ราคาฟรี (Yahoo / Binance / Twelve Data) หาสัญญาณแบบเดียวกัน → ถ้าคอมยังไม่ได้แจ้ง จะส่งแจ้งเตือนแทน (**แต่เปิดออเดอร์ใน MT5 ไม่ได้**) → สร้างเว็บนี้ใหม่
@@ -1806,7 +1801,7 @@ function manualChapters() {
 ### 💰 ความเสี่ยง (ตั้งเมื่อ 2 พ.ย. 2026)
 - **ทุกสัญญาณเสี่ยง ${S.settings?.risk_per_trade_pct ?? 0.5}% ของทุน** เท่ากันทุกสินทรัพย์ · **รวมไม่เกิน ${S.settings?.max_symbol_risk_pct ?? 1}% ต่อสินทรัพย์** — ถ้าเต็มเพดาน สัญญาณใหม่ของสินทรัพย์นั้นจะถูกข้าม (บันทึกผลแต่ไม่แจ้งเตือน)
 ### 🙋 ส่วนที่คุณทำ
-- **เปิดคอมทิ้งไว้ + เปิด MT5 ล็อกอินบัญชี** (โปรแกรมเทรดเปิดเองตอนเปิดเครื่อง) · ดูผลที่หน้า **พอร์ต MT5** หรือมือถือ
+- **เปิดคอมทิ้งไว้ + เปิด MT5 ล็อกอินบัญชี** (โปรแกรมเทรดเปิดเองตอนเปิดเครื่อง) · ดูผลที่หน้า **TradingLab** บนแถบพอร์ต หรือมือถือ
 - ถ้าคอมปิด: แจ้งเตือนจากคลาวด์ยังมา → เปิดออเดอร์เองตามการ์ดในหน้า **สัญญาณ** (บทที่ 3)
 - **วันจันทร์ (ถ้าต้องการ):** บอก Claude ว่า “อัปเดตระบบเทรด” → ตรวจผลจริงเทียบผลวิจัย ปิดระบบที่เริ่มเสีย เขียนบันทึก
 ### 🔘 ปุ่ม “สั่งวิเคราะห์ใหม่ทันที” (หน้า **Strategy Lab**)
@@ -1854,24 +1849,29 @@ ${ex("XAUUSD", "$40", 40, 100)} ← ระยะ SL ปกติของระ�
   - วิธีตรวจ: ใน MT5 ตั้ง SL ตามการ์ด แล้วดูว่าขาดทุนถ้าชน SL ≈ $${fnum(riskUsd, 2)} หรือไม่
   - ถ้าไม่ตรง บอก Claude ให้แก้ค่า contract ของสินทรัพย์นั้น`],
     ["pages", "5. หน้าต่าง ๆ ในเว็บ", `
-เมนูอยู่ทางซ้าย (มือถืออยู่ด้านบน) แบ่งเป็น **3 กลุ่ม** เหมือนห้องในบ้าน: 🔍 ห้องวิเคราะห์ → 💼 ห้องเทรด → ⚙️ ห้องเก็บของ — เปิดเว็บมาจะเข้าหน้า **กราฟ** ของสินทรัพย์ / TF / ระบบที่ดูล่าสุดเสมอ
+เปรียบเหมือน **ตึกที่มี 8 ห้อง**: แถบบนสุดคือประตูห้อง (1 ห้อง = 1 พอร์ต) แตะห้องไหนก็เข้าไปดูพอร์ตนั้น เส้นเล็ก ๆ บนประตูคือเงินทุนของพอร์ต จึงเทียบทุกพอร์ตได้ตลอดเวลา (มือถือปัดแถบไปทางซ้ายเพื่อดูพอร์ตที่เหลือ)
+### 4 แท็บในแต่ละพอร์ต
+- **ออเดอร์ที่ถือ:** กราฟราคาพร้อมจุดเข้า (สามเหลี่ยม) จุดออก (วงกลม) เส้น SL / TP · ตารางด้านล่างบอกเวลาเข้า ราคา สเปรด ค่าคอม swap และกำไรตอนนี้ · **แตะออเดอร์ไหน กราฟเปลี่ยนเป็นสินทรัพย์นั้น**
+- **ประวัติ:** ปฏิทินกำไรขาดทุนรายวัน เขียว = กำไร แดง = ขาดทุน ยิ่งเข้มยิ่งมาก · แตะวันเพื่อดูทุกไม้ · แตะไม้เพื่อเปิดกราฟตรงช่วงนั้น
+- **เส้นเงินทุน:** กำไรสะสมของไม้ที่ปิดแล้ว · เส้นประ = แนวโน้ม 30 วันล่าสุด
+- **ระบบที่ทดสอบ:** ทุกระบบ × ตลาด × ไทม์เฟรม · 1 จุด = ข้อสอบ 1 ข้อ เขียว = ผ่าน แดง = ไม่ผ่าน · แตะระบบเพื่ออ่านผลทีละข้อ
+### ราคาสดมาจากไหน
+- โรบอทบนคอมส่งราคา MT5 ขึ้นเว็บทุก 1 นาที ถ้าคอมปิด จะเห็นราคาจากการอัปเดตครั้งล่าสุด (BTC / ETH ยังสดจาก Binance)
+- IntradayLab และ FourPort เป็นข้อมูลส่วนตัว ใส่กุญแจ (GitHub token แบบอ่านอย่างเดียว) ครั้งเดียวที่หน้าพอร์ตหรือหน้าตั้งค่า
 ### สินทรัพย์ ${S.symbols.length || 20} ตัว แบ่ง 5 กลุ่ม (เรียงแบบนี้ทุกหน้า)
 ${symGroups().map(({ g, list }) => `- ${g.icon} **${g.label} (${g.short})**: ${list.map((x) => `${ABBR[x.symbol] || x.symbol} = ${x.symbol}`).join(", ")}`).join("\n")}
-### 🔍 กลุ่มวิเคราะห์
-- **📈 กราฟ:** ปุ่ม **⚡ ด่วน** = ระบบ ACTIVE / WATCH ทุกสินทรัพย์ กดครั้งเดียวเปลี่ยนสินทรัพย์ + TF + ระบบ · แถบขวา: **H1 / H4 / D1** → **เลขระบบ** (★ = ระบบจริง) → **สินทรัพย์ตามกลุ่ม** (FX / CMD / IDX / STK / CRY)
+### ปุ่มเมนู (มุมขวาบน)
+- **📈 กราฟพร้อมอินดิเคเตอร์:** ปุ่ม **⚡ ด่วน** = ระบบ ACTIVE / WATCH ทุกสินทรัพย์ กดครั้งเดียวเปลี่ยนสินทรัพย์ + TF + ระบบ · แถบขวา: **H1 / H4 / D1** → **เลขระบบ** (★ = ระบบจริง) → **สินทรัพย์ตามกลุ่ม** (FX / CMD / IDX / STK / CRY)
   - จุดบนปุ่มสินทรัพย์: 🟢 ACTIVE · 🟠 WATCH · ไม่มีจุด = OFF · สี่เหลี่ยมฟ้า = กำลังถือออเดอร์
   - เส้น **ENTRY (ฟ้า) · SL (แดง) · TP (เขียว)** พร้อม Lot · เลื่อนซ้ายเพื่อดูย้อนหลัง · ป้าย **LIVE** = ราคาสดทุก 1 วินาที
   - เลือกระบบที่ไม่มี ★ = **ดูอย่างเดียว** ไม่ส่งแจ้งเตือน
-- **🧠 ระบบเทรด:** Equity curve (WF OOS ใช้ตัดสิน / Backtest ทั้งช่วง) · รายละเอียด indicator และกติกา · รายชื่อทั้ง ${S.strategies.length || 109} ระบบ
+- **🧠 รายละเอียดระบบ:** Equity curve (WF OOS ใช้ตัดสิน / Backtest ทั้งช่วง) · รายละเอียด indicator และกติกา · รายชื่อทั้ง ${S.strategies.length || 109} ระบบ
 - **🧪 Strategy Lab:** ผลทดสอบทีละขั้นของระบบเดียว (ข้อมูล → Backtest → Walk-Forward → หักค่าโชค → สุ่ม → Robustness → Monte Carlo → ผลตัดสิน) · ปุ่ม **▶ สั่งวิเคราะห์ใหม่ทันที**
-### 💼 กลุ่มเทรด
 - **🔔 สัญญาณ:** สัญญาณที่ยังเข้าได้ (Lot / SL / TP) สำหรับเทรดมือ · สัญญาณที่กำลังติดตาม · ประวัติและผล forward test
-- **🗂️ ทุกพอร์ต:** สรุปทั้ง 7 พอร์ตในหน้าเดียว (TradingLab · IntradayLab · FourPort P1–P5): equity, กำไรจากทุนเริ่ม, ออเดอร์ที่ถือ, ไม้ที่ปิด, อัตราชนะ, ผลรวม R และกราฟกำไรสะสม · IntradayLab และ FourPort ต้องใส่ token แบบอ่านอย่างเดียวครั้งเดียว (ท้ายหน้า)
-- **💼 พอร์ต MT5:** ยอดเงิน / equity ของบัญชีที่โปรแกรมเทรดให้ · ความเสี่ยงที่เปิดอยู่แยก 5 กลุ่มสินทรัพย์ · ออเดอร์ที่ถือ (กดแถวเพื่อไปกราฟ) · ออเดอร์ที่ปิด · ระบบของแต่ละสินทรัพย์
+- **💼 สุขภาพและความเสี่ยง:** ของโรบอท TradingLab · ยอดเงิน / equity ของบัญชีที่โปรแกรมเทรดให้ · ความเสี่ยงที่เปิดอยู่แยก 5 กลุ่มสินทรัพย์ · ออเดอร์ที่ถือ (กดแถวเพื่อไปกราฟ) · ออเดอร์ที่ปิด · ระบบของแต่ละสินทรัพย์
 - **🧮 เครื่องคำนวณ:** เลือกสินทรัพย์ (แยกกลุ่ม) และฝั่ง ใส่ราคาเข้า + SL → ได้ Lot ทันที
-### ⚙️ กลุ่มแอป
 - **ตั้งค่า:** ทุน ความเสี่ยงต่อไม้ ชื่อสัญลักษณ์ใน MT5 การแสดงผล และซิงค์ทุกเครื่อง · **คู่มือ:** หน้านี้
-- ปุ่ม 🔄 มุมขวาบนใช้โหลดข้อมูลใหม่ทั้งหมด`],
+- **โหลดใหม่:** ดึงข้อมูลล่าสุดทั้งหมด · **สลับสีมืด / สว่าง**`],
     ["method", "6. ระบบทดสอบกลยุทธ์อย่างไร — QWG (ทีละขั้น)", `
 ชื่อวิธีนี้: **QWG — Walk-Forward Gauntlet** (ด่านคัดระบบ 5 ชั้น แบบเดินหน้าปีต่อปี · ชื่อเดิมมาจากรอบรายไตรมาส): ① Walk-Forward ทีละปี → ② เทียบกับการเข้าแบบสุ่ม → ③ ทดสอบความทนทาน 8 แบบ → ④ Monte Carlo → ⑤ ด่านหักโชค (Šidák) · ตั้งแต่ 2 พ.ย. 2026 ทดสอบ **ระบบตามเทรนด์ 100 ระบบ** บน **20 สินทรัพย์** ด้วย **ราคาย้อนหลังของ Exness** (โบรกเกอร์ที่คุณเทรดจริง)
 เปรียบเหมือน **คัดนักกีฬาเข้าทีมชาติ**: ไม่ได้ดูแค่ผลซ้อม (backtest) แต่ให้ลงแข่งสนามจริงที่ไม่เคยเห็น (walk-forward) แล้วเทียบกับคนที่ “เดาสุ่ม” และลองให้เล่นในสภาพแย่ ๆ (robustness) ก่อนจะเรียกติดทีม
@@ -1885,9 +1885,9 @@ ${symGroups().map(({ g, list }) => `- ${g.icon} **${g.label} (${g.short})**: ${l
 - **หักต้นทุนทุกไม้ด้วยตัวเลขจริงของ Exness:** spread **ตามชั่วโมงที่เข้าเทรด** (ค่ากลางค่อนแพงของแท่ง H1 ย้อนหลัง ~3 ปี แยก 24 ชั่วโมง — ช่วงเปลี่ยนวันตีสี่ถึงหกโมงเช้าเวลาไทยแพงกว่าหลายเท่า) + slippage × 2 + ค่าคอม
 - **ค่า swap (แยกตามสินทรัพย์ · ปรับ 9 พ.ย. 2026):** โปรแกรมตรวจ swap ที่ MT5 หักจริงทุกวัน — FX / โลหะ / น้ำมัน / ดัชนี / คริปโต **ไม่ถูกหัก** · **หุ้นสหรัฐถูกหัก** (เห็นใน AAPL ตั้งแต่ 5 พ.ย.) การทดสอบจึงหัก swap เฉพาะกลุ่มที่ถูกหักจริง (ถ้าหุ้นตัวหนึ่งถูกหัก ถือว่าทั้งกลุ่มหุ้นถูกหัก) · มี **รอบเทียบแบบหัก swap** ด้วยวิธีเดียวกันทุกอย่าง (ดูในหน้า Lab ข้อ 8) เพื่อให้เห็นว่าระบบไหนพึ่งการไม่มี swap
   - โปรแกรมบนคอมตรวจ swap ที่ถูกหักจริงทุกวัน **ถ้าวันไหนเริ่มถูกหัก จะแจ้งเตือน และสลับการวิจัยกลับไปหัก swap พร้อมเริ่มวิจัยใหม่ให้อัตโนมัติ**
-- **จำลองทั้งพอร์ตรวมกัน** (หน้า พอร์ต MT5): ทุกระบบที่จะเทรดจริงเปิดพร้อมกันบนไม้ OOS ด้วยกติกาจริง (0.5%/ไม้ · เพดานต่อสินทรัพย์/กลุ่ม/ทั้งพอร์ต · หยุดเปิดใหม่ที่ −25% · ปิดทั้งหมดที่ −30%) → ผลตอบแทน/ปี, DD รวม, โอกาสชนจุดหยุด · มีอีกชุด "ถ้า TRIAL ผ่านทั้งหมด" (ดูช่อง 12 เดือนล่าสุดเป็นหลัก เพราะ TRIAL ถูกเลือกจากผลดี)
+- **จำลองทั้งพอร์ตรวมกัน** (หน้า สุขภาพและความเสี่ยง): ทุกระบบที่จะเทรดจริงเปิดพร้อมกันบนไม้ OOS ด้วยกติกาจริง (0.5%/ไม้ · เพดานต่อสินทรัพย์/กลุ่ม/ทั้งพอร์ต · หยุดเปิดใหม่ที่ −25% · ปิดทั้งหมดที่ −30%) → ผลตอบแทน/ปี, DD รวม, โอกาสชนจุดหยุด · มีอีกชุด "ถ้า TRIAL ผ่านทั้งหมด" (ดูช่อง 12 เดือนล่าสุดเป็นหลัก เพราะ TRIAL ถูกเลือกจากผลดี)
 - **ตรวจสุขภาพระบบอัตโนมัติ** หลังสแกนทุกรอบ: **คอมส่งสัญญาณชีพทุก 5 นาที — เงียบเกิน 15 นาที (ไฟดับ / เครื่องดับ / เน็ตหลุด) → แจ้งเตือนด่วน 🔌 · ยืนยันอีกครั้งพร้อมรายการออเดอร์เมื่อเกิน 70 นาที แล้วซ้ำทุก 6 ชม. · แจ้ง ✅ เมื่อกลับมา** · แท่ง Exness บนเว็บเก่า · สัญญาณที่ติดตามผลไม่ได้ · ออเดอร์ MT5 ไม่ตรงกับสัญญาณ (ค้าง/SL ไม่ตรง/ไม่ได้เปิด) · swap ใหม่ · สแกนผิดพลาด · ผลวิจัยผิดปกติ → แจ้งเตือนเข้ามือถือเมื่อพบเรื่องใหม่ และแสดงที่หน้า พอร์ต MT5
-- **slippage:** ตอนนี้ใช้ค่าประมาณ · โปรแกรมบันทึกราคาที่ได้จริงทุกไม้ เมื่อครบ 50 ไม้ (สินทรัพย์ละ ≥ 10) การทดสอบจะใช้ค่าที่วัดได้จริงแทนอัตโนมัติ (หน้า พอร์ต MT5)
+- **slippage:** ตอนนี้ใช้ค่าประมาณ · โปรแกรมบันทึกราคาที่ได้จริงทุกไม้ เมื่อครบ 50 ไม้ (สินทรัพย์ละ ≥ 10) การทดสอบจะใช้ค่าที่วัดได้จริงแทนอัตโนมัติ (หน้า สุขภาพและความเสี่ยง)
 - **ตรวจคุณภาพข้อมูลราคา** (\`tools/check_history.py\`): หาช่วงที่ข้อมูลขาด ราคากระโดดแล้วเด้งกลับ (ราคาผิด) แท่งแบน และแท่งผิดรูป ทุกปีทุกสินทรัพย์ — ผล 3 พ.ย. 2026: FX / ทอง / ดัชนี / หุ้น สะอาด · **BTCUSD ปี 2014–ต้น 2018 ข้อมูลขาดเป็นส่วนใหญ่** จึงเริ่มใช้ตั้งแต่ ก.พ. 2018 · กติกาทั่วไป: เริ่มหลังเดือนสุดท้ายที่ข้อมูลบาง และหลังช่วงที่หายเกิน 7 วัน
 - วัดผลเป็น **R** (1R = เงินที่เสี่ยงต่อไม้) จึงเทียบข้ามสินทรัพย์ได้
 ### ขั้นที่ 2 — Backtest ทุกชุดพารามิเตอร์ (ชุดเล็ก ๆ)
@@ -2096,7 +2096,7 @@ async function renderSignals(view) {
   const actionable = sigs.filter((s) => s.outcome === "open" && s.user_status === "new" && new Date(s.valid_until) > now && s.system_status !== "TRIAL");
   const tracking = sigs.filter((s) => s.outcome === "open" && !actionable.includes(s) && s.system_status !== "TRIAL");
   const closed = sigs.filter((s) => s.outcome !== "open");
-  S.newCount = actionable.length; renderNav(S.newCount);
+  S.newCount = actionable.length;
   const active = syms.filter((x) => x.status === "ACTIVE");
   const fa = fwd.all;
   view.innerHTML = `<div class="page">
@@ -2104,14 +2104,14 @@ async function renderSignals(view) {
       <div class="hero-main"><div class="hero-k">สัญญาณที่ยังเข้าได้ตอนนี้ (สำหรับเทรดมือ)</div><div class="hero-v">${actionable.length}</div>${pcLine}
         <div class="hero-s">${STATIC ? `☁️ คลาวด์ (สำรอง) สแกนล่าสุด ${STATIC.last_scan ? ago(STATIC.last_scan) : "–"} · ทำงานแทนเมื่อคอมออฟไลน์` : `สแกนทุก ${S.settings?.scan_interval_sec || 120} วินาที`}</div>${pcErr}</div>
       <div class="hero-kpis">${kpi("ระบบ ACTIVE", active.reduce((n, x) => n + Math.max(1, (x.systems || []).length), 0), active.map((x) => x.symbol + ((x.systems || []).length > 1 ? ` ×${x.systems.length}` : "")).join(", ") || "ยังไม่มี", active.length ? "pos" : "")}
-        ${STATIC ? kpi("🤖 ถือใน MT5", `<a href="#/port">${rpos.length}</a>`, pc && pc.time ? `กำไร/ขาดทุนตอนนี้ ${fusd(rpnl)} · อัปเดต ${ago(pc.time)}` : "ยังไม่มีข้อมูลจากคอม", rpos.length ? cls(rpnl) : "") : ""}
+        ${STATIC ? kpi("🤖 ถือใน MT5", `<a href="#/p?pf=TL">${rpos.length}</a>`, pc && pc.time ? `กำไร/ขาดทุนตอนนี้ ${fusd(rpnl)} · อัปเดต ${ago(pc.time)}` : "ยังไม่มีข้อมูลจากคอม", rpos.length ? cls(rpnl) : "") : ""}
         ${kpi("กำลังติดตาม", tracking.length, "สัญญาณที่ยังไม่จบ")}
         ${kpi("Forward test", fa ? fr(fa.net_r, 1) : "–", fa ? `${fa.trades} ไม้ · ชนะ ${fa.win_rate}%` : "ยังไม่มีไม้ที่จบ", fa ? cls(fa.net_r) : "")}
         <div class="kpi act"><button class="btn sm" id="scanBtn">${ICONS.refresh} ${STATIC ? "โหลดใหม่" : "สแกนตอนนี้"}</button></div></div>
     </div>
     ${actionable.length ? `<div class="sec-h"><h2>🔔 เข้าได้ตอนนี้</h2></div><div class="sig-grid">${actionable.map((s) => signalCard(s)).join("")}</div>`
       : `<div class="calm"><div class="big">🔕</div><div><b>ยังไม่มีสัญญาณใหม่</b><div class="muted small">ระบบกำลังเฝ้าตลาดให้ — เมื่อมีสัญญาณ มือถือจะเด้งแจ้งเตือนพร้อม Lot / SL / TP</div></div></div>`}
-    ${STATIC && (rpos.length || rclosed.length) ? `<a class="banner ok link" href="#/port" style="margin-top:14px"><span class="ic">🤖</span><div><b>MT5 ถือ ${rpos.length} ออเดอร์</b> · กำไร/ขาดทุนตอนนี้ <span class="${cls(rpnl)}">${fusd(rpnl)}</span> — ดูพอร์ต ความเสี่ยงแยกกลุ่ม และออเดอร์ที่ปิดแล้วในหน้า <b>พอร์ต MT5 →</b></div></a>` : ""}
+    ${STATIC && (rpos.length || rclosed.length) ? `<a class="banner ok link" href="#/p?pf=TL" style="margin-top:14px"><span class="ic">🤖</span><div><b>MT5 ถือ ${rpos.length} ออเดอร์</b> · กำไร/ขาดทุนตอนนี้ <span class="${cls(rpnl)}">${fusd(rpnl)}</span> — ดูพอร์ต ความเสี่ยงแยกกลุ่ม และออเดอร์ที่ปิดแล้วในหน้า <b>พอร์ต MT5 →</b></div></a>` : ""}
     ${trials.length ? `<div class="sec-h"><h2>🧪 ทดลองบนบัญชี DEMO</h2><span class="badge">${trials.length}</span><span class="muted small" style="margin-left:auto">ระบบที่เกือบผ่าน · เสี่ยง ${S.settings?.trials?.risk_pct ?? 0.1}% · โปรแกรมเปิดเฉพาะบัญชี demo · ไม่แจ้งเตือน ไม่ต้องเปิดเอง</span></div><div class="sig-grid">${trials.map((s) => signalCard(s)).join("")}</div>` : ""}
     ${promoHtml(promo)}
     ${tracking.length ? `<div class="sec-h"><h2>กำลังติดตาม</h2><span class="badge">${tracking.length}</span></div><div class="sig-grid">${tracking.map((s) => signalCard(s)).join("")}</div>` : ""}
@@ -2202,83 +2202,6 @@ function parseCsv(txt) {
     out.push(cur); return out; };
   const h = split(lines[0]);
   return lines.slice(1).map((l) => { const c = split(l); return Object.fromEntries(h.map((k, i) => [k, c[i]])); });
-}
-function sparkSvg(vals, w = 220, h = 44) {
-  if (vals.length < 3) return `<div class="muted small">ยังไม่มีไม้ที่ปิด</div>`;
-  const mn = Math.min(0, ...vals), mx = Math.max(0, ...vals), sp = mx - mn || 1;
-  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * w).toFixed(1)},${(h - (v - mn) / sp * h).toFixed(1)}`).join(" ");
-  const z = (h - (0 - mn) / sp * h).toFixed(1), last = vals[vals.length - 1];
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none"><line x1="0" x2="${w}" y1="${z}" y2="${z}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/>
-    <polyline points="${pts}" fill="none" stroke="${last >= 0 ? "var(--pos, #22c55e)" : "var(--neg, #ef4444)"}" stroke-width="2"/></svg>`;
-}
-async function loadPortfolios() {
-  const list = [];
-  const pc = await pcStatus();
-  list.push({ key: "TL", name: "TradingLab", sub: "H1 / H4 / D1 · 41 ตลาด · วิจัยทุก 1 ปี", st: pc && { time: pc.time, balance: pc.balance, equity: pc.equity,
-    start_balance: pc.start_balance, positions: (pc.positions || []).map((x) => ({ ...x, open: x.price_open, comment: robotTag(x) })) },
-    trades: (pc && pc.closed || []).map((x) => ({ time: x.time, symbol: x.symbol, tag: robotTag(x), side: x.side, profit: +x.profit || 0, r: null, reason: reasonTh(x.reason) || x.reason })),
-    note: "ปิดล่าสุดจากคอม (ไม่ใช่ประวัติทั้งหมด)" });
-  const tok = privToken();
-  const subs = { P1: "สั้น M5/M10/M15 รายสินทรัพย์ · วิจัยทุก 6 เดือน", P2: "ยาว H1/H2/H4 รายสินทรัพย์ · วิจัยทุก 1 ปี", P3: "สั้น M5/M10/M15 กองทุน · วิจัยทุก 6 เดือน",
-    P4: "ยาว H1/H2/H4 กองทุน · วิจัยทุก 1 ปี", P5: "BTC Long อย่างเดียว ไม่มี leverage · วิจัยทุก 1 ปี" };
-  const jobs = [["IL", "IntradayLab", "สั้น M5/M10/M15 · วิจัยทุก 6 เดือน", PRIV.il, "report/forward/IL_status.json", "report/forward_trades.csv"],
-    ...["P1", "P2", "P3", "P4", "P5"].map((p) => [p, "FourPort " + p, subs[p], PRIV.fp, `report/forward/${p}_status.json`, `report/forward/${p}_trades.csv`])];
-  let err = "";
-  const got = await Promise.all(jobs.map(async ([key, name, sub, repo, sPath, tPath]) => {
-    if (!tok) return { key, name, sub, locked: true };
-    try {
-      const [sj, tc] = await Promise.all([ghPriv(repo, sPath), ghPriv(repo, tPath)]);
-      const trades = parseCsv(tc).map((x) => ({ time: x.closed_utc, symbol: x.symbol, tag: x.tag, side: x.side, profit: +x.profit_usd || 0,
-        r: x.r === "" || x.r == null ? null : +x.r, reason: x.reason }));
-      return { key, name, sub, st: sj ? JSON.parse(sj) : null, trades };
-    } catch (e) { err = e.message; return { key, name, sub, locked: true }; }
-  }));
-  return { list: list.concat(got), err };
-}
-async function renderAll(view) {
-  view.innerHTML = `<div class="page"><div class="muted" style="padding:20px">กำลังโหลดทั้ง 7 พอร์ต…</div></div>`;
-  const { list, err } = await loadPortfolios();
-  const rows = list.map((p) => {
-    const st = p.st || {}, bal = +st.balance || 0, eq = +st.equity || bal, start = +st.start_balance || 0, tr = p.trades || [];
-    const wins = tr.filter((x) => x.profit > 0).length, rs = tr.filter((x) => x.r != null), sumR = rs.reduce((a, x) => a + x.r, 0);
-    const age = st.time ? (Date.now() - new Date(st.time)) / 60000 : null;
-    return { ...p, bal, eq, start, tr, wins, sumR, nR: rs.length, age, pos: st.positions || [], pnl: tr.reduce((a, x) => a + x.profit, 0) };
-  });
-  const tbl = rows.map((p) => `<tr class="click" data-pf="${p.key}"><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sub)}</div></td>
-    ${p.locked ? `<td colspan="7" class="muted">🔒 ต้องใส่ token ด้านล่าง</td>` : !p.st ? `<td colspan="7" class="muted">ยังไม่มีข้อมูลจากโรบอท</td>` : `
-    <td class="num">${p.bal ? "$" + fnum(p.eq, 2) : "–"}</td>
-    <td class="num ${cls(p.bal - p.start)}">${p.start ? (p.bal >= p.start ? "+" : "") + fnum((p.bal / p.start - 1) * 100, 2) + "%" : "–"}</td>
-    <td class="num">${p.pos.length}</td><td class="num">${p.tr.length}</td>
-    <td class="num">${p.tr.length ? fnum(p.wins / p.tr.length * 100, 0) + "%" : "–"}</td>
-    <td class="num ${cls(p.sumR)}">${p.nR ? (p.sumR >= 0 ? "+" : "") + fnum(p.sumR, 2) + "R" : "–"}</td>
-    <td class="small ${p.age != null && p.age > 26 * 60 ? "neg" : "muted"}">${p.st.time ? ago(p.st.time) : "–"}</td>`}</tr>`).join("");
-  const detail = (p) => p.locked || !p.st ? "" : `<div class="card" id="pf-${p.key}" style="margin-top:12px"><div class="pad-x" style="padding:12px 14px">
-      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(p.name)}</h3><span class="muted small">${esc(p.sub)}</span></div>
-      <div class="hero-kpis" style="margin-top:10px">${kpi("Equity", p.bal ? "$" + fnum(p.eq, 2) : "–", p.start ? `เริ่ม $${fnum(p.start, 0)}` : "")}
-        ${kpi("ถืออยู่", String(p.pos.length), fusd(p.pos.reduce((a, x) => a + (+x.profit || 0), 0)))}
-        ${kpi("ปิดแล้ว", String(p.tr.length), fusd(p.pnl), cls(p.pnl))}${kpi("ผลรวม R", p.nR ? fnum(p.sumR, 2) + "R" : "–", p.nR ? `เฉลี่ย ${fnum(p.sumR / p.nR, 2)}R/ไม้` : "", cls(p.sumR))}</div>
-      <div style="margin-top:8px">${sparkSvg(p.tr.reduce((a, x) => (a.push(a[a.length - 1] + x.profit), a), [0]))}<div class="small muted">กำไร/ขาดทุนสะสม (USD) ตามลำดับไม้ที่ปิด${p.note ? " · " + esc(p.note) : ""}</div></div></div>
-    ${p.pos.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ถืออยู่</th><th>ระบบ</th><th>ฝั่ง</th><th class="num">Lot</th><th class="num">ราคาเข้า</th><th class="num">SL</th><th class="num">TP</th><th class="num">กำไร</th></tr></thead><tbody>
-      ${p.pos.map((x) => `<tr><td><b>${esc(x.symbol)}</b></td><td class="mono">${esc(x.comment || "")}</td><td>${statusBadge(x.side === "BUY" ? "LONG" : "SHORT")}</td><td class="num">${fnum(x.lots, 2)}</td>
-        <td class="num">${x.open ?? "–"}</td><td class="num neg">${x.sl || "–"}</td><td class="num pos">${x.tp || "ไม่ตั้ง"}</td><td class="num ${cls(x.profit)}">${fusd(x.profit)}</td></tr>`).join("")}</tbody></table></div>` : ""}
-    ${p.tr.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ปิดเมื่อ</th><th>สินทรัพย์</th><th>ระบบ</th><th>ฝั่ง</th><th>ปิดด้วย</th><th class="num">R</th><th class="num">กำไร</th></tr></thead><tbody>
-      ${p.tr.slice(-15).reverse().map((x) => `<tr><td>${x.time ? fdt(x.time) : "–"}</td><td><b>${esc(x.symbol || "")}</b></td><td class="mono">${esc(x.tag || "")}</td><td>${x.side ? statusBadge(x.side === "BUY" ? "LONG" : "SHORT") : "–"}</td>
-        <td>${esc(x.reason || "")}</td><td class="num ${cls(x.r)}">${x.r != null ? fnum(x.r, 2) : "–"}</td><td class="num ${cls(x.profit)}">${fusd(x.profit)}</td></tr>`).join("")}</tbody></table></div>` : ""}</div>`;
-  const tot = rows.filter((p) => !p.locked && p.st);
-  view.innerHTML = `<div class="page">
-    ${err ? `<div class="banner"><span class="ic">⚠️</span><div>${esc(err)} — ตรวจ token ด้านล่าง</div></div>` : ""}
-    <div class="hero-kpis">${kpi("พอร์ตที่มีข้อมูล", `${tot.length}/7`)}${kpi("ถืออยู่รวม", String(tot.reduce((a, p) => a + p.pos.length, 0)), "ออเดอร์")}
-      ${kpi("ไม้ที่ปิดรวม", String(tot.reduce((a, p) => a + p.tr.length, 0)))}${kpi("กำไร/ขาดทุนไม้ที่ปิด", fusd(tot.reduce((a, p) => a + p.pnl, 0)), "รวมทุกพอร์ต (USD)", cls(tot.reduce((a, p) => a + p.pnl, 0)))}</div>
-    <div class="card" style="margin-top:12px"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>พอร์ต</th><th class="num">Equity</th><th class="num">จากทุนเริ่ม</th><th class="num">ถืออยู่</th><th class="num">ปิดแล้ว</th><th class="num">ชนะ</th><th class="num">ผลรวม R</th><th>อัปเดต</th></tr></thead>
-      <tbody>${tbl}</tbody></table></div>
-      <div class="hint pad-x" style="padding:8px 14px 12px">ทุกบัญชีเป็นเดโม่ · โรบอทส่งสถานะเมื่อเปิด/ปิดออเดอร์ และทุกคืน · TradingLab แสดงเฉพาะไม้ที่ปิดล่าสุดจากคอม (ดูทั้งหมดที่หน้า "สัญญาณ")</div></div>
-    ${rows.map(detail).join("")}
-    <div class="card" style="margin-top:12px"><div class="pad-x stack" style="padding:12px 14px;gap:8px"><b>🔑 token สำหรับพอร์ตส่วนตัว (IntradayLab · FourPort)</b>
-      <div class="hint">GitHub → Settings → Developer settings → Fine-grained tokens → Generate · Repository access: <b>intradaylab</b> และ <b>fourport</b> · Permissions → Contents: <b>Read-only</b> · token เก็บในเครื่องนี้ และส่งไปเครื่องอื่นแบบเข้ารหัสเมื่อเปิด "ซิงก์" ไว้</div>
-      <div class="row"><input class="inp mono" id="privTok" value="${esc(privToken())}" placeholder="github_pat_…" autocomplete="off" style="flex:1"><button class="btn sm primary" id="privSave">บันทึก</button></div></div></div>
-  </div>`;
-  $("#privSave").onclick = () => { local.set({ priv_token: $("#privTok").value.trim() }); for (const k in _privCache) delete _privCache[k]; toast("บันทึกแล้ว", 1400); renderAll(view); };
-  $$("[data-pf]", view).forEach((tr) => tr.onclick = () => { const el = $("#pf-" + tr.dataset.pf); if (el) el.scrollIntoView({ behavior: "smooth" }); });
 }
 async function renderPort(view) {
   const [sigs, syms, pc, killed, slip, book, health] = await Promise.all([api("/api/signals"), api("/api/symbols"), pcStatus(), ghLive("data/research/auto_off.json"),
@@ -2478,16 +2401,16 @@ async function boot() {
   lockPageZoom();
   const theme = store.get("theme", "dark");
   document.documentElement.dataset.theme = theme;
-  $("#refreshBtn").onclick = hardRefresh;
-  $("#themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; store.set("theme", t); navigate(); };
+  $("#menuBtn").onclick = openMenu;
   try {
     [S.symbols, S.strategies, S.settings] = await Promise.all([api("/api/symbols"), api("/api/strategies"), api("/api/settings")]);
     S.symbols = sortSyms(S.symbols);
     await loadHeld();
   } catch (e) { $("#view").innerHTML = `<div class="banner"><span class="ic">⚠️</span><div>${STATIC ? "โหลดข้อมูลไม่ได้" : "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้"}: ${esc(e.message)}</div></div>`; return; }
-  await refreshStatus();
   window.addEventListener("hashchange", navigate);
   navigate();
+  refreshStatus();
+  if (route() !== "p") { Pf.allAt = Date.now(); Pf.loadAll().then(renderStrip); }
   Sync.pull().then((changed) => { if (changed) { toast("โหลดการตั้งค่าจากเครื่องอื่นแล้ว", 1800); navigate(); } });
   if (STATIC) {  // the cloud build changes once an hour: check for a new web version / new data every 3 minutes and on return to the app
     checkUpdate(); setInterval(checkUpdate, 180000);
@@ -2499,7 +2422,7 @@ async function boot() {
     if (route() !== "signals" || document.hidden) return;
     const sigs = await api("/api/signals?limit=20");
     const n = sigs.filter((s) => s.outcome === "open" && s.user_status === "new" && new Date(s.valid_until) > new Date()).length;
-    if (n !== S.newCount) navigate();
+    if (n !== S.newCount) { S.newCount = n; navigate(); }
   }, 60000);
 }
 boot();

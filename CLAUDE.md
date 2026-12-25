@@ -83,6 +83,14 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   warns; data/cloud_state.json is committed by the bot so the static site knows the cloud's last scan; the web caches GitHub
   API reads 3 min (60 req/h limit). PC folder: D:\Backtest\TradingLab (bridge root D:\Backtest).
   Never help hide automation from a prop firm (The5ers needs written approval for automated trading).
+- NEW WEB APP (user, 25 Dec 2026, design 5 "พอร์ตอยู่บน"; replaces the icon rail, the `all` route and the old page order above):
+  `web/port.js` + `web/port.css` = strip of 8 portfolios (TL IL P1-P6, sparkline each, always visible) + route `#/p?pf=&tab=&sym=&tf=`
+  with 4 tabs (orders + live chart with entries / exits · calendar history · equity · tested systems with one dot per gate).
+  The older pages (chart, systems, lab, signals, port = health and risk, calc, settings, guide) open from the menu button.
+  DATA: `app/webfeed.py` (robot, every 60 s) force-moves the side branch `pc-live` (live.json quotes + positions, m15.json) and
+  writes data/pc_trades.csv on main; `app/web_table.py` -> site data/web_systems.json. IL / FP: status, trades and
+  report/web/*_systems.json of the PRIVATE repos, read in the browser with the user's token - never copy them to this public repo.
+  Test: `python -m tests.check_webfeed`.
 - Settings: `data/settings.json` = shared research config (committed). `data/local.json` = balance, ntfy topic, PIN, MT5 path (git-ignored). Never commit secrets.
 
 - ALL PORTFOLIOS PAGE (user, 13 Dec 2026): route `all` ("ทุกพอร์ต", nav group 2) = TL (pc_status) + IntradayLab + FourPort P1–P5.

@@ -11,7 +11,7 @@ import os
 import shutil
 from datetime import datetime, timezone
 
-from . import charts, data, research, scanner
+from . import charts, data, research, scanner, web_table
 from .charts import clean
 from .config import AI_NOTES, CLOUD, DATA_DIR, ROOT, SITE_DIR, SYMBOLS, load_settings, read_json
 from .strategies import STRATEGIES, public_list
@@ -140,9 +140,10 @@ def build(repo: str = "", chart_limit: int = 1200, full_sys: bool | None = None)
     web = ROOT / "web"
     shutil.copytree(web, SITE_DIR / "static")
     # version = hash of the web app itself (not the data): changes only when code / layout changes
-    version = hashlib.sha1(b"".join((web / f).read_bytes() for f in ("index.html", "app.js", "app.css"))).hexdigest()[:10]
+    version = hashlib.sha1(b"".join((web / f).read_bytes() for f in ("index.html", "app.js", "app.css", "port.js", "port.css"))).hexdigest()[:10]
     html = (web / "index.html").read_text(encoding="utf-8")
-    html = html.replace('static/app.css"', f'static/app.css?v={version}"').replace('static/app.js"', f'static/app.js?v={version}"')
+    for f in ("app.css", "port.css", "app.js", "port.js"):
+        html = html.replace(f'static/{f}"', f'static/{f}?v={version}"')
     html = html.replace('src="config.js"', f'src="config.js?t={int(datetime.now(timezone.utc).timestamp())}"')
     (SITE_DIR / "index.html").write_text(html, encoding="utf-8")
     shutil.copy(web / "manifest.webmanifest", SITE_DIR / "manifest.webmanifest")
@@ -190,6 +191,7 @@ def build(repo: str = "", chart_limit: int = 1200, full_sys: bool | None = None)
             except Exception as e:
                 log.warning("chart %s %s failed: %s", sym, tf, e)
     build_systems(d / "sys", lat, chart_limit, full=full_sys)
+    _dump(d / "web_systems.json", web_table.table(lat))   # every tested system, the "ระบบที่ทดสอบ" tab (last: it takes memory)
     log.info("site built -> %s", SITE_DIR)
 
 
