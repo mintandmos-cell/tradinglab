@@ -115,11 +115,14 @@ const Pf = {
     } else {
       if (!privToken()) return (Pf.data[k] = { k, locked: true, trades: [], pos: [] });
       const repo = k === "IL" ? PF_REPO.IL : PF_REPO.FP;
-      const paths = k === "IL" ? ["report/forward/IL_status.json", "report/forward_trades.csv"] : [`report/forward/${k}_status.json`, `report/forward/${k}_trades.csv`];
+      const paths = k === "IL" ? ["report/forward/IL_status.json", "report/forward_trades.csv", "report/forward_trades_broker.csv"] : [`report/forward/${k}_status.json`, `report/forward/${k}_trades.csv`];
       let got;
       try { got = await Promise.all(paths.map((p) => pfFile(repo, p))); } catch { Pf.tokenBad = true; return (Pf.data[k] = { k, locked: true, bad: true, trades: [], pos: [] }); }
       const st = pfJson(got[0]);
-      const trades = parseCsv(got[1]).map((x, i) => ({ id: k + i, t0: isoSec(x.opened_utc), t1: isoSec(x.closed_utc), sym: pfSym(x.symbol),
+      // closes read from the broker's own list (the robot missed them); each gives way once the robot has written that trade itself
+      const recs = parseCsv(got[1]), same = (a, b) => a.symbol === b.symbol && a.side === b.side && +a.lots === +b.lots && Math.abs(a.open - b.open) <= b.open * 2e-4;
+      const extra = parseCsv(got[2]).filter((b) => !recs.some((a) => same(a, b)));
+      const trades = recs.concat(extra).map((x, i) => ({ id: k + i, t0: isoSec(x.opened_utc), t1: isoSec(x.closed_utc), sym: pfSym(x.symbol),
         side: x.side === "1" || x.side === "BUY" ? "BUY" : "SELL", lots: +x.lots, open: +x.open, close: +x.close, net: +x.profit_usd || 0,
         swap: x.swap_usd ? +x.swap_usd : null, comm: x.commission_usd ? +x.commission_usd : null, r: x.r ? +x.r : null, risk: +x.risk_usd || null,
         reason: x.reason, tag: x.tag || (x.week ? "AI " + x.week.slice(5) : ""), sys: x.system || "" }));
