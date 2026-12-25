@@ -880,6 +880,12 @@ _single = None
 CODE_PATHS = ["app", "tools", "requirements.txt", "data/settings.json"]   # 23 Nov 2026: risk changes reach the PC
 
 
+def _order_due(st: dict) -> bool:
+    """An order that is being sent right now. One that only waits for its market to reopen ("next" set) does not count: it is
+    kept in the state file over a restart. 25 Dec 2026: a USDJPY signal waiting out Christmas held back every update."""
+    return any(not j.get("next") for j in st.get("pending", []))
+
+
 def _git(*args, timeout=120):
     import subprocess
     return subprocess.run(["git", *args], capture_output=True, text=True, timeout=timeout)
@@ -1059,7 +1065,7 @@ def main() -> None:
                 # remote updates (user's request 28 Oct 2026: Claude fixes the program while the user is away): when the
                 # program code on GitHub changed, exit with code 3 -> autotrade.bat pulls the new code and starts again.
                 # Checked between candles only (minute 20-50) and never with an order still waiting.
-                if 20 <= now.minute <= 50 and not st.get("pending") and time.time() - _upd["at"] > 300 \
+                if 20 <= now.minute <= 50 and not _order_due(st) and time.time() - _upd["at"] > 300 \
                         and time.time() > _upd["blocked"]:
                     _upd["at"] = time.time()
                     if code_update_available():
@@ -1075,7 +1081,7 @@ def main() -> None:
             # fix pushed to GitHub never arrived -> after an error, look for new code too (still between candles only)
             try:
                 now = pd.Timestamp.now(tz="UTC")
-                if 20 <= now.minute <= 50 and not st.get("pending") and time.time() - _upd["at"] > 300 \
+                if 20 <= now.minute <= 50 and not _order_due(st) and time.time() - _upd["at"] > 300 \
                         and time.time() > _upd["blocked"]:
                     _upd["at"] = time.time()
                     if code_update_available():
