@@ -305,6 +305,9 @@ def _seed_exness(sym: str) -> pd.DataFrame | None:
         q0 = jumpy_until(d)                              # old years stitched from sparse quotes: start after them
         if q0 is not None:
             d = d[d.index >= q0]
+        br = _bridge(sym)                                # bars between the export and the recent file (extend_history)
+        if br is not None and len(br):
+            d = pd.concat([d, br])
         rec = recent_exness(sym)                         # the PC's newest closed MT5 bars (published every hour)
         if rec is not None and len(rec):
             d = pd.concat([d, rec])
@@ -355,6 +358,63 @@ def recent_exness(sym: str) -> pd.DataFrame | None:
     except Exception as e:
         log.warning("recent Exness bars %s unreadable: %s", sym, e)
         return None
+
+
+# Audit 25 Dec 2026: the export (data/history_exness) is a snapshot of Nov 2026 and the recent file keeps only 1500 bars, so
+# from ~4 Jan 2027 (BTC / ETH; FX and metals weeks later) a growing hole would have opened between the two - in the charts,
+# the cloud scan and every later research. The bars about to drop out of the recent file are kept in a small bridge file.
+EXNESS_BRIDGE = HISTORY_DIR.parent / "exness" / "bridge"
+BRIDGE_OVERLAP = pd.Timedelta(days=20)
+
+
+def _bridge(sym: str) -> pd.DataFrame | None:
+    f = EXNESS_BRIDGE / f"{sym}_H1.csv.gz"
+    if not f.exists():
+        return None
+    d = pd.read_csv(f)
+    d.index = pd.to_datetime(d.pop("time"), utc=True)
+    return d[["open", "high", "low", "close", "volume"]].astype(float)
+
+
+def _export_end(sym: str) -> pd.Timestamp | None:
+    """Last complete bar of the export (its final bar was still forming)."""
+    f = EXNESS_DIR / f"{sym}_H1.csv.gz"
+    if not f.exists():
+        return None
+    t = pd.read_csv(f, usecols=["time"])["time"]
+    return pd.to_datetime(t.iloc[-2], utc=True) if len(t) > 1 else None
+
+
+def history_gap(sym: str) -> pd.Timedelta | None:
+    """Time without bars between export + bridge and the recent file (negative = they overlap; None = nothing to join)."""
+    end, rec, br = _export_end(sym), recent_exness(sym), _bridge(sym)
+    if end is None or rec is None or not len(rec):
+        return None
+    if br is not None and len(br):
+        end = max(end, br.index[-1])
+    return rec.index[0] - end
+
+
+def extend_history() -> list[str]:
+    """Cloud scan: copy the recent bars into the bridge file while they still overlap (< 20 days left, so each file is
+    rewritten every month or two, not hourly). Returns the symbols written."""
+    done = []
+    for sym in SYMBOLS:
+        try:
+            gap = history_gap(sym)
+            if gap is None or gap < -BRIDGE_OVERLAP:
+                continue
+            end, rec, br = _export_end(sym), recent_exness(sym), _bridge(sym)
+            d = _clean(pd.concat([x for x in (br, rec) if x is not None]))
+            d = d[d.index > end]                         # a newer export replaces what it covers
+            EXNESS_BRIDGE.mkdir(parents=True, exist_ok=True)
+            out = d.reset_index(names="time")
+            out["time"] = out["time"].dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            out.to_csv(EXNESS_BRIDGE / f"{sym}_H1.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+            done.append(sym)
+        except Exception as e:
+            log.warning("bridge %s: %s", sym, e)
+    return done
 
 
 def history_source(sym: str) -> str:

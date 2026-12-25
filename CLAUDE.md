@@ -227,6 +227,11 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   spread_ratio vs the tested spread of that UTC hour -> `spread_mult` (>= 10 fills/symbol, >= 50 total, > 1 only) scales
   spec spread in `symbol_spec`. Keep the news calendar filled (BLS/Fed schedules) — the intraday robot warns 45 days ahead.
 
+- AUDIT 25 Dec 2026 (user: check all code before the 1 Jan round; data/research/audit_2026-12-25.md): in-sample picks count only
+  trades CLOSED before the window ends (`walkforward.pick`); `data.extend_history` (every cloud scan) keeps the Exness bars
+  between the export and the PC's 1500-bar file in data/exness/bridge/{SYM}_H1.csv.gz (health check `history_gap`);
+  `autotrader._positions` raises `NoAnswer` when MT5 returns None - never treat None as "no positions".
+
 ## Layout
 - `app/data.py` — MT5 (broker-exact, when the terminal is running) else Yahoo (FX/futures proxies) / Binance.
   With the repo secret `TWELVE_DATA_KEY` (user's request 27 Oct 2026) the newest FX/gold H1 bars come from Twelve Data spot

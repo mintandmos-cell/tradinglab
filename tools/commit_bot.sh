@@ -7,6 +7,7 @@ for i in 1 2 3 4; do
   git fetch -q origin main
   python -m tools.merge_signals origin/main
   git add data/signals.json data/research; git add data/cloud_status.json 2>/dev/null || true
+  git add data/exness/bridge 2>/dev/null || true
   git checkout -- . 2>/dev/null || true     # drop other edits (pc_status.json copied from origin by the scan) so the rebase can run
   if ! git diff --cached --quiet; then git commit -q -m "${1:-cloud: update signals/research} [skip ci]"; fi
   if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then echo "nothing to push"; exit 0; fi
