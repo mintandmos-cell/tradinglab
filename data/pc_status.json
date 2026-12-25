@@ -8,10 +8,10 @@
    "USDCHF H1: newest closed bar is 10 h old (stale data)"
   ]
  },
- "time": "2026-12-25T08:00:58.004777+00:00",
+ "time": "2026-12-25T08:01:00.075475+00:00",
  "account": "DEMO",
  "balance": 10385.51,
- "equity": 10454.56,
+ "equity": 10454.61,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -52,8 +52,8 @@
    "price_open": 1439.35,
    "sl": 1603.92,
    "tp": 1290.82,
-   "price": 1576.11,
-   "profit": -13.67,
+   "price": 1575.62,
+   "profit": -13.62,
    "time": "2026-12-18T00:00:58+00:00"
   },
   {
