@@ -1,17 +1,17 @@
 {
- "last_scan_hour": "2026-12-25 07:00:00+00:00",
+ "last_scan_hour": "2026-12-25 08:00:00+00:00",
  "new_signals": [],
  "scan": {
   "checked": 35,
   "errors": [
-   "EURJPY H1: newest closed bar is 9 h old (stale data)",
-   "USDCHF H1: newest closed bar is 9 h old (stale data)"
+   "EURJPY H1: newest closed bar is 10 h old (stale data)",
+   "USDCHF H1: newest closed bar is 10 h old (stale data)"
   ]
  },
- "time": "2026-12-25T07:00:23.152954+00:00",
+ "time": "2026-12-25T08:00:58.004777+00:00",
  "account": "DEMO",
  "balance": 10385.51,
- "equity": 10454.86,
+ "equity": 10454.56,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -52,8 +52,8 @@
    "price_open": 1439.35,
    "sl": 1603.92,
    "tp": 1290.82,
-   "price": 1573.09,
-   "profit": -13.37,
+   "price": 1576.11,
+   "profit": -13.67,
    "time": "2026-12-18T00:00:58+00:00"
   },
   {
@@ -609,7 +609,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-25T06:01:01.650063+00:00",
+  "time": "2026-12-25T07:01:39.762861+00:00",
   "symbols": 41,
   "ok": true
  },
