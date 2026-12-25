@@ -1,10 +1,10 @@
 {
- "last_scan": "2026-12-25T13:23:44.346555+00:00",
+ "last_scan": "2026-12-25T14:04:14.009624+00:00",
  "research_error": "",
  "last_error": null,
  "new_signals": 0,
  "checked": 35,
  "errors": [
-  "USDCHF H1: newest closed bar is 5 h old (stale data)"
+  "USDCHF H1: newest closed bar is 6 h old (stale data)"
  ]
 }
