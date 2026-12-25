@@ -1,14 +1,14 @@
 {
- "last_scan_hour": "2026-12-25 17:00:00+00:00",
+ "last_scan_hour": "2026-12-25 18:00:00+00:00",
  "new_signals": [],
  "scan": {
   "checked": 35,
   "errors": [
-   "EURJPY H1: newest closed bar is 19 h old (stale data)",
-   "USDCHF H1: newest closed bar is 19 h old (stale data)"
+   "EURJPY H1: newest closed bar is 20 h old (stale data)",
+   "USDCHF H1: newest closed bar is 20 h old (stale data)"
   ]
  },
- "time": "2026-12-25T17:00:30.203244+00:00",
+ "time": "2026-12-25T18:00:46.867158+00:00",
  "account": "DEMO",
  "balance": 10368.86,
  "equity": 10451.58,
@@ -595,7 +595,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-25T16:01:34.176082+00:00",
+  "time": "2026-12-25T17:00:58.378682+00:00",
   "symbols": 41,
   "ok": true
  },
