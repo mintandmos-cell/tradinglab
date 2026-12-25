@@ -88,7 +88,7 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   with 4 tabs (orders + live chart with entries / exits · calendar history · equity · tested systems with one dot per gate).
   The 4 tabs are ONE icon bar in the shell (`#ptabs`, `renderTabs`): left rail on iPad / computer, row under the strip on a phone;
   user, 25 Dec: tabs never move between pages - never put them back inside a page. M15 button is off until the robot's candles exist.
-  NAVIGATION (user, 25 Dec 2026, later): every page sits in the ONE left rail (`renderTabs`): ภาพรวม (route `home`, all portfolios) · the 4 tabs ·
+  NAVIGATION (user, 25 Dec 2026, later): every page sits in the ONE left rail (`renderTabs`): ภาพรวม (route `home`, all portfolios) · วิเคราะห์ (route `rank`, 25 Dec: ranking by market / TF / system … in `Rk` of port.js; closed trades and exam results never mixed; every grouping must sum to the closed-trade total) · the 4 tabs ·
   signals / health / calc · guide / settings / reload; phone = 5 icons + "เพิ่มเติม" (`openMore`). No menu button elsewhere. chart / systems / lab are
   reached only from a TL system's popup (`pfSystemSheet`), back with `#tbBack`. Long pages are split with `subTabs`, never stacked.
   FIT TO SCREEN (user): nothing scrolls the document; order / history / equity / overview fill the screen, only long lists scroll inside. Check 1180x820,
