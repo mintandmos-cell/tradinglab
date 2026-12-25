@@ -151,5 +151,6 @@
    416700090,
    416737422
   ]
- }
+ },
+ "away": {"from": "2026-12-28T12:00:00Z", "to": "2027-01-04T17:00:00Z", "_note": "user 25 Dec 2026: the PC is off 29 Dec - 4 Jan (Bangkok). No NEW positions in this span (nobody could close them by rule); open ones keep their SL / TP and exit rules while the PC runs"}
 }
