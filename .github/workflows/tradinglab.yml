@@ -146,7 +146,8 @@ jobs:
           key: prices-${{ github.run_id }}-research
           restore-keys: prices-
       - name: Research ${{ matrix.symbol }} ${{ matrix.chunk }}
-        run: python -m app.cloud part ${{ matrix.symbol }} ALL ${{ matrix.chunk }}
+        # one retry: a single failed part (runner hiccup) stops the merge of all 246 jobs (audit 25 Dec 2026)
+        run: python -m app.cloud part ${{ matrix.symbol }} ALL ${{ matrix.chunk }} || (sleep 60 && python -m app.cloud part ${{ matrix.symbol }} ALL ${{ matrix.chunk }})
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.symbol }}-${{ strategy.job-index }}

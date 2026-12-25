@@ -51,6 +51,7 @@ def backtest_combos(df: pd.DataFrame, strategy_id: str, spec: dict, tf: str, com
         runs.append({
             "params": p, "trades": tr,
             "t": pd.DatetimeIndex([x["entry_time"] for x in tr]) if tr else pd.DatetimeIndex([], tz="UTC"),
+            "x": pd.DatetimeIndex([x["exit_time"] for x in tr]) if tr else pd.DatetimeIndex([], tz="UTC"),
             "r": np.array([x["r"] for x in tr], float),
         })
     return runs
@@ -94,7 +95,8 @@ def walk_forward(df: pd.DataFrame, strategy_id: str, spec: dict, tf: str, cfg: d
     def pick(a, b, prev=None):
         raw, valid = [], []
         for rr in runs:
-            x = rr["r"][(rr["t"] >= a) & (rr["t"] < b)]
+            # audit 25 Dec 2026: a trade still open at b has no result yet on that day - it may not help the choice
+            x = rr["r"][(rr["t"] >= a) & (rr["t"] < b) & (rr["x"] < b)]
             t = _tstat(x) if len(x) >= 3 else -np.inf
             raw.append(t if np.isfinite(t) else 0.0)
             valid.append(len(x) >= min_tr and x.mean() > 0 and np.isfinite(t))
@@ -119,7 +121,7 @@ def walk_forward(df: pd.DataFrame, strategy_id: str, spec: dict, tf: str, cfg: d
             fold.update(params=None, is_trades=0, is_exp=None, oos_trades=0, oos_r=0.0, oos_exp=None)
         else:
             rr = runs[best]
-            mi = (rr["t"] >= is_start) & (rr["t"] < is_end)
+            mi = (rr["t"] >= is_start) & (rr["t"] < is_end) & (rr["x"] < is_end)
             mo = (rr["t"] >= is_end) & (rr["t"] < oos_end)
             x_is, x_oos = rr["r"][mi], rr["r"][mo]
             is_rates.append(x_is.sum() / max(1.0, (is_end - is_start).days / 30.44))

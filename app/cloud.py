@@ -141,6 +141,13 @@ def main(mode: str, *args: str) -> int:
         research.run_all()
     if mode in ("scan", "research"):
         _sync_remote()
+        try:                     # before the oldest Exness bars drop out of the PC's 1500-bar file (audit 25 Dec 2026)
+            from . import data
+            wrote = data.extend_history()
+            if wrote:
+                log.info("bridge bars saved: %s", ", ".join(wrote))
+        except Exception:
+            log.exception("extend_history failed")
         new = scanner.scan_once()
         write_json(export.CLOUD_STATE, {"last_scan": datetime.now(timezone.utc).isoformat(), "research_error": research_error,
                                         "last_error": scanner.STATE.get("last_error"), "new_signals": len(new),

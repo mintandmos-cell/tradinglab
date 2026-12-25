@@ -6,6 +6,7 @@ Checks
   pc_offline       the PC missed an hourly scan (heartbeat older than 70 min): power cut / PC down — urgent push,
                    repeated every 6 h while it lasts, and a "back online" push when the heartbeat returns
   bars_stale       the PC is online but has not uploaded its Exness bars for > 4 h (chart / cloud fall back to free feeds)
+  history_gap      days are missing between the exported history and the recent Exness bars
   untracked        an open signal whose candle cannot be found any more (forward tracking would never close it)
   robot_orphan     an MT5 position of the robot whose signal is already closed
   robot_missing    an ACTIVE signal (not capped) that the robot should hold but MT5 has no position for, 2+ hours on
@@ -76,6 +77,19 @@ def checks(now: datetime | None = None) -> tuple[list[dict], list[str]]:
         if bars_h > 4:
             probs.append(_p("bars_stale", f"คอมส่งแท่ง Exness ขึ้นเว็บไม่สำเร็จมา {bars_h:.0f} ชม. ทั้งที่คอมออนไลน์ — "
                                           f"กราฟ/คลาวด์ใช้แหล่งฟรีแทนชั่วคราว (การเทรดใน MT5 ไม่กระทบ)"))
+
+    # a hole between the exported history and the recent bars (audit 25 Dec 2026; data.extend_history closes it in time)
+    done.append("history_gap")
+    holes = []
+    for sym in SYMBOLS:
+        try:
+            g = data.history_gap(sym)
+            if g is not None and g > pd.Timedelta(days=5):
+                holes.append(f"{sym} {g.days} วัน")
+        except Exception as e:
+            log.warning("history gap %s: %s", sym, e)
+    if holes:
+        probs.append(_p("history_gap", f"ราคาย้อนหลังขาดช่วง {len(holes)} สินทรัพย์: {', '.join(holes[:5])} — ต้องให้คอมส่งออกราคาใหม่ก่อนวิจัย"))
 
     # open signals whose candle grid no longer matches (tracking would stop)
     done.append("untracked")

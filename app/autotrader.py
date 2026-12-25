@@ -119,8 +119,15 @@ def _tag(sid: str, tf: str) -> str:
     return f"TL{STRATEGIES[sid]['no'] if sid in STRATEGIES else sid}-{tf}"
 
 
+class NoAnswer(RuntimeError):
+    """MT5 did not return the open positions - never the same as "no positions" (audit 25 Dec 2026: double entries)."""
+
+
 def _positions(c: dict) -> list:
-    return [p for p in (_mt5().positions_get() or []) if p.magic == c["magic"]]
+    raw = _mt5().positions_get()
+    if raw is None:
+        raise NoAnswer(f"positions_get: {_mt5().last_error()}")
+    return [p for p in raw if p.magic == c["magic"]]
 
 
 def _filling(info) -> int:
@@ -393,11 +400,16 @@ def watch_positions(c: dict, st: dict, force: bool = False) -> None:
 
 
 def publish_status(c: dict, st: dict, **extra) -> bool:
+    try:
+        held = _positions(c)
+    except NoAnswer as e:                        # never publish an empty list that is not true
+        _log("positions_unavailable", msg=str(e))
+        return False
     a = _mt5().account_info()
     status = {**st.get("status", {}), **extra, "time": datetime.now(timezone.utc).isoformat(), "account": _kind(),
               "balance": getattr(a, "balance", None), "equity": getattr(a, "equity", None),
               "start_balance": st.get("start_balance"),
-              "positions": [_pos_row(st, p) for p in _positions(c)], "closed": st.get("closed", [])[:15],
+              "positions": [_pos_row(st, p) for p in held], "closed": st.get("closed", [])[:15],
               "fills": st.get("fills", [])[:40], "swap_watch": st.get("swap_watch"),
               "bars_published": st.get("bars_published")}
     if _SKIPS:                                   # keep the last 40 deliberate skips, also across restarts
@@ -523,7 +535,12 @@ def trail_positions(c: dict, st: dict) -> int:
     mt5 = _mt5()
     moved = 0
     sigs = {x["id"]: x for x in scanner.load_signals()}
-    for p in _positions(c):
+    try:
+        held = _positions(c)
+    except NoAnswer as e:
+        _log("positions_unavailable", msg=str(e))
+        return 0
+    for p in held:
         sig = sigs.get(_signal_of(st, p) or "")
         if not sig or not sig.get("trail_dist") or sig.get("stop_now") is None or sig.get("outcome") != "open":
             continue
@@ -557,7 +574,12 @@ def sync_exits(c: dict, st: dict) -> None:
     reason "Rev") is closed too - normally the reverse signal itself closes it, this catches the cases where no new
     entry was made (reverse skipped by the cap, or the position came from a cloud signal the PC's backtest never held)."""
     sigs = {x["id"]: x for x in scanner.load_signals()}
-    for p in _positions(c):
+    try:
+        held = _positions(c)
+    except NoAnswer as e:
+        _log("positions_unavailable", msg=str(e))
+        return
+    for p in held:
         sig = sigs.get(_signal_of(st, p) or "")
         if sig and sig.get("outcome") != "open" and sig.get("exit_reason") == "Rev":
             _close(c, p, "ระบบออกด้วยสัญญาณกลับทิศ")
@@ -814,7 +836,11 @@ def cycle(c: dict, st: dict, new_bar: bool) -> None:
         if time.time() < job.get("next", 0):                # waiting for the market to open again
             keep.append(job)
             continue
-        res = execute(c, s, float(a.balance))
+        try:
+            res = execute(c, s, float(a.balance))
+        except NoAnswer as e:
+            _log("positions_unavailable", signal=s["id"], msg=str(e))
+            res = "retry"
         if res == "done":
             _mark_done(st, s["id"])
         elif res == "closed":
