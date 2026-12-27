@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-27T22:00:14.075230+00:00",
+ "time": "2026-12-27T22:05:32.408050+00:00",
  "account": "DEMO",
  "balance": 10368.86,
- "equity": 10451.58,
+ "equity": 10450.67,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -50,7 +50,7 @@
    "sl": 26205.7,
    "tp": null,
    "price": 26399.8,
-   "profit": 45.94,
+   "profit": 45.9,
    "time": "2026-12-21T12:01:20+00:00"
   },
   {
@@ -80,6 +80,20 @@
    "price": 105.414,
    "profit": 5.16,
    "time": "2026-12-23T20:01:25+00:00"
+  },
+  {
+   "ticket": 3143664868,
+   "symbol": "USDJPY",
+   "system": "TL676-D1",
+   "signal_id": "USDJPY-D1-vb_nr_m3-1797984000",
+   "side": "BUY",
+   "lots": 0.01,
+   "price_open": 161.973,
+   "sl": 160.782,
+   "tp": null,
+   "price": 161.833,
+   "profit": -0.87,
+   "time": "2026-12-27T22:05:15+00:00"
   }
  ],
  "closed": [
@@ -280,6 +294,21 @@
   }
  ],
  "fills": [
+  {
+   "time": "2026-12-27T22:05:16.013489+00:00",
+   "signal": "USDJPY-D1-vb_nr_m3-1797984000",
+   "symbol": "USDJPY",
+   "tf": "D1",
+   "status": "TRIAL",
+   "side": "BUY",
+   "asked": 161.973,
+   "fill": 161.973,
+   "signal_entry": 161.816,
+   "slip_pts": 0.0,
+   "spread_pts": 140.0,
+   "drift_r": 0.152,
+   "delay_s": 338716
+  },
   {
    "time": "2026-12-23T20:01:25.901757+00:00",
    "signal": "AUDJPY-H4-vb_dq_calm-1798041600",
@@ -592,7 +621,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-27T21:01:31.145269+00:00",
+  "time": "2026-12-27T22:00:57.531148+00:00",
   "symbols": 41,
   "ok": true
  },
