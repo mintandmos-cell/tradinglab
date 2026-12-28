@@ -223,7 +223,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 433.41,
-  "stop_now": 27699.13
+  "stop_now": 27706.87
  },
  {
   "id": "JP225-H4-mo_acc_year-1797912000",
@@ -795,7 +795,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 901.79,
-  "stop_now": 27230.75
+  "stop_now": 27238.49
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1797494400",
