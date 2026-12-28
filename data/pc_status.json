@@ -1,16 +1,14 @@
 {
- "last_scan_hour": "2026-12-28 04:00:00+00:00",
- "new_signals": [
-  "USDJPY-H4-vb_sqz_m3-1798416000"
- ],
+ "last_scan_hour": "2026-12-28 05:00:00+00:00",
+ "new_signals": [],
  "scan": {
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-28T04:00:14.333406+00:00",
+ "time": "2026-12-28T05:00:22.450141+00:00",
  "account": "DEMO",
  "balance": 10368.89,
- "equity": 10440.27,
+ "equity": 10437.43,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -23,8 +21,8 @@
    "price_open": 60136.4,
    "sl": 58496.7,
    "tp": 62637.2,
-   "price": 60170.4,
-   "profit": 0.63,
+   "price": 60064.9,
+   "profit": -1.33,
    "swap": 0.0,
    "time": "2026-12-17T12:00:56+00:00"
   },
@@ -38,8 +36,8 @@
    "price_open": 0.93112,
    "sl": 0.93664,
    "tp": 0.92215,
-   "price": 0.93234,
-   "profit": -1.7,
+   "price": 0.93269,
+   "profit": -2.19,
    "swap": 0.0,
    "time": "2026-12-17T20:01:53+00:00"
   },
@@ -53,8 +51,8 @@
    "price_open": 25786.6,
    "sl": 26205.7,
    "tp": null,
-   "price": 26410.6,
-   "profit": 46.65,
+   "price": 26409.4,
+   "profit": 46.59,
    "swap": 0.0,
    "time": "2026-12-21T12:01:20+00:00"
   },
@@ -68,8 +66,8 @@
    "price_open": 27480.81,
    "sl": 27706.87,
    "tp": null,
-   "price": 27893.54,
-   "profit": 20.64,
+   "price": 27853.29,
+   "profit": 18.62,
    "swap": 0.0,
    "time": "2026-12-22T20:01:48+00:00"
   },
@@ -83,8 +81,8 @@
    "price_open": 105.205,
    "sl": 104.865,
    "tp": null,
-   "price": 105.343,
-   "profit": 3.4,
+   "price": 105.419,
+   "profit": 5.28,
    "swap": 0.0,
    "time": "2026-12-23T20:01:25+00:00"
   },
@@ -98,8 +96,8 @@
    "price_open": 161.973,
    "sl": 160.782,
    "tp": null,
-   "price": 162.259,
-   "profit": 1.76,
+   "price": 162.228,
+   "profit": 1.57,
    "swap": 0.0,
    "time": "2026-12-27T22:05:15+00:00"
   }
@@ -629,11 +627,17 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-28T03:01:35.107430+00:00",
+  "time": "2026-12-28T04:00:42.788883+00:00",
   "symbols": 41,
   "ok": true
  },
  "skipped": [
+  {
+   "signal_id": "USDJPY-H4-vb_sqz_m3-1798416000",
+   "symbol": "USDJPY",
+   "time": "2026-12-28T04:00:42.791891+00:00",
+   "reason": "\u0e1e\u0e31\u0e01\u0e40\u0e1b\u0e34\u0e14\u0e44\u0e21\u0e49\u0e43\u0e2b\u0e21\u0e48: \u0e0a\u0e48\u0e27\u0e07\u0e1b\u0e34\u0e14\u0e04\u0e2d\u0e21"
+  },
   {
    "signal_id": "US500-D1-mr_rsi2_m3-1797811200",
    "symbol": "US500",
