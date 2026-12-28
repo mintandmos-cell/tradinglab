@@ -1,16 +1,14 @@
 {
- "last_scan_hour": "2026-12-28 08:00:00+00:00",
- "new_signals": [
-  "CHFJPY-H4-mr_crsi_year-1798430400"
- ],
+ "last_scan_hour": "2026-12-28 09:00:00+00:00",
+ "new_signals": [],
  "scan": {
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-28T08:00:19.949366+00:00",
+ "time": "2026-12-28T09:00:31.500969+00:00",
  "account": "DEMO",
  "balance": 10380.19,
- "equity": 10430.99,
+ "equity": 10441.94,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -23,8 +21,8 @@
    "price_open": 60136.4,
    "sl": 58496.7,
    "tp": 62637.2,
-   "price": 59743.3,
-   "profit": -7.25,
+   "price": 59987.3,
+   "profit": -2.74,
    "swap": 0.0,
    "time": "2026-12-17T12:00:56+00:00"
   },
@@ -38,8 +36,8 @@
    "price_open": 0.93112,
    "sl": 0.93664,
    "tp": 0.92215,
-   "price": 0.93109,
-   "profit": 0.04,
+   "price": 0.93209,
+   "profit": -1.35,
    "swap": 0.0,
    "time": "2026-12-17T20:01:53+00:00"
   },
@@ -53,8 +51,8 @@
    "price_open": 25786.6,
    "sl": 26205.7,
    "tp": null,
-   "price": 26406.8,
-   "profit": 46.35,
+   "price": 26439.9,
+   "profit": 48.8,
    "swap": 0.0,
    "time": "2026-12-21T12:01:20+00:00"
   },
@@ -68,8 +66,8 @@
    "price_open": 105.205,
    "sl": 104.865,
    "tp": null,
-   "price": 105.5,
-   "profit": 7.25,
+   "price": 105.678,
+   "profit": 11.62,
    "swap": 0.0,
    "time": "2026-12-23T20:01:25+00:00"
   },
@@ -83,8 +81,8 @@
    "price_open": 161.973,
    "sl": 160.782,
    "tp": null,
-   "price": 162.69,
-   "profit": 4.41,
+   "price": 162.856,
+   "profit": 5.42,
    "swap": 0.0,
    "time": "2026-12-27T22:05:15+00:00"
   }
@@ -614,11 +612,17 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-28T07:01:41.541795+00:00",
+  "time": "2026-12-28T08:00:32.998485+00:00",
   "symbols": 41,
   "ok": true
  },
  "skipped": [
+  {
+   "signal_id": "CHFJPY-H4-mr_crsi_year-1798430400",
+   "symbol": "CHFJPY",
+   "time": "2026-12-28T08:00:33.001626+00:00",
+   "reason": "\u0e1e\u0e31\u0e01\u0e40\u0e1b\u0e34\u0e14\u0e44\u0e21\u0e49\u0e43\u0e2b\u0e21\u0e48: \u0e0a\u0e48\u0e27\u0e07\u0e1b\u0e34\u0e14\u0e04\u0e2d\u0e21"
+  },
   {
    "signal_id": "USDJPY-H4-vb_sqz_m3-1798416000",
    "symbol": "USDJPY",
