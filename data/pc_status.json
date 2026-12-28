@@ -5,10 +5,10 @@
   "checked": 35,
   "errors": []
  },
- "time": "2026-12-28T07:00:49.894355+00:00",
+ "time": "2026-12-28T07:19:09.531977+00:00",
  "account": "DEMO",
- "balance": 10368.89,
- "equity": 10442.09,
+ "balance": 10380.19,
+ "equity": 10426.96,
  "start_balance": 10417.0,
  "positions": [
   {
@@ -21,8 +21,8 @@
    "price_open": 60136.4,
    "sl": 58496.7,
    "tp": 62637.2,
-   "price": 60029.9,
-   "profit": -1.97,
+   "price": 59695.4,
+   "profit": -8.14,
    "swap": 0.0,
    "time": "2026-12-17T12:00:56+00:00"
   },
@@ -36,8 +36,8 @@
    "price_open": 0.93112,
    "sl": 0.93664,
    "tp": 0.92215,
-   "price": 0.93144,
-   "profit": -0.45,
+   "price": 0.9303,
+   "profit": 1.14,
    "swap": 0.0,
    "time": "2026-12-17T20:01:53+00:00"
   },
@@ -51,25 +51,10 @@
    "price_open": 25786.6,
    "sl": 26205.7,
    "tp": null,
-   "price": 26412.6,
-   "profit": 46.85,
+   "price": 26424.6,
+   "profit": 47.7,
    "swap": 0.0,
    "time": "2026-12-21T12:01:20+00:00"
-  },
-  {
-   "ticket": 3122551702,
-   "symbol": "USTEC",
-   "system": "TL404-H4",
-   "signal_id": "NAS100-H4-mr_pin_st-1797955200",
-   "side": "BUY",
-   "lots": 0.05,
-   "price_open": 27480.81,
-   "sl": 27706.87,
-   "tp": null,
-   "price": 27824.53,
-   "profit": 17.19,
-   "swap": 0.0,
-   "time": "2026-12-22T20:01:48+00:00"
   },
   {
    "ticket": 3130118019,
@@ -81,8 +66,8 @@
    "price_open": 105.205,
    "sl": 104.865,
    "tp": null,
-   "price": 105.534,
-   "profit": 8.1,
+   "price": 105.327,
+   "profit": 3.0,
    "swap": 0.0,
    "time": "2026-12-23T20:01:25+00:00"
   },
@@ -96,13 +81,26 @@
    "price_open": 161.973,
    "sl": 160.782,
    "tp": null,
-   "price": 162.538,
-   "profit": 3.48,
+   "price": 162.472,
+   "profit": 3.07,
    "swap": 0.0,
    "time": "2026-12-27T22:05:15+00:00"
   }
  ],
  "closed": [
+  {
+   "ticket": 3122551702,
+   "signal_id": "NAS100-H4-mr_pin_st-1797955200",
+   "time": "2026-12-28T07:19:08.157830+00:00",
+   "symbol": "USTEC",
+   "system": "TL404-H4",
+   "side": "BUY",
+   "lots": 0.05,
+   "price_open": 27480.81,
+   "price": 27706.87,
+   "reason": "SL",
+   "profit": 11.3
+  },
   {
    "ticket": 3095803233,
    "signal_id": "ETHUSD-D1-mr_touch_adx-1797465600",
@@ -284,19 +282,6 @@
    "price": 25022.7,
    "reason": "SL",
    "profit": -19.28
-  },
-  {
-   "ticket": 3065745105,
-   "signal_id": "ETHUSD-H4-pa_out_calm-1797235200",
-   "time": "2026-12-15T13:01:19.406265+00:00",
-   "symbol": "ETHUSD",
-   "system": "TL836-H4",
-   "side": "SELL",
-   "lots": 0.2,
-   "price_open": 1448.07,
-   "price": 1401.21,
-   "reason": "\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e1b\u0e34\u0e14",
-   "profit": 9.37
   }
  ],
  "fills": [
@@ -627,7 +612,7 @@
   ]
  },
  "bars_published": {
-  "time": "2026-12-28T06:01:54.430108+00:00",
+  "time": "2026-12-28T07:01:41.541795+00:00",
   "symbols": 41,
   "ok": true
  },
