@@ -109,7 +109,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.193,
-  "stop_now": 189.058
+  "stop_now": 189.028
  },
  {
   "id": "USDJPY-H4-vb_sqz_m3-1798416000",
@@ -681,7 +681,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 261.55,
-  "stop_now": 26225.85
+  "stop_now": 26229.86
  },
  {
   "id": "HK50-H4-ssl_channel-1797796800",
