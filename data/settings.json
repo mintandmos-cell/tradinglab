@@ -152,5 +152,5 @@
    416737422
   ]
  },
- "away": {"from": "2026-12-28T12:00:00Z", "to": "2027-01-04T17:00:00Z", "_note": "user 25 Dec 2026: the PC is off 29 Dec - 4 Jan (Bangkok). No NEW positions in this span (nobody could close them by rule); open ones keep their SL / TP and exit rules while the PC runs"}
+ "away": {"from": "2026-12-28T04:00:00Z", "to": "2027-01-04T17:00:00Z", "_note": "user 25 Dec 2026: the PC is off 29 Dec - 4 Jan (Bangkok); 28 Dec: off already from 28 Dec ~16:00 Bangkok, so the pause starts 11:00. No NEW positions in this span (nobody could close them by rule); open ones keep their SL / TP and exit rules while the PC runs"}
 }
