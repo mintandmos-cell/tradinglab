@@ -221,7 +221,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.193,
-  "stop_now": 189.028
+  "stop_now": 188.985
  },
  {
   "id": "USDJPY-H4-vb_sqz_m3-1798416000",
@@ -1079,7 +1079,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 901.79,
-  "stop_now": 27319.03
+  "stop_now": 27322.77
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1797494400",
