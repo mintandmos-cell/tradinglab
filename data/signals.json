@@ -165,7 +165,7 @@
   "origin": "cloud",
   "cluster": "world_equity",
   "trail_dist": 1024.74,
-  "stop_now": 61267.83
+  "stop_now": 61011.64
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1798430400",
@@ -1079,7 +1079,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 901.79,
-  "stop_now": 27296.06
+  "stop_now": 27318.61
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1797494400",
