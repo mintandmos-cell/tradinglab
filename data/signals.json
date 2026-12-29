@@ -793,7 +793,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 261.55,
-  "stop_now": 26299.54
+  "stop_now": 26301.01
  },
  {
   "id": "HK50-H4-ssl_channel-1797796800",
@@ -1081,7 +1081,7 @@
   "origin": "pc",
   "cluster": "us_equity",
   "trail_dist": 901.79,
-  "stop_now": 27322.35
+  "stop_now": 27322.77
  },
  {
   "id": "CHFJPY-H4-mr_crsi_year-1797494400",
