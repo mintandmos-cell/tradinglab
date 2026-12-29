@@ -793,7 +793,7 @@
   "origin": "pc",
   "cluster": "world_equity",
   "trail_dist": 261.55,
-  "stop_now": 26231.05
+  "stop_now": 26294.17
  },
  {
   "id": "HK50-H4-ssl_channel-1797796800",
@@ -1015,15 +1015,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5",
   "cost_r": 0.04,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-29T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "pc",
   "cluster": "aud_cross",
   "trail_dist": null,
-  "stop_now": 0.93664
+  "stop_now": 0.93664,
+  "exit_reason": "SL",
+  "exit_price": 0.93664
  },
  {
   "id": "NAS100-H4-pa_maru_range-1797523200",
