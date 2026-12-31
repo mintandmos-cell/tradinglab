@@ -98,6 +98,12 @@ walk-forward, robustness tests and Monte Carlo, long and short (exits: see below
   writes data/pc_trades.csv on main (rebuilt 25 Dec 2026 from the git history of pc_status.json until the robot writes its own); `app/web_table.py` -> site data/web_systems.json. IL / FP: status, trades and
   report/web/*_systems.json of the PRIVATE repos, read in the browser with the user's token - never copy them to this public repo.
   Test: `python -m tests.check_webfeed`.
+- SYSTEM CHART (user, 31 Dec 2026): a tap on a row of tab "ระบบ" opens that system on its market / TF (`#/p?pf=&tab=systems&sys=&sym=&tf=`, `pfSystemChart`)
+  with its indicators and its BACKTEST entries / exits (past + running); the normal chart (tab 1) shows only REAL MT5 trades - never mix them. Too many
+  systems to prepare, so `web/sysrun.js` (Pyodide module worker) + `web/sysrun.py` run the repos' own strategy code in the browser; IL / FP code and params
+  are read with the user's token and stay there. `Trace` records the indicator calls. IL / FP params = `params` + row field 14 of report/web/*_systems.json.
+  M5 candles: `.github/workflows/bars-m5.yml` -> side branch `bars-m5` (Yahoo / Binance moved onto the Exness level, display only, never for signals).
+  A new file a strategy needs must be added to `SYS_FILES` in port.js.
 - Settings: `data/settings.json` = shared research config (committed). `data/local.json` = balance, ntfy topic, PIN, MT5 path (git-ignored). Never commit secrets.
 
 - ALL PORTFOLIOS PAGE (user, 13 Dec 2026): route `all` ("ทุกพอร์ต", nav group 2) = TL (pc_status) + IntradayLab + FourPort P1–P5.
