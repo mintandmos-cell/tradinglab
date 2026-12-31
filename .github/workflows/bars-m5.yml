@@ -1,0 +1,39 @@
+name: Bars M5
+
+# 5-minute candles for the system chart of the web app (display only): .github/scripts/bars_m5.py -> side branch `bars-m5`,
+# always one parentless commit, so the history of the repo does not grow. Nothing here touches signals, research or the robots.
+
+on:
+  schedule:
+    - cron: "38 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-smbzrr]
+    paths: [".github/scripts/bars_m5.py", ".github/workflows/bars-m5.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bars-m5
+  cancel-in-progress: true
+
+jobs:
+  bars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas yfinance
+      - run: python .github/scripts/bars_m5.py
+      - name: Publish to the side branch
+        run: |
+          cd out
+          git init -q -b bars-m5
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "M5 bars $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" bars-m5
