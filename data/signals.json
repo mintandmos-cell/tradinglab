@@ -45,15 +45,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5 (แท่งที่ใหม่กว่านั้น: yahoo)",
   "cost_r": 0.048,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2026-12-31T08:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "cloud",
   "cluster": "jpy_cross",
   "trail_dist": null,
-  "stop_now": 172.262
+  "stop_now": 172.262,
+  "exit_reason": "SL",
+  "exit_price": 172.262
  },
  {
   "id": "EURJPY-H1-mo_m121_gold-1798664400",
@@ -559,7 +561,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.193,
-  "stop_now": 187.472
+  "stop_now": 187.361
  },
  {
   "id": "USDJPY-H4-vb_sqz_m3-1798416000",
