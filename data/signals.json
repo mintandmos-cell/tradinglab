@@ -215,15 +215,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5 (แท่งที่ใหม่กว่านั้น: binance)",
   "cost_r": 0.05,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "win",
+  "outcome_r": 0.845,
+  "exit_time": "2026-12-31T16:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "cloud",
   "cluster": "crypto",
   "trail_dist": 81.8,
-  "stop_now": 1576.42
+  "stop_now": 1576.42,
+  "exit_reason": "Rev",
+  "exit_price": 1607.98
  },
  {
   "id": "AUDCAD-H4-mr_stoch_raw-1798588800",
@@ -335,7 +337,7 @@
   "origin": "cloud",
   "cluster": "us_equity",
   "trail_dist": 560.54,
-  "stop_now": 27972.94
+  "stop_now": 27790.77
  },
  {
   "id": "XAUUSD-H4-pa_sold_m3-1798560000",
