@@ -6,6 +6,7 @@ The strategy code that runs here is the research's own code, unchanged: the work
 systems that only return a signal, every indicator call of the strategy is recorded on its way through (class Trace).
 Viewing never changes a live system. Python and numpy / pandas only; numba is replaced by plain Python.
 """
+import importlib
 import json
 import sys
 import types
@@ -163,6 +164,13 @@ class Trace:
             if src is not None and self.near(src) and self.near(v):
                 self.add("over", name, MA[name] + p, [("", parts[0])])
             else:
+                two = [c for c in self.calls if c["fn"] == name and c["kind"] == "over"][-2:]
+                if src is not None and len(two) == 2:                      # the gap of two averages and its own average = MACD
+                    k = np.isfinite(src)
+                    if k.sum() > 5 and np.allclose(src[k], (two[0]["series"][0][1] - two[1]["series"][0][1])[k], rtol=1e-6):
+                        nm = "MACD " + "/".join(c["name"].split()[-1] for c in two) + "/" + (nums[0] if nums else "")
+                        self.add("osc", "macd", nm, [("MACD", a[0]), ("Signal", parts[0])])
+                        return
                 self.add("osc", name, "ค่าที่ระบบใช้ กับ " + MA[name] + p, [("ค่า", a[0] if src is not None else None), (MA[name] + p, parts[0])])
             return
         if name in OVER:
@@ -314,7 +322,7 @@ def legs(q, d, engine_run, bid_ask, a, spot_fee=None):
             sl_end = sl
         z = {"entry_time": int(t[e]), "dir": s, "entry": entry, "sl": sl, "tp": tp}
         if not done:
-            return {**z, "sl": sl_end}
+            return {**z, "sl": sl_end, "dist": dist}
         gone = (px - sl_end) * s
         why = "TP" if tp is not None and (px - tp) * s >= -1e-9 else "SL" if gone <= 1e-9 else "END" if q["window"][k] else "REV"
         if why == "SL" and x["trail"] and (sl_end - sl) * s > 1e-9:
@@ -404,13 +412,14 @@ def _tl(q, d):
     tr = [{"entry_time": u(x["entry_time"]), "exit_time": u(x["exit_time"]), "dir": x["dir"], "entry": x["entry"], "sl": x["sl"], "tp": x["tp"],
            "exit": x["exit"], "reason": str(x["reason"]).upper(), "r": round(float(x["r"]), 3), "bars": x["bars"]} for x in res["trades"]]
     o = res["open_trade"]
-    op = {"entry_time": u(o["entry_time"]), "dir": o["dir"], "entry": o["entry"], "sl": o["sl"], "tp": o["tp"]} if o else None
+    op = {"entry_time": u(o["entry_time"]), "dir": o["dir"], "entry": o["entry"], "sl": o["sl"], "tp": o["tp"], "dist": o["sl_dist"]} if o else None
     keys = ("sl_atr", "rr", "trail_atr", "exit_mode", "max_hold_h")
     return T, named, np.nan_to_num(np.asarray(sg, float)), tr, op, {"sig": {k: v for k, v in par.items() if k not in keys}, "sl": par["sl_atr"], "rr": par["rr"],
                                                                 "trail": par.get("trail_atr") or 0, "rev": int(par.get("exit_mode") or 0) != 1}, None
 
 
 def run(text):
+    importlib.invalidate_caches()                      # a book's files may have arrived after the last import
     q = json.loads(text)
     d, dg = frame(q), int(q["digits"])
     T, named, sig, tr, op, par, win = (_tl if q["book"] == "TL" else _il if q["book"] == "IL" else _fp)(q, d)

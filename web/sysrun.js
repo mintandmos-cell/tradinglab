@@ -1,7 +1,6 @@
 /* Worker of the system chart (web/port.js `SysRun`): runs web/sysrun.py with Pyodide, so any of the tested systems can be drawn with
    its own indicators and backtest trades without preparing 100,000 files. Private strategy code arrives from the page (read
    with the user's own token) and lives only in this worker's memory. */
-"use strict";
 const CDN = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 let py = null, run = null;
 const put = (path, text) => {
@@ -10,7 +9,7 @@ const put = (path, text) => {
   py.FS.writeFile(path, text);
 };
 async function boot(src) {
-  importScripts(CDN + "pyodide.js");
+  const { loadPyodide } = await import(CDN + "pyodide.mjs");
   py = await loadPyodide({ indexURL: CDN });
   await py.loadPackage(["numpy", "pandas", "tzdata"], { messageCallback: () => {} });
   put("/w/sysrun.py", src);
