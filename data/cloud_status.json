@@ -1,12 +1,12 @@
 {
- "last_scan": "2027-01-01T18:23:20.586801+00:00",
+ "last_scan": "2027-01-01T19:03:58.430663+00:00",
  "research_error": "",
  "last_error": null,
- "new_signals": 3,
+ "new_signals": 0,
  "checked": 42,
  "errors": [
-  "META H1: newest closed bar is 21 h old (stale data)",
-  "USDCHF H1: newest closed bar is 14 h old (stale data)",
-  "USDCHF H1: newest closed bar is 14 h old (stale data)"
+  "META H1: newest closed bar is 22 h old (stale data)",
+  "USDCHF H1: newest closed bar is 15 h old (stale data)",
+  "USDCHF H1: newest closed bar is 15 h old (stale data)"
  ]
 }
