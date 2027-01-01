@@ -1,11 +1,11 @@
 {
- "last_scan": "2027-01-01T16:08:42.665739+00:00",
+ "last_scan": "2027-01-01T17:04:55.952182+00:00",
  "research_error": "",
  "last_error": null,
  "new_signals": 0,
  "checked": 35,
  "errors": [
-  "EURJPY H1: newest closed bar is 11 h old (stale data)",
-  "USDCHF H1: newest closed bar is 12 h old (stale data)"
+  "EURJPY H1: newest closed bar is 12 h old (stale data)",
+  "USDCHF H1: newest closed bar is 13 h old (stale data)"
  ]
 }
