@@ -505,7 +505,7 @@
   "origin": "cloud",
   "cluster": "usd_fx",
   "trail_dist": 1.276,
-  "stop_now": 161.645
+  "stop_now": 161.784
  },
  {
   "id": "JP225-H4-mo_acc_year-1798444800",
@@ -619,7 +619,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.193,
-  "stop_now": 187.361
+  "stop_now": 187.329
  },
  {
   "id": "USDJPY-H4-vb_sqz_m3-1798416000",
@@ -733,7 +733,7 @@
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 1.379,
-  "stop_now": 161.527
+  "stop_now": 161.681
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1798041600",
