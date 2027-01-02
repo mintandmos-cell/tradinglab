@@ -224,7 +224,7 @@
   "origin": "cloud",
   "cluster": "crypto",
   "trail_dist": 91.19,
-  "stop_now": 1632.37
+  "stop_now": 1615.1
  },
  {
   "id": "EURJPY-H4-pa_ins_year-1798689600",
@@ -508,7 +508,7 @@
   "origin": "cloud",
   "cluster": "us_equity",
   "trail_dist": 560.54,
-  "stop_now": 27791.18
+  "stop_now": 27790.77
  },
  {
   "id": "XAUUSD-H4-pa_sold_m3-1798560000",
