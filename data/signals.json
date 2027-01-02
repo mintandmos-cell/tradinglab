@@ -158,15 +158,17 @@
   "reverse_of": null,
   "price_source": "Exness MT5 (แท่งที่ใหม่กว่านั้น: twelve)",
   "cost_r": 0.012,
-  "outcome": "open",
-  "outcome_r": null,
-  "exit_time": null,
+  "outcome": "loss",
+  "outcome_r": -1.0,
+  "exit_time": "2027-01-01T00:00:00+00:00",
   "user_status": "new",
   "late": false,
   "origin": "cloud",
   "cluster": "usd_fx",
   "trail_dist": null,
-  "stop_now": 1.27592
+  "stop_now": 1.27592,
+  "exit_reason": "SL",
+  "exit_price": 1.27592
  },
  {
   "id": "ETHUSD-H4-pa_out_calm-1798718400",
@@ -222,7 +224,7 @@
   "origin": "cloud",
   "cluster": "crypto",
   "trail_dist": 91.19,
-  "stop_now": 1653.58
+  "stop_now": 1632.37
  },
  {
   "id": "EURJPY-H4-pa_ins_year-1798689600",
@@ -506,7 +508,7 @@
   "origin": "cloud",
   "cluster": "us_equity",
   "trail_dist": 560.54,
-  "stop_now": 27790.77
+  "stop_now": 27791.18
  },
  {
   "id": "XAUUSD-H4-pa_sold_m3-1798560000",
@@ -674,7 +676,7 @@
   "origin": "cloud",
   "cluster": "usd_fx",
   "trail_dist": 1.276,
-  "stop_now": 161.784
+  "stop_now": 162.073
  },
  {
   "id": "JP225-H4-mo_acc_year-1798444800",
@@ -788,7 +790,7 @@
   "origin": "pc",
   "cluster": "jpy_cross",
   "trail_dist": 1.193,
-  "stop_now": 187.329
+  "stop_now": 187.288
  },
  {
   "id": "USDJPY-H4-vb_sqz_m3-1798416000",
@@ -902,7 +904,7 @@
   "origin": "pc",
   "cluster": "usd_fx",
   "trail_dist": 1.379,
-  "stop_now": 161.681
+  "stop_now": 161.97
  },
  {
   "id": "AUDJPY-H4-vb_dq_calm-1798041600",
